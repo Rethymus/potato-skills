@@ -616,10 +616,20 @@ html[data-theme="light"] .theme-btn .ico-moon { color: transparent; }
 .hero-title { view-transition-name: page-title; }
 .hero-title .line2 {
   display: block;
-  background: linear-gradient(96deg, var(--amber-2) 0%, var(--amber) 46%, var(--jade) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* 先给实色：渐变字靠 color: transparent，一旦 background-clip 不被支持
+     或者撞上高对比模式，字会直接消失。实色是兜底，不是降级取舍。 */
+  color: var(--amber);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title .line2 {
+    background: linear-gradient(96deg, var(--amber-2) 0%, var(--amber) 46%, var(--jade) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .hero-title .line2 { background: none; color: CanvasText; }
 }
 .hero .lede { margin-top: 22px; font-size: 17px; max-width: 46ch; }
 
