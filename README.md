@@ -52,6 +52,14 @@ cp -r potato-skills ~/.workbuddy/skills/potato
 
 For a single project, put the folder at `.workbuddy/skills/potato` inside it.
 
+If you are editing the pack itself, link instead of copy, so a change takes effect without reinstalling:
+
+```sh
+ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <link> <target>
+```
+
+A copy drifts the moment you edit the source; a link cannot.
+
 ## Check the pack
 
 ```sh
@@ -59,7 +67,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-One command, five assertions: the probe still goes red on the buggy fixture and green on the fix, the fixture's unit tests still run, the six structural checks pass, and the tree carries no non-ASCII filenames or local paths. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+One command, nine assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass; the tree carries no non-ASCII filenames and no local paths. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
 A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 

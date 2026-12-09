@@ -52,6 +52,14 @@ cp -r potato-skills ~/.workbuddy/skills/potato
 
 只给单个项目用，把文件夹放到项目的 `.workbuddy/skills/potato` 下。
 
+改这个包本身时用链接、别用拷贝，改完立刻生效，不用重装一遍：
+
+```sh
+ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <链接> <目标>
+```
+
+拷贝从你动源文件那一刻起就开始漂，链接不会。
+
 ## 检查这个包
 
 ```sh
@@ -59,7 +67,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-一条命令，五项断言：探针在带缺陷的样本上仍然变红、在参考修复上变绿；样本单测仍能跑；六项结构检查全过；文件名与路径卫生干净。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
+一条命令，九项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；结构不变量全过；文件名与路径卫生干净。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
 永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 

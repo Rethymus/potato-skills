@@ -1,3 +1,4 @@
 evals/runs/
+evals/live-log.tsv
 __pycache__/
 *.pyc
