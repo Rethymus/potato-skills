@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动效十六式 · potato</title>
+<meta name="description" content="potato 的设计语言「暖窗」：五条铁律、十六种动效的触发与降级、以及把效果写成可执行 prompt 的七个动作。">
+<meta name="theme-color" content="#090b0e">
+<link rel="stylesheet" href="./assets/site.css">
+<script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));}catch(e){}</script>
+</head>
+<body data-page="index.html">
+
+<div class="field" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" data-nav aria-label="主导航">
+      <a href="./index.html" data-opt>首页</a>
+      <a href="./principles.html" >原则</a>
+      <a href="./playbooks.html" >场景</a>
+      <a href="./prompts.html" >提示词</a>
+      <a href="./evidence.html" >证据</a>
+      <a href="./motion.html" aria-current="page">动效</a>
+      <a href="https://github.com/Rethymus/potato-skills" data-opt>GitHub ↗</a>
+    </nav>
+    <div class="head-tools">
+      <button class="theme-btn" data-theme-btn type="button" aria-pressed="false" aria-label="切到浅色">
+        <span class="knob"></span>
+        <span class="ico ico-moon" aria-hidden="true">☾</span>
+        <span class="ico ico-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="rail" data-rail aria-label="章节轨：可拖动">
+  <div class="rail-track">
+    <div class="rail-fill" aria-hidden="true"></div>
+    <div class="rail-thumb" aria-hidden="true"></div>
+    <div class="rail-tip" aria-hidden="true"></div>
+  </div>
+</aside>
+
+<main id="top">
+  <section class="hero" data-chapter="01 概览">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="badge"><i></i>设计语言 · 暖窗 Warm Pane v1</span>
+        <h1 class="hero-title">十六种动效<span class="line2">与它们的前置条件</span></h1>
+        <p class="lede">
+          这一页是这个站自己的设计规范，不是灵感墙，是台账。每种效果都写了它解决什么、在哪触发、怎么降级，
+          以及一段可以丢给 agent 直接复刻的 prompt。<strong>没写降级的，不许进代码。</strong>
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#fx" data-magnet>看十六式 →</a>
+          <a class="btn btn-ghost" href="#prompt">prompt 怎么写</a>
+        </div>
+        <div class="hero-stats">
+          <div><b data-count="16">16</b><span>种动效</span></div>
+          <div><b data-count="5">5</b><span>条铁律</span></div>
+          <div><b data-count="3">3</b><span>档材质</span></div>
+          <div><b data-count="7">7</b><span>件不做的事</span></div>
+        </div>
+      </div>
+
+      <div class="spec-wrap">
+        <div class="spec-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tiers">
+          <div class="tier glass tier-1">
+            <b>thin</b><span>blur 06 · 导航、药丸、浮层</span>
+          </div>
+          <div class="tier glass tier-2">
+            <b>regular</b><span>blur 18 · 顶栏、卡片框、气泡</span>
+          </div>
+          <div class="tier glass tier-3">
+            <b>thick</b><span>blur 34 · 遮罩、对话框、抽屉</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-chapter="02 五条铁律">
+    <div class="wrap">
+      <div class="kicker">铁律</div>
+      <h2>玻璃只做框，正文永远落在实面上</h2>
+      <p class="lede">
+        这五条不是审美偏好，每条都对应一次具体的失败。违反它们的页面在这台机器上跑得通，在别人的屏幕上会坏。
+      </p>
+
+      <div class="grid cols-2 mt-3" data-rise>
+        <div class="card">
+          <div class="num">R1</div>
+          <h3>正文不落在玻璃上</h3>
+          <p>
+            玻璃只用于顶栏、药丸、章节轨、气泡、对话框这些「框」。正文、表格、代码一律落在 <code>--surface</code> 实面上。
+            NN/g 对 iOS 26 Liquid Glass 的核心批评就是这一条：文字压在照片和复杂背景上，可读性掉到需要开辅助功能。
+          </p>
+          <span class="tag">证据 · NN/g 2025 批评 + Apple 后续加「降低透明度」开关</span>
+        </div>
+        <div class="card">
+          <div class="num">R2</div>
+          <h3>光在玻璃后面，不在文字上面</h3>
+          <p>
+            没有东西可折射的玻璃只是一块灰。所以底层铺三盏漂移的灯，中段压一层暗角，让亮的地方恰好是玻璃所在，
+            暗的地方恰好是正文所在。
+          </p>
+          <span class="tag">证据 · 本页首屏：把滑杆拖到 0，玻璃退化成纯色，差别立刻可见</span>
+        </div>
+        <div class="card">
+          <div class="num">R3</div>
+          <h3>一层只放一片玻璃</h3>
+          <p>
+            每多一层 <code>backdrop-filter</code> 就多一次全屏模糊。玻璃里再套玻璃，两层半透明底叠两次模糊，
+            边框还会重一圈。这条是踩出来的：上一版页头里嵌分页条，就是这么坏的。
+          </p>
+          <span class="tag">证据 · 玻璃叠玻璃的实测复盘（同层复用不叠加）</span>
+        </div>
+        <div class="card">
+          <div class="num">R4</div>
+          <h3>动效必须可中断、可降级</h3>
+          <p>
+            每一种效果都登记在本页，写明触发条件与 <code>prefers-reduced-motion</code> 下的走向。
+            降级不是「关掉动画」，是「直接给终态」：进度条隐藏、计数给终值、眼睛不跟。
+          </p>
+          <span class="tag">证据 · 全部十六式都有 RM 分支，i8 不变量强制登记</span>
+        </div>
+        <div class="card">
+          <div class="num">R5</div>
+          <h3>数字必须可核</h3>
+          <p>
+            颜色对不对比、页面跟不跟源文件同步、动效有没有登记，都写成能跑的命令，不是「我看着挺好」。
+            改完跑一条命令，红了就是没改完。
+          </p>
+          <span class="tag">证据 · contrast.py / invariants.py 两项门禁</span>
+        </div>
+        <div class="card">
+          <div class="num">R6</div>
+          <h3>一屏一个签名动作</h3>
+          <p>
+            首屏只允许一个「哇」：这里是那条能拧的滑杆。其余动效都属于第二档——hover、进场、按下，
+            幅度小到你不注意，但拿掉会立刻觉得钝。
+          </p>
+          <span class="tag">证据 · 动效通胀会让每个动作都失去信息量</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-chapter="03 十六式" id="fx">
+    <div class="wrap">
+      <div class="kicker">十六式</div>
+      <h2>每一条都能被复述、被复刻、被关掉</h2>
+      <p class="lede">
+        「触发」写的是什么时候发生，「降级」写的是系统要求减少动态时变成什么，
+        「复刻 prompt」是一段能直接丢给 agent 的话——写法在下一节拆开。
+      </p>
+
+      <div class="grid cols-2 mt-3">
+
+        <article class="fx" data-fx-doc="light-field" data-rise>
+          <div class="fx-head"><span class="id">01</span><h3>光场</h3></div>
+          <p>玻璃后面必须有东西可折射，否则玻璃只是灰块。三盏灯以互质的周期漂移，任何时刻配色都不同。</p>
+          <div class="fx-meta"><span>常驻</span><span>只动 transform</span><span>降级：静止</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              一块暗到近黑的工作台，台面下埋三盏灯：左上一盏琥珀，右中一盏青，底下一盏紫。灯不亮着，它们在漂——
+              46 秒、58 秒、64 秒各走一遍来回，互不同步，所以任何时刻的配色都不一样。灯用 80 像素半径糊开，只透过玻璃被看见；
+              正文所在的中段压一层暗角，让字永远落在暗处。玻璃卡浮在灯上方，模糊半径可调 0 到 48 像素，
+              拖到 0 时是三块纯色，拖到 48 时只剩一片雾。系统要求减少动态时，三盏灯停在原地。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="grain" data-rise>
+          <div class="fx-head"><span class="id">02</span><h3>颗粒</h3></div>
+          <p>轻透磨砂的第二层。3.5% 就够，多了就脏；深色用 overlay 混合，浅色换 multiply，否则白纸会发灰。</p>
+          <div class="fx-meta"><span>常驻</span><span>SVG 噪声内联</span><span>降级：本就不动</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              整页盖一层 3.5% 的胶片颗粒，噪声用 SVG 的 fractalNoise 现场生成，不下载任何图片，也不参与布局。
+              深色主题下用 overlay 混合，浅色主题下换成 multiply 并把不透明度提到 5%——同一套参数在两种底色上表现相反，
+              所以必须分主题给值。颗粒层固定，不随内容滚动。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="nav-pill" data-rise>
+          <div class="fx-head"><span class="id">03</span><h3>导航滑块</h3></div>
+          <p>指针扫过，药丸滑到指针下；离开时滑回当前页。宽度是量出来的，不是写死的下划线动画。</p>
+          <div class="fx-demo">
+            <div class="demo-nav">
+              <a href="#" aria-current="page">原则</a>
+              <a href="#">场景</a>
+              <a href="#">提示词</a>
+            </div>
+          </div>
+          <div class="fx-meta"><span>hover / 焦点</span><span>240ms 弹簧</span><span>降级：瞬时切换</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              顶栏五个入口，鼠标扫过时一块琥珀色的药丸从当前项滑到指针下，240 毫秒，曲线是一段末尾回到 1 的弹簧，
+              所以会轻轻过冲再停稳。药丸高度固定 30 像素，宽度跟着目标项实时量出来，不用下划线假扮选中态。
+              指针离开时它滑回 aria-current 那一项；键盘 Tab 时同样滑，读屏读到的是 aria-current，不是药丸。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="nav-glassify" data-rise>
+          <div class="fx-head"><span class="id">04</span><h3>顶栏玻璃化</h3></div>
+          <p>顶部时透明，滚过 6 像素才变玻璃。只动背景、边框、阴影，绝不动 <code>backdrop-filter</code>——动画模糊会每帧全页重算。</p>
+          <div class="fx-meta"><span>滚动阈值</span><span>240ms</span><span>降级：瞬时两态</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              页面顶部本来是透明的，滚过 6 像素后顶栏才变成玻璃：18 像素模糊、1.7 倍饱和、底部一条 1 像素亮边、
+              再加一片朝下的阴影。切换只动背景、边框和阴影，不动模糊半径本身——动画化 backdrop-filter 会让整页
+              每一帧重新计算，滚动立刻掉帧。阈值用一个布尔状态，不要每帧写 DOM。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="chapter-rail" data-rise>
+          <div class="fx-head"><span class="id">05</span><h3>章节轨</h3></div>
+          <p>右侧竖轨的刻度按每章在文档里的真实位置钉上去，不是均分。可以拖，拖动时浮出章节名。</p>
+          <div class="fx-meta"><span>≥1120px</span><span>拖动即跳</span><span>降级：窄屏撤掉，章名仍在正文</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              右侧一条 260 像素高的竖轨。刻度不是均分的：每一章的位置由它在文档里真实的偏移除以总可滚距离算出来，
+              所以章节长短不同，刻度间距就不同。滚到哪，填充线和 9 像素的光标就走到哪。按住轨道拖动可以直接跳，
+              拖动时右上方浮出当前章节名，松手消失。它只在 1120 像素以上出现；触屏不显示，因为手指拖不动一条 1 像素的线。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="reading-progress" data-rise>
+          <div class="fx-head"><span class="id">06</span><h3>阅读进度</h3></div>
+          <p>页顶 2 像素，宽度按整页比例拉伸。零 JavaScript：<code>animation-timeline: scroll(root)</code>，跑在合成器线程。</p>
+          <div class="fx-meta"><span>滚动驱动</span><span>0 字节 JS</span><span>降级：隐藏</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              页顶一条 2 像素的进度线，宽度按整页滚动比例从 0 拉到 1，颜色从琥珀渐变到青。零 JavaScript：
+              用 animation-timeline: scroll(root) 把一条线性 keyframes 绑到根滚动，跑在合成器线程，滚动再快也不掉帧。
+              注意 animation-timeline 必须写在 animation 简写之后，否则会被重置。系统要求减少动态时整条隐藏——
+              它是装饰，原生滚动条已经说了同一件事。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="reveal" data-rise>
+          <div class="fx-head"><span class="id">07</span><h3>滚动进场</h3></div>
+          <p>进视口时上浮 20 像素淡入。区间只取 entry 的 0–88%：取满会让长区块停在半透明，读起来像禁用态。</p>
+          <div class="fx-meta"><span>view() 时间线</span><span>区间 0–88%</span><span>降级：直出</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              每个区块进入视口时上浮 20 像素并淡入，用 animation-timeline: view()，不写 JavaScript。
+              区间只取 entry 的 0 到 88%——取满 100% 会让比视口还高的区块永远停在半透明，读者以为那块内容是禁用的。
+              整段包在 @supports (animation-timeline: view()) 与 no-preference 里，不支持的浏览器看到的就是终态。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="count-up" data-rise>
+          <div class="fx-head"><span class="id">08</span><h3>计数</h3></div>
+          <p>从 0 滚到终值，820 毫秒。已经在视野里的直接给终值：进页面先闪一下 0 是缺陷，不是动效。</p>
+          <div class="fx-meta"><span>首次可见即终值</span><span>三次方缓出</span><span>降级：直出</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              首屏的五个数字从 0 滚到终值，820 毫秒，三次方缓出。但已经在视野里的数字直接给终值——进页面先闪一下 0
+              是缺陷，不是动效。只有滚动进入视口的才数。每条还挂一个兜底定时器：标签页切走、rAF 被节流时，
+              数字必须停在终值，不能停在半路。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="magnetic" data-rise>
+          <div class="fx-head"><span class="id">09</span><h3>磁吸</h3></div>
+          <p>指针进入 30 像素范围时按钮向它偏移，最多 6 像素，按边缘距离衰减：贴边归零，正中满额。</p>
+          <div class="fx-demo"><button class="demo-magnet" type="button">把指针挪过来</button></div>
+          <div class="fx-meta"><span>指针进入</span><span>≤6px 位移</span><span>降级：原地不动</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              主按钮在指针进入 30 像素范围时朝指针偏移，最多 6 像素。位移不是跟着鼠标走，是被吸住：比例按指针到按钮边缘的
+              距离衰减，贴边时归零，正对中心时满额，所以手感是「吸」而不是「追」。指针离开立刻归位，回程用同一条弹簧曲线。
+              触屏跳过，因为手指按下去时按钮不该跑。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="spotlight" data-rise>
+          <div class="fx-head"><span class="id">10</span><h3>聚光</h3></div>
+          <p>卡片 hover 时一层 240 像素半径的暖光跟着指针走。位置写进 CSS 变量，不新建任何元素。</p>
+          <div class="fx-meta"><span>hover</span><span>一次 pointermove</span><span>降级：不加</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              卡片 hover 时，一层半径 240 像素的暖光跟着指针在卡面上移动，透明度从 0 到 1。光不是新元素，
+              是把指针位置写进卡片自己的两个 CSS 变量，由一层伪元素的 radial-gradient 读走，所以不增加 DOM，
+              也不触发布局。指针离开，光淡出；系统要求减少动态时干脆不加这一层。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="press" data-rise>
+          <div class="fx-head"><span class="id">11</span><h3>按压对</h3></div>
+          <p>按下缩到 0.96，卡片 0.995——卡片大，同样的比例会更晃。同时叠 4% 白，让「按下去了」不只靠尺寸。</p>
+          <div class="fx-meta"><span>pointerdown</span><span>140ms</span><span>降级：只换色</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              按下时缩到 0.96，抬起回 1，140 毫秒。容器级卡片缩到 0.995，因为卡片面积大，同样的比例会比按钮晃得多。
+              按下同时叠一层 4% 的白，让「按下去了」这件事不只靠尺寸变化——尺寸变化在低端屏和手指遮挡下几乎看不见。
+              系统要求减少动态时去掉缩放，保留那一层颜色。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="copy-pulse" data-rise>
+          <div class="fx-head"><span class="id">12</span><h3>复制微脉冲</h3></div>
+          <p>成功后弹一下：1 → 1.07 → 1，420 毫秒，一次即止。高频操作不做常驻动画。</p>
+          <div class="fx-demo">
+            <button class="copy" type="button" data-copy>复制这段字</button>
+            <span class="src sr">这段字被复制走了。</span>
+          </div>
+          <div class="fx-meta"><span>点击</span><span>单次 420ms</span><span>降级：只换文案</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              复制成功后按钮弹一下：1 到 1.07 再回到 1，420 毫秒，用弹簧曲线，一次即止。文字同时换成「已复制」，
+              1.6 秒后自己换回来。高频操作不做常驻动画——它每天被点几十次，每次都在动就成了噪音。
+              另外要给一个 aria 状态，读屏用户听得到「已复制」，不能只有视觉。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="theme-pour" data-rise>
+          <div class="fx-head"><span class="id">13</span><h3>主题泼出</h3></div>
+          <p>新主题从开关旋钮的位置以圆形 clip-path 泼开，边缘走一道光圈。旧主题在下面不动，等它盖完。</p>
+          <div class="fx-demo">
+            <button class="theme-btn" data-theme-btn type="button" aria-pressed="false" aria-label="切到浅色">
+              <span class="knob"></span>
+              <span class="ico ico-moon" aria-hidden="true">☾</span>
+              <span class="ico ico-sun" aria-hidden="true">☀</span>
+            </button>
+            <span class="mono" style="font-size:11px;color:var(--faint)">点它，看主题从哪儿出来</span>
+          </div>
+          <div class="fx-meta"><span>点击</span><span>640ms clip-path</span><span>降级：直切</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              切主题不是交叉淡入。点下开关的瞬间，新主题从那个旋钮的位置以圆形 clip-path 向外泼开，640 毫秒，
+              边缘走一道 1.5 像素的琥珀光圈，扩到 150vmax 时淡掉。旧主题在下面完全不动，等新主题盖完，
+              所以读起来是「倒进来」而不是「换了一张图」。用 View Transitions 的 startViewTransition 做，
+              圆的圆心取旋钮中心；浏览器不支持就直切，不做任何降级动画。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="page-morph" data-rise>
+          <div class="fx-head"><span class="id">14</span><h3>跨页泼出</h3></div>
+          <p>点导航时记下坐标，新页面从那个点泼开；品牌标记和标题不重新出现，而是从上一页长过来。</p>
+          <div class="fx-meta"><span>跨文档</span><span>同源 · 两页 opt-in</span><span>降级：普通跳转</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              跨页跳转时，品牌标记和页面标题不重新出现，而是从上一页的位置长过来——两页给同一个元素起同名的
+              view-transition-name。点导航链接时把点击坐标存进 sessionStorage，新页面在 pagereveal 里读出来，
+              从那个点泼开。两个页面都要写 @view-transition { navigation: auto; }，同源才生效；
+              导航超过四秒浏览器会直接放弃过渡并抛 TimeoutError，所以这条只能是增强，不能当功能。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="mascot" data-rise>
+          <div class="fx-head"><span class="id">15</span><h3>吉祥物</h3></div>
+          <p>左下角一只土豆：瞳孔跟着指针，最多挪 1.7 像素；3–7 秒眨一次；点一下换个表情，说一句自检问题。</p>
+          <div class="fx-meta"><span>指针追踪</span><span>rAF 节流</span><span>降级：不追眼，点击仍回话</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              左下角一只土豆，纯 SVG，没有图片资源。它的瞳孔跟着指针转：位移按眼睛中心到指针的角度算，最多 1.7 像素，
+              超出就夹住，所以永远不会跑出眼白；距离越近动得越多，远了自己回正。每 3 到 7 秒眨一次眼，眨眼是眼睑
+              纵向压扁，90 毫秒。点一下换个表情，并在气泡里说一句自检问题。它固定不动、不挡内容，900 像素以下
+              和触屏直接不出现。系统要求减少动态时，眼睛不跟、不眨。
+            </div>
+          </details>
+        </article>
+
+        <article class="fx" data-fx-doc="slider-craft" data-rise>
+          <div class="fx-head"><span class="id">16</span><h3>滑杆工艺</h3></div>
+          <p>轨道左段实色、右段凹槽，比例靠一个变量断点；拇指 16 像素，hover 放大，聚焦换双环。</p>
+          <div class="fx-demo demo-slider">
+            <div class="ctl-head"><span>blur</span><b><span data-demo-out>18</span> px</b></div>
+            <input class="range" type="range" min="0" max="48" step="1" value="18" aria-label="演示用模糊半径"
+                   data-out="[data-demo-out]" data-unit=" px">
+          </div>
+          <div class="fx-meta"><span>拖动</span><span>22px 高 / 44px 命中</span><span>降级：保留功能</span></div>
+          <details><summary>复刻 prompt</summary>
+            <div class="prompt">
+              滑杆自己画，不用浏览器默认样式：6 像素轨道，左段是琥珀实色、右段是凹进去的槽，分界靠一个 CSS 变量
+              按百分比断色；16 像素的拇指中间偏白、外圈发光，hover 放大到 1.14，聚焦时外圈换成双环。
+              拖动时右上角的读数同步变成「18 px」。整条只有 22 像素高，命中区靠外层留白撑到 44。
+              系统要求减少动态时不做放大，但功能必须保留——这是功能，不是装饰。
+            </div>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-chapter="04 prompt 写法" id="prompt">
+    <div class="wrap">
+      <div class="kicker">写法</div>
+      <h2>把「丝滑高级」翻译成可执行的话</h2>
+      <p class="lede">
+        上面十六段 prompt 是同一个语法写出来的。它借的是一类动效案例站的写法：不分点、不堆形容词，
+        一段话把场景、数量、物理动作、边界、约束全说完。拆开是七个动作。
+      </p>
+
+      <div class="table-wrap mt-2" data-rise>
+        <table>
+          <thead><tr><th>#</th><th>动作</th><th>例句（摘自本站）</th><th>为什么</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono">1</td>
+              <td><strong>先给场景，不给风格</strong></td>
+              <td>「一块暗到近黑的工作台，台面下埋三盏灯」</td>
+              <td>风格词没有落点；场景词自带材质、光线、尺度</td>
+            </tr>
+            <tr>
+              <td class="mono">2</td>
+              <td><strong>数清每一样东西</strong></td>
+              <td>「三盏灯」「五个入口」「16 像素拇指」</td>
+              <td>数量是验收条件。不数，agent 就自由发挥</td>
+            </tr>
+            <tr>
+              <td class="mono">3</td>
+              <td><strong>用物理动词写状态变化</strong></td>
+              <td>「从旋钮的位置泼开」「被吸住，不是跟着走」</td>
+              <td>「淡入」「过渡」没有因果；泼、吸、撑、回弹有</td>
+            </tr>
+            <tr>
+              <td class="mono">4</td>
+              <td><strong>写中断与边界</strong></td>
+              <td>「贴边时归零，正中时满额」「超出就夹住」</td>
+              <td>边界条件写清楚，才不会在极端值上崩</td>
+            </tr>
+            <tr>
+              <td class="mono">5</td>
+              <td><strong>写降级</strong></td>
+              <td>「减少动态时，三盏灯停在原地」</td>
+              <td>降级是需求的一部分，不是上线前补的</td>
+            </tr>
+            <tr>
+              <td class="mono">6</td>
+              <td><strong>写技术尾巴</strong></td>
+              <td>「animation-timeline: scroll(root)；必须写在 animation 之后」</td>
+              <td>把踩过的坑写进 prompt，省一轮返工</td>
+            </tr>
+            <tr>
+              <td class="mono">7</td>
+              <td><strong>如实标注虚构</strong></td>
+              <td>「数字是编的」「本 demo 为近似，非官方数值」</td>
+              <td>不标注，下一个人会把它当规格引用</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split mt-3">
+        <div>
+          <h3>反例</h3>
+          <div class="utter mt-1">
+            <button class="copy" data-copy type="button">复制</button>
+            <p>帮我做一个高级感的玻璃质感页面，动效要丝滑一点，最好有眼前一亮的感觉。</p>
+          </div>
+          <p class="note">这段话里没有一个可验收的词。做出来你会说「不是这个感觉」，但你也不知道该改哪。</p>
+        </div>
+        <div>
+          <h3>改写成可执行的</h3>
+          <div class="utter mt-1">
+            <button class="copy" data-copy type="button">复制</button>
+            <p>
+              一块近黑的台面，底下埋三盏灯：琥珀、青、紫，82 秒、58 秒、46 秒各漂一个来回，互不同步。
+              台面上浮一块玻璃卡，18 像素模糊、1.7 倍饱和、1 像素亮边，卡里放一条 6 像素的滑杆，
+              拖 0 到 48 像素改它自己的模糊。正文落在实面上，不落在玻璃上。
+              右上角一条 2 像素进度线跑在合成器线程。减少动态时灯不动、进度线隐藏、滑杆仍可用。
+            </p>
+          </div>
+          <p class="note">同一件事，但每句话都能被判对错。这才是「眼前一亮」能被交付的方式。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-chapter="05 不做什么">
+    <div class="wrap">
+      <div class="kicker">边界</div>
+      <h2>七件我们明确不做的事</h2>
+      <p class="lede">每一件都能在别处看到，也都能做出效果。不做的理由是它能坏在哪，不是它不好看。</p>
+
+      <div class="table-wrap mt-2" data-rise>
+        <table>
+          <thead><tr><th>不做</th><th>看起来的样子</th><th>坏在哪</th></tr></thead>
+          <tbody>
+            <tr><td>全屏渐变铺底</td><td>整个 hero 一片极光</td><td>正文对比度不可控：背景一旦变亮，灰字最差能掉到 2:1 以下</td></tr>
+            <tr><td>3D 倾斜卡片</td><td>鼠标一动卡片跟着转</td><td>每张卡一个独立 transform 层；信息密度页没有收益，移动端直接掉帧</td></tr>
+            <tr><td>光标拖尾</td><td>指针后面跟一串光点</td><td>与「指针即焦点」冲突，且无法降级——关掉就什么都不剩</td></tr>
+            <tr><td>玻璃叠玻璃</td><td>玻璃卡里再嵌玻璃面板</td><td>每层 backdrop-filter 都是一次全屏模糊预算，边框还会重一圈</td></tr>
+            <tr><td>视差滚动</td><td>背景比内容慢半拍</td><td>大位移跟随滚动是公认的晕动触发源；本页只做 20 像素级别的上浮</td></tr>
+            <tr><td>隐藏原生滚动条</td><td>只剩下自绘的细轨</td><td>我们保留原生滚动条并给它配色，章节轨是额外的，不是替代</td></tr>
+            <tr><td>自动播放的声音</td><td>进场音效、hover 提示音</td><td>会被浏览器拦，也会在办公室场景里直接关掉页面</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-chapter="06 怎么验">
+    <div class="wrap">
+      <div class="kicker">验收</div>
+      <h2>三条能跑的自检</h2>
+      <p class="lede">设计说完了要有门禁，否则下一个人改样式时什么都不会拦住他。</p>
+
+      <div class="grid cols-3 mt-2" data-rise>
+        <div class="card">
+          <div class="num">01</div>
+          <h3>对比度</h3>
+          <p>从 <code>site.css</code> 里解析两套主题的 token，逐对算 AA。红字改一个色值就可能掉线。</p>
+          <span class="tag">python evals/contrast.py</span>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>登记</h3>
+          <p>每个 <code>data-fx-doc</code> 必须在本页有条目，且条目里同时有降级说明与复刻 prompt；首屏写的数量还得等于卡片数。</p>
+          <span class="tag">python evals/invariants.py（I8）</span>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>截图</h3>
+          <p>1400 与 430 两个宽度、深色与浅色两套主题，各截一次。看三件事：溢出、重叠、对比度。</p>
+          <span class="tag">chrome --headless --screenshot</span>
+        </div>
+      </div>
+
+      <div class="codebox mt-3">
+        <button class="copy" data-copy type="button">复制</button>
+        <pre><code>cd potato-skills
+python evals/contrast.py      # 颜色能不能读
+python evals/harness_check.py # 十一项门禁，含动效登记与站点同步</code></pre>
+      </div>
+      <p class="note">
+        这一页的每个数字都来自这两条命令的输出，不是估的。改完不跑，等于没改。
+        设计语言全文（材质数值、光的参数、色阶依据、为什么不做某七件事）在仓库根
+        <a href="https://github.com/Rethymus/potato-skills/blob/main/DESIGN.md">DESIGN.md</a>，本页是它的动效分册。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        方法来自 Lauren Tan（<a href="https://x.com/poteto">@poteto</a>）的公开长文与
+        <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
+        她的原帖在 <a href="https://x.com/poteto">x.com/poteto</a>；
+        <a href="https://poteto.fyi">poteto.fyi</a> 是第三方整理的聚合站，不是她的站点，这里只当索引。
+        这一版改写成可执行的流程与量具，取舍与判断由改写者负责。
+      </p>
+      <p class="mono">potato v0.4.0 · 页面与仓库同源，改一处两边都变 · 设计语言见 <a href="./motion.html">动效</a></p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a>
+      <a href="./evidence.html">证据</a>
+      <a href="./principles.html">原则</a>
+      <a href="./motion.html">动效</a>
+    </div>
+  </div>
+</footer>
+
+<div class="spud" data-spud data-mood="idle">
+  <div class="spud-bubble" data-bubble role="status" aria-live="polite"></div>
+  <button class="spud-btn" data-spud-btn type="button" aria-label="薯仔：点一下，换一句自检问题">
+    <svg class="spud-svg" viewBox="0 0 44 44" aria-hidden="true">
+      <path class="spud-body" d="M22 4.4c9.7 0 16.6 5.7 16.6 13.5 0 5.7-2.7 10.4-6.2 13.8-2.4 2.4-6 3.9-10.4 3.9s-8-1.5-10.4-3.9C8.1 28.3 5.4 23.6 5.4 17.9 5.4 10.1 12.3 4.4 22 4.4Z"/>
+      <g class="spud-freckle">
+        <ellipse cx="15.2" cy="11.6" rx="1.5" ry="1.1" transform="rotate(-18 15.2 11.6)"/>
+        <ellipse cx="29.6" cy="13.4" rx="1.2" ry=".9" transform="rotate(14 29.6 13.4)"/>
+        <ellipse cx="33.4" cy="24.2" rx="1" ry=".8" transform="rotate(-8 33.4 24.2)"/>
+      </g>
+      <circle data-eye class="spud-eye-white" cx="16.4" cy="20" r="4.7"/>
+      <circle data-eye class="spud-eye-white" cx="27.6" cy="20" r="4.7"/>
+      <circle data-pupil class="spud-eye" cx="16.4" cy="20" r="2"/>
+      <circle data-pupil class="spud-eye" cx="27.6" cy="20" r="2"/>
+      <ellipse class="spud-blush" cx="11.6" cy="26.6" rx="2.9" ry="1.7"/>
+      <ellipse class="spud-blush" cx="32.4" cy="26.6" rx="2.9" ry="1.7"/>
+      <path class="spud-mouth" d="M19.2 28.4q2.8 2.4 5.6 0"/>
+      <rect class="spud-lid" x="11.7" y="15.3" width="9.4" height="9.4" rx="4.7"/>
+      <rect class="spud-lid" x="22.9" y="15.3" width="9.4" height="9.4" rx="4.7"/>
+    </svg>
+  </button>
+</div>
+
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
