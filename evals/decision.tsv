@@ -1,0 +1,6 @@
+﻿id	hypothesis	change	before	after	delta	tests	verdict	note
+E4-1	探针能区分未修与已修	初始探针三项	false/true/false	true/true/true	P2 无区分	探针 check.py	rejected	P2 因二进制浮点恰好舍对，换判据
+E4-2	换判据后 P2 有区分	apply_tax 改截断实现	false	true	+1	探针 check.py	kept	红/绿均验证
+E1-1	全量包优于极简指令	三臂试点 A/B/C	—	3/3/3	0	确定性探针	killed	天花板，无方差
+E3-1	description 覆盖核心场景	40 条请求 ×3	recall 0.90	recall 0.90	0	模拟调度	kept	稳定漏"模糊想法"，补描述
+S1-1	6 条零引用原则不可达	计数 #N 引用	—	0 次	—	grep 全库	kept	搬进场景文件而非删除

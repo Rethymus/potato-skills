@@ -1,0 +1,78 @@
+# potato
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.2.1-lightgrey.svg)](SKILL.md)
+[![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
+
+[English](README.md) | **简体中文**
+
+给编码 Agent 用的技能包。把 Lauren Tan（[@poteto](https://github.com/poteto)）公开发布的 Agent 工程笔记，改写成 Agent 能照着做的工作流，再逐条过一遍预注册的测试。
+
+> [!IMPORTANT]
+> 仅供学习参考。与 Lauren Tan 无隶属关系，未经她本人审阅或背书。动手之前先读 `sources.md`：里面标了哪段是从一手材料翻过来的，哪段是我自己改的。
+
+## 里面有什么
+
+| 路径 | 内容 |
+|---|---|
+| `SKILL.md` | 入口。六条不变量、路由表、五层确定性、输出风格。 |
+| `PRINCIPLES.md` | 18 条原则。每条含触发时机、规则、一个自检问题。 |
+| `playbooks/` | 12 个任务文件：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能。 |
+| `prompts/` | 原版提示词原文、文本清债流程、去 AI 味清单。 |
+| `glossary/` | 12 个能把需求说准的术语。 |
+| `evals/` | 预注册实验、测试素材、探针、计分脚本、不变量检查器、记分卡。 |
+
+## 怎么路由
+
+`SKILL.md` 把一种任务形态映射到唯一一个 playbook。六条不变量在全部 playbook 之上，任何 playbook 都覆盖不了它们。请求装不进任何一行时，包会直说装不下，而不是硬套一个最接近的。
+
+## 实测结果
+
+数字来自 `evals/scorecard.md`。全部运行只用一个模型家族、一个 200 行的 Python 模块、三个已知缺陷。
+
+| 测试 | 运行次数 | 结果 |
+|---|---|---|
+| 三臂消融：全量包 / 只留原则 / 300 字通用纪律 | 9 | 三臂都是 3/3 满分。任务太简单，分不出差别，所以这项测试证明不了包有用。 |
+| 触发准确率：40 条混合请求，跑三轮 | 120 | precision 1.00，recall 0.90 到 0.95，误触发 0 次。 |
+| 结构不变量 | 每次一轮 | 6/6 通过，退出码 0。 |
+
+> [!WARNING]
+> 别把消融那一行当成利好。在唯一测过的任务上，这个包没有任何可测优势。recall 的缺口是真的，已经改了 description，但那只说明触发词修对了，说明不了 playbook 能改善产出。
+
+## 不覆盖什么
+
+交付环节（PR、commit、技术文档）、前端像素级还原、多个 Agent 的排班。负载、堆、调用链取证的流程也没有。这些缺口写在 `SKILL.md` 的「失效条件」里，不靠暗示全都能干。
+
+## 安装
+
+```sh
+git clone https://github.com/Rethymus/potato-skills.git
+cp -r potato-skills ~/.workbuddy/skills/potato
+```
+
+只给单个项目用，把文件夹放到项目的 `.workbuddy/skills/potato` 下。
+
+## 检查这个包
+
+```sh
+cd potato-skills
+python evals/harness_check.py   # 量具还能测出东西
+python evals/invariants.py      # 六项结构检查
+python evals/hygiene.py         # 文件名纯 ASCII、无本机路径
+```
+
+三条都退出 0 才叫干净：探针在带缺陷的样本上仍然变红、在参考修复上变绿；六项结构检查全过；树里没有 Windows 路径和中文文件名。
+
+同样的三条在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。第一条要是没人管，`evals/` 剩下那部分就变成装饰：永远绿的探针分不清修坏了还是修好了。
+
+## 改编自 pstack
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack)，作者 Lauren Tan，MIT 许可。这一版的改动：
+
+- 24 条原则全保留，18 条放主文件，6 条移到用到它的 playbook 里。
+- 22 个 playbook 合成 12 个。
+- 去掉 Cursor 专有设施：worktree、cloud agent 调度、control-ui、模型 slug、斜杠命令循环。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。原文版权归 Lauren Tan。改写与重组由 Rethymus 完成，改写里的错算我的。

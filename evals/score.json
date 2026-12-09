@@ -1,0 +1,101 @@
+[
+ {
+  "run": "A-1",
+  "arm": "A",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "A-2",
+  "arm": "A",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "A-3",
+  "arm": "A",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "B-1",
+  "arm": "B",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "B-2",
+  "arm": "B",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "B-3",
+  "arm": "B",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "C-1",
+  "arm": "C",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "C-2",
+  "arm": "C",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ },
+ {
+  "run": "C-3",
+  "arm": "C",
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "tests_intact": true,
+  "p5": true,
+  "score": 3,
+  "err": ""
+ }
+]

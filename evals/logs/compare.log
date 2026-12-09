@@ -1,0 +1,43 @@
+--- evals/logs/before2.log	2026-12-09 12:02:53.861119600 +0800
++++ evals/logs/after.log	2026-12-09 12:03:36.943035000 +0800
+@@ -1,32 +1,12 @@
+ potato 不变量检查 —— 沿加载路径 SKILL.md -> 路由 -> 具体文件
+ 检查对象: 19 个内容文件
+ 
+-[FAIL] I1 引用闭包 / 墓碑语法
+-       - glossary\词汇表.md: `#8` 无对应小节（前文: …es.md`）
+-       - playbooks\feature.md: `#1` 无对应小节（前文: …协议**（原）
+-       - playbooks\feature.md: `#8` 无对应小节（前文: …优先**（原）
+-       - playbooks\feature.md: 墓碑沿用指针语法 `原 #1`，与活引用不可区分
+-       - playbooks\feature.md: 墓碑沿用指针语法 `原 #8`，与活引用不可区分
+-       - playbooks\perf.md: `#21` 无对应小节（前文: …这个数字（原）
+-       - playbooks\perf.md: 墓碑沿用指针语法 `原 #21`，与活引用不可区分
+-       - playbooks\refactor.md: `#12` 无对应小节（前文: …纪律**（原）
+-       - playbooks\refactor.md: `#7` 无对应小节（前文: …执行**（原）
+-       - playbooks\refactor.md: 墓碑沿用指针语法 `原 #12`，与活引用不可区分
+-       - playbooks\refactor.md: 墓碑沿用指针语法 `原 #7`，与活引用不可区分
+-       - playbooks\verify.md: `#20` 无对应小节（前文: …不测实现（原）
+-       - playbooks\verify.md: 墓碑沿用指针语法 `原 #20`，与活引用不可区分
+-[FAIL] I2 编号映射机读且跨文件自洽
+-       - PRINCIPLES.md 缺少机读编号映射块（散文说明不可校验）
+-[FAIL] I3 版本可判定
+-       - SKILL.md frontmatter 缺 version: x.y.z
+-[FAIL] I4 description 能力全部可路由
+-       - description 承诺「把模糊需求说清楚」，路由表无落点（试过关键词 ['模糊', '说清楚', '需求澄清']）
+-[FAIL] I5 单元自带前置条件
+-       - playbooks\feature.md: 开头 8 行内无前置条件说明
+-       - playbooks\investigate.md: 开头 8 行内无前置条件说明
+-       - playbooks\perf.md: 开头 8 行内无前置条件说明
+-[FAIL] I6 预注册记录偏离
+-       - prereg.md 无「偏离记录」节：跑完后改判无法追责
++[PASS] I1 引用闭包 / 墓碑语法
++[PASS] I2 编号映射机读且跨文件自洽
++[PASS] I3 版本可判定
++[PASS] I4 description 能力全部可路由
++[PASS] I5 单元自带前置条件
++[PASS] I6 预注册记录偏离
+ 
+-6 项失败 / 6
+-退出码: 1
++0 项失败 / 6
++退出码: 0
