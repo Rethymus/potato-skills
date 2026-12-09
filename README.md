@@ -56,14 +56,12 @@ For a single project, put the folder at `.workbuddy/skills/potato` inside it.
 
 ```sh
 cd potato-skills
-python evals/harness_check.py   # the measuring tool still measures something
-python evals/invariants.py      # six structural checks
-python evals/hygiene.py         # ASCII filenames, no local paths
+python evals/harness_check.py
 ```
 
-Exit code 0 on all three means: the probe still goes red on the buggy fixture and green on the fix, the six structural checks pass, and the tree carries no Windows paths or non-ASCII filenames.
+One command, five assertions: the probe still goes red on the buggy fixture and green on the fix, the fixture's unit tests still run, the six structural checks pass, and the tree carries no non-ASCII filenames or local paths. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
-The same three run in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`. Miss the first one and the rest of `evals/` becomes decoration: a probe that stays green cannot tell a broken fix from a good one.
+A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 
 ## Adapted from pstack
 

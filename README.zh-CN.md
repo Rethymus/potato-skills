@@ -56,14 +56,12 @@ cp -r potato-skills ~/.workbuddy/skills/potato
 
 ```sh
 cd potato-skills
-python evals/harness_check.py   # 量具还能测出东西
-python evals/invariants.py      # 六项结构检查
-python evals/hygiene.py         # 文件名纯 ASCII、无本机路径
+python evals/harness_check.py
 ```
 
-三条都退出 0 才叫干净：探针在带缺陷的样本上仍然变红、在参考修复上变绿；六项结构检查全过；树里没有 Windows 路径和中文文件名。
+一条命令，五项断言：探针在带缺陷的样本上仍然变红、在参考修复上变绿；样本单测仍能跑；六项结构检查全过；文件名与路径卫生干净。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
-同样的三条在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。第一条要是没人管，`evals/` 剩下那部分就变成装饰：永远绿的探针分不清修坏了还是修好了。
+永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 
 ## 改编自 pstack
 

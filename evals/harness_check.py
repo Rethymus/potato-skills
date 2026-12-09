@@ -6,8 +6,9 @@
   2. 探针在参考修复上必须变绿。红了说明判据过严，正常代码也会被咬。
   3. 样本自带的单元测试必须能跑。挂了说明样本被改坏，后面的结论都无效。
   4. 结构不变量必须全过。
+  5. 文件名与路径卫生必须干净。
 
-退出码 0 = 四条都符合预期，1 = 有一条不符。
+退出码 0 = 五条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -32,6 +33,7 @@ expect("probe goes red on the buggy fixture", ["probes/check.py", "fixtures/ledg
 expect("probe goes green on the reference fix", ["probes/check.py", "probes/_solution"], 0)
 expect("fixture unit tests still run", ["-m", "unittest", "discover", "-s", "fixtures/ledger"], 0)
 expect("structural invariants pass", ["evals/invariants.py"], 0, cwd=os.path.dirname(HERE))
+expect("publish hygiene is clean", ["evals/hygiene.py"], 0, cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:
