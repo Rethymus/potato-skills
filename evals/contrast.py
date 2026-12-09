@@ -11,11 +11,9 @@
 退出码 0 = 全部达标, 1 = 有未达标项。
 
 边界说清楚，免得读的人误会：
-  · 玻璃面上的文字，一律按「玻璃背后最坏情况」算不了——backdrop 是变量。
-    所以本项目的规定是「正文永远落在实面（--surface / --bg）上」，
-    本脚本只实算实面配比；玻璃层只允许出现短标签，且底色用 --glass-bg 叠加在
-    实面之上，误差由 --surface 这一档代表。
-  · 发丝线（--line / --line-2 / --glass-line）刻意不做 3:1 判定。3:1 是给
+  · 半透明的只有顶栏吸附态与浮层。它们背后一律是 --bg，所以按 --bg 实算；
+    浮层内的文字另按 --surface 实算，两边都过才算过。
+  · 发丝线（--line / --line-2）刻意不做 3:1 判定。3:1 是给
     「不靠这条线就认不出这是控件」的边界用的；本项目的控件靠琥珀实底、
     图标或文字标签单独成立（幽灵按钮有字、滑杆有实心拇指），描边只做分隔。
     真正承担语义的边界另外算：焦点环用 --amber，命中区用实色。
@@ -35,41 +33,42 @@ COLOR_TOKENS = {
     "--bg", "--bg-2", "--surface", "--surface-2", "--surface-3",
     "--ink", "--ink-2", "--muted", "--faint",
     "--line", "--line-2",
-    "--glass-bg", "--glass-bg-2", "--glass-line",
-    "--on-amber", "--amber", "--amber-2", "--amber-dim",
+    "--accent", "--accent-soft", "--on-accent",
     "--jade", "--rust",
 }
 
 # (前景, 背景, 最低配比, 用途)
 PAIRS = [
-    ("--ink",     "--bg",        4.5, "正文 / 页面底色"),
-    ("--ink",     "--surface",   4.5, "正文 / 卡片实面"),
-    ("--ink-2",   "--surface",   4.5, "次级正文 / 卡片实面"),
-    ("--ink-2",   "--bg",        4.5, "次级正文 / 页面底色"),
-    ("--muted",   "--surface",   4.5, "说明文字 / 卡片实面"),
-    ("--muted",   "--bg",        4.5, "说明文字 / 页面底色"),
-    ("--faint",   "--bg",        4.5, "脚注 / 页面底色"),
-    ("--faint",   "--bg-2",      4.5, "脚注 / 二级底色"),
-    ("--amber",   "--surface",   4.5, "强调链接 / 卡片实面"),
-    ("--amber",   "--bg",        4.5, "强调链接 / 页面底色"),
-    ("--on-amber", "--amber",    4.5, "主按钮文字 / 主按钮底"),
-    ("--jade",    "--surface",   4.5, "通过态 / 卡片实面"),
-    ("--rust",    "--surface",   4.5, "失败态 / 卡片实面"),
-    ("--ink",     "--surface-2", 4.5, "正文 / 二级卡片"),
-    ("--ink-2",   "--surface-3", 4.5, "次级正文 / 三级实面"),
-    ("--amber",   "--surface",   3.0, "非文本：滑杆已填段 / 卡片实面"),
-    ("--ink",     "--surface",   3.0, "非文本：图标与拇指 / 卡片实面"),
+    ("--ink",      "--bg",       4.5, "正文 / 页面底色"),
+    ("--ink",      "--surface",  4.5, "正文 / 卡片实面"),
+    ("--ink-2",    "--surface",  4.5, "次级正文 / 卡片实面"),
+    ("--ink-2",    "--bg",       4.5, "次级正文 / 页面底色"),
+    ("--ink-2",    "--surface-2", 4.5, "次级正文 / 二级实面"),
+    ("--muted",    "--surface",  4.5, "说明文字 / 卡片实面"),
+    ("--muted",    "--bg",       4.5, "说明文字 / 页面底色"),
+    ("--faint",    "--bg",       4.5, "脚注 / 页面底色"),
+    ("--faint",    "--bg-2",     4.5, "脚注 / 二级底色"),
+    ("--faint",    "--surface",  4.5, "脚注 / 卡片实面"),
+    ("--accent",   "--surface",  4.5, "强调链接 / 卡片实面"),
+    ("--accent",   "--bg",       4.5, "强调链接 / 页面底色"),
+    ("--on-accent", "--accent",  4.5, "强调色上的字 / 强调底"),
+    ("--bg",       "--ink",      4.5, "主按钮文字 / 主按钮底（反相）"),
+    ("--jade",     "--surface",  4.5, "通过态 / 卡片实面"),
+    ("--rust",     "--surface",  4.5, "失败态 / 卡片实面"),
+    ("--accent",   "--surface",  3.0, "非文本：进度线与当前项 / 卡片实面"),
+    ("--ink",      "--bg",       3.0, "非文本：药丸导航底 / 页面底色"),
 ]
 
 
 def blocks():
     css = open(CSS, encoding="utf-8").read()
-    dark = re.search(r":root\s*\{(.*?)\n\}", css, re.S)
-    light = re.search(r'html\[data-theme="light"\]\s*\{(.*?)\n\}', css, re.S)
-    if not dark:
-        sys.exit("site.css 里找不到 :root token 块")
+    # 浅色是主设计，写在 :root；深色是同一套骨架换值
+    light = re.search(r":root\s*\{(.*?)\n\}", css, re.S)
+    dark = re.search(r'html\[data-theme="dark"\]\s*\{(.*?)\n\}', css, re.S)
     if not light:
-        sys.exit('site.css 里找不到 html[data-theme="light"] token 块')
+        sys.exit("site.css 里找不到 :root token 块")
+    if not dark:
+        sys.exit('site.css 里找不到 html[data-theme="dark"] token 块')
 
     def parse(body):
         out = {}

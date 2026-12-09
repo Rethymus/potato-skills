@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -21,8 +21,8 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 | `prompts/` | Verbatim prompt originals, a text-debt audit procedure, a de-slop checklist. |
 | `glossary/` | 12 terms that make requirements precise. |
 | `evals/` | Pre-registered experiment, test fixtures, probes, scorer, invariant checker, colour gate, scorecard. |
-| `DESIGN.md` | The site's design language, *Warm Pane*: six rules, the numbers behind the three blur tiers, light parameters, why each colour step sits where it does, and what it refuses to do. |
-| `docs/` | Site source: hand-written HTML, one CSS file, one JS file, no framework, no CDN. `docs/motion.html` is the motion ledger. |
+| `DESIGN.md` | Why the site looks the way it does: the palette and how each step is checked, the card and shadow recipe, the type scale, how the 3D potato is drawn, the seven effects that survive, and what it refuses to do. |
+| `docs/` | Site source: hand-written HTML, one CSS file, one JS file, no framework, no CDN, no font downloads. |
 
 ## How it routes
 
@@ -66,9 +66,9 @@ A copy drifts the moment you edit the source; a link cannot.
 
 https://rethymus.github.io/potato-skills/ — served from `docs/` on `main` (Pages source: *Deploy from a branch*, `main` / `/docs`; no second workflow, by design).
 
-The site is not a skin borrowed from someone else's page. It runs on its own design language, *Warm Pane*: near-black table, glass as a frame only, three drifting lights buried underneath, one amber accent, one signature motion per screen. The rules, the numbers behind the three blur tiers, and what it deliberately refuses to do are in [`DESIGN.md`](DESIGN.md); every effect, with its trigger and its degradation under *reduce motion*, is catalogued on the [motion page](https://rethymus.github.io/potato-skills/motion.html).
+The site exists to make the book readable, not to be looked at. Light is the primary theme, dark is the same skeleton with different values; one ochre accent, used only for things you can count or click; white cards on a hairline border; and one piece of personality — a potato in the hero that turns when you move the pointer, drawn by hand on a canvas in about 200 lines, no 3D library. The reasoning, the numbers, and what it refuses to do are in [`DESIGN.md`](DESIGN.md).
 
-The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group. The eighth one keeps the motion ledger honest — every entry must state what it degrades to when the system asks for less motion. Break one and CI fails.
+The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group, and every internal link. Break one and CI fails.
 
 ## Check the pack
 
@@ -77,7 +77,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-One command, eleven assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — eight of them, including the one that keeps the site in sync with the Markdown and the one that keeps the motion ledger complete; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; and both themes clear WCAG AA. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+One command, eleven assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; and both themes clear WCAG AA. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
 A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 

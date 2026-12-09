@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -21,8 +21,8 @@
 | `prompts/` | 原版提示词原文、文本清债流程、去 AI 味清单。 |
 | `glossary/` | 12 个能把需求说准的术语。 |
 | `evals/` | 预注册实验、测试素材、探针、计分脚本、不变量检查器、配色门禁、记分卡。 |
-| `DESIGN.md` | 站点的设计语言 *暖窗 Warm Pane*：六条铁律、三档玻璃的数值、光的参数、色阶依据、不做什么。 |
-| `docs/` | 站点源码，手写 HTML + 一份 CSS + 一份 JS，无框架无 CDN。`docs/motion.html` 是动效台账。 |
+| `DESIGN.md` | 站点为什么长这样：配色与逐对实算、卡片与阴影配方、字号阶梯、土豆怎么画、只留下的七种动效、以及不做什么。 |
+| `docs/` | 站点源码，手写 HTML + 一份 CSS + 一份 JS，无框架、无 CDN、不下载字体。 |
 
 ## 怎么路由
 
@@ -66,7 +66,7 @@ ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <
 
 https://rethymus.github.io/potato-skills/ —— 由 `main` 的 `docs/` 目录提供（Pages 源选 *Deploy from a branch*，`main` / `/docs`；不加第二个工作流，这是故意的）。
 
-页面是手写 HTML，会和 Markdown 源漂。第七项结构检查就是拦这个：每个页脚的版本号、每条原则标题、每份场景名、每组提示词，对不上 CI 就红。第八项盯动效台账：每种效果都得写清「系统要求减少动态时变成什么」。
+页面是手写 HTML，会和 Markdown 源漂。第七项结构检查就是拦这个：每个页脚的版本号、每条原则标题、每份场景名、每组提示词、每条站内链接，对不上 CI 就红。
 
 ## 检查这个包
 
@@ -75,7 +75,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-一条命令，十一项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；八项结构不变量全过，其中一项盯站点与 Markdown 是否同步、一项盯动效台账是否完整；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 token 实算，全部过 AA。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
+一条命令，十一项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项盯站点与 Markdown 是否同步；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 token 实算，全部过 AA。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
 永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 

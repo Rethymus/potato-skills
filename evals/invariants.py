@@ -33,7 +33,8 @@ def i1():
     defs = {int(x) for x in re.findall(r"^### (\d+)\.", TEXT[P], re.M)}
     bad = []
     for f, t in TEXT.items():
-        for m in re.finditer(r"#(\d{1,2})(?!\d)", t):
+        # 后面紧跟十六进制字符的一律当成色值（#0a0b0d），不是原则引用
+        for m in re.finditer(r"#(\d{1,2})(?![0-9a-fA-F])", t):
             n = int(m.group(1))
             ctx = t[max(0, m.start() - 8):m.start()]
             if n not in defs:
@@ -178,88 +179,6 @@ check("I6", "预注册记录偏离", i6)
 check("I7", "站点与源文件同步", i7)
 
 
-# ── I8 动效台账：页面声称的每一种效果，都必须被复述、被复刻、被关掉
-# 台账在 docs/motion.html。判据不靠自觉：卡片缺降级说明、缺复刻 prompt、
-# 首屏写的数字和卡片数对不上，都直接变红。
-CN = {"零": 0, "一": 1, "二": 2, "三": 3, "四": 4,
-      "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
-
-
-def cn2int(t):
-    if t.isdigit():
-        return int(t)
-    if "十" in t:
-        a, b = t.split("十", 1)
-        return (CN.get(a, 1) if a else 1) * 10 + (CN.get(b, 0) if b else 0)
-    return CN.get(t)
-
-
-def i8():
-    bad = []
-    mp = os.path.join("docs", "motion.html")
-    if not os.path.isfile(mp):
-        return ["docs/motion.html 不存在，动效没有台账"]
-    m = open(mp, encoding="utf-8").read()
-    cards = re.findall(r'<article class="fx"([^>]*)>(.*?)</article>', m, re.S)
-    if not cards:
-        return ["motion.html 里没有 .fx 卡，台账是空的"]
-
-    slugs, ids = [], []
-    for attrs, body in cards:
-        s = re.search(r'data-fx-doc="([^"]+)"', attrs)
-        title = re.search(r"<h3>(.*?)</h3>", body, re.S)
-        head = re.search(r'<span class="id">(\d+)</span>', body)
-        name = re.sub(r"<[^>]+>", "", title.group(1)).strip() if title else "（无标题）"
-        if not s:
-            bad.append(f"有 .fx 卡缺 data-fx-doc：{name}")
-            continue
-        slug = s.group(1)
-        slugs.append(slug)
-        if head:
-            ids.append(int(head.group(1)))
-        if "降级" not in body:
-            bad.append(f"fx:{slug}（{name}）没写降级——减少动态时变成什么，必须明说")
-        if "<details" not in body:
-            bad.append(f"fx:{slug}（{name}）没写复刻 prompt，别人无法重放")
-    for slug in sorted({x for x in slugs if slugs.count(x) > 1}):
-        bad.append(f"fx:{slug} 重复登记，slug 是引用键，必须唯一")
-
-    if ids and ids != list(range(1, len(cards) + 1)):
-        bad.append(f"卡片序号不连续或与顺序不符：{ids}")
-
-    # 数字自洽：首屏「N 种动效」必须等于卡片数
-    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", m, re.S)
-    if h1:
-        claim = re.search(r"([零一二三四五六七八九十\d]+)\s*种动效",
-                          re.sub(r"<[^>]+>", "", h1.group(1)))
-        if not claim:
-            bad.append("motion.html 首屏没写「N 种动效」，数量无从对齐")
-        elif cn2int(claim.group(1)) != len(cards):
-            bad.append(f"首屏写 {claim.group(1)} 种，实际登记 {len(cards)} 张卡")
-
-    idx = open(os.path.join("docs", "index.html"), encoding="utf-8").read()
-    for n, label in re.findall(r'<b data-count="(\d+)">\d+</b><span>([^<]+)</span>', idx):
-        if label.strip() == "种动效" and int(n) != len(cards):
-            bad.append(f"index.html 首屏写 {n} 种动效，台账登记 {len(cards)}")
-
-    # 反向：页面里用到的 data-fx-doc 值必须在台账里存在（防止引用已删的条目）
-    for p in sorted(glob.glob("docs/*.html")):
-        for v in set(re.findall(r'data-fx-doc="([^"]+)"', open(p, encoding="utf-8").read())):
-            if v not in slugs:
-                bad.append(f"{p}: data-fx-doc=\"{v}\" 在台账里没有对应条目")
-
-    # 降级不是口号：样式里必须真有减少动态的分支
-    css = open(os.path.join("docs", "assets", "site.css"), encoding="utf-8").read()
-    blk = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*)", css, re.S)
-    tail = css[blk.start():] if blk else ""
-    if not blk:
-        bad.append("site.css 没有 prefers-reduced-motion: reduce 分支")
-    elif "animation" not in tail or "transition" not in tail:
-        bad.append("reduce 分支里既没关 animation 也没关 transition，降级是空话")
-    return bad
-
-
-check("I8", "动效登记可验收", i8)
 
 fails = [r for r in results if not r[2]]
 print("potato 不变量检查 —— 沿加载路径 SKILL.md -> 路由 -> 具体文件")

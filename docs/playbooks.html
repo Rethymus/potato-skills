@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>场景 12 · potato</title>
-<meta name="description" content="12 个按任务形态选的操作流程：修 bug、调性能、重构、加功能、长跑、并行。">
-<meta name="theme-color" content="#090b0e">
+<title>场景 · potato</title>
+<meta name="description" content="12 个场景流程：修 bug、调性能、重构、加功能、验收。">
+<meta name="theme-color" content="#f4f5f7">
 <link rel="stylesheet" href="./assets/site.css">
-<script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));}catch(e){}</script>
+<script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
 </head>
 <body data-page="playbooks.html">
 
 <div class="field" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="site-head">
@@ -25,36 +24,25 @@
       </span>
     </a>
     <nav class="nav" data-nav aria-label="主导航">
-      <a href="./index.html" data-opt >首页</a>
+      <a href="./index.html" >首页</a>
       <a href="./principles.html" >原则</a>
       <a href="./playbooks.html" aria-current="page">场景</a>
       <a href="./prompts.html" >提示词</a>
-      <a href="./evidence.html" >证据</a>
-      <a href="./motion.html" >动效</a>
+      <a href="./evidence.html" data-opt >证据</a>
       <a href="https://github.com/Rethymus/potato-skills" data-opt>GitHub ↗</a>
     </nav>
     <div class="head-tools">
-      <button class="theme-btn" data-theme-btn type="button" aria-pressed="false" aria-label="切到浅色">
+      <button class="theme-btn" data-theme-btn type="button" aria-pressed="false" aria-label="切到深色">
         <span class="knob"></span>
-        <span class="ico ico-moon" aria-hidden="true">☾</span>
-        <span class="ico ico-sun" aria-hidden="true">☀</span>
+        <span class="ico ico-sun" aria-hidden="true">◐</span>
+        <span class="ico ico-moon" aria-hidden="true">◑</span>
       </button>
     </div>
   </div>
 </header>
 
-<aside class="rail" data-rail aria-label="章节轨：可拖动">
-  <div class="rail-track">
-    <div class="rail-fill" aria-hidden="true"></div>
-    <div class="rail-thumb" aria-hidden="true"></div>
-    <div class="rail-tip" aria-hidden="true"></div>
-  </div>
-</aside>
-
 <main id="top">
-
-
-  <section class="pagehead" data-chapter="01 概览">
+  <section class="pagehead">
     <div class="wrap">
       <div>
         <span class="pill ok"><span class="dot"></span>12 份 · 按任务形态选</span>
@@ -67,7 +55,7 @@
     </div>
   </section>
 
-  <section class="band" data-chapter="02 路由">
+  <section class="band">
     <div class="wrap">
       <div class="kicker">路由</div>
       <h2>先定位，再打开</h2>
@@ -94,7 +82,7 @@
     </div>
   </section>
 
-  <section class="band" data-chapter="03 十二份">
+  <section class="band">
     <div class="wrap">
       <div class="kicker">十二份</div>
       <h2>每份的骨架和出口</h2>
@@ -257,7 +245,7 @@
     </div>
   </section>
 
-  <section class="band" data-chapter="04 共性">
+  <section class="band">
     <div class="wrap">
       <div class="kicker">共性</div>
       <h2>十二份共用六条不变量</h2>
@@ -278,7 +266,7 @@
     </div>
   </section>
 
-  <section class="band" data-chapter="05 下一步">
+  <section class="band">
     <div class="wrap">
       <div class="kicker">下一步</div>
       <h2>流程要开口的时候，抄提示词</h2>
@@ -288,53 +276,27 @@
       </div>
     </div>
   </section>
-
-
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div>
       <p>
-        方法来自 Lauren Tan（<a href="https://x.com/poteto">@poteto</a>）的公开长文与
+        方法来自 Lauren Tan（<a href="https://x.com/poteto">@poteto</a>）的公开笔记与
         <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
-        她的原帖在 <a href="https://x.com/poteto">x.com/poteto</a>；
-        <a href="https://poteto.fyi">poteto.fyi</a> 是第三方整理的聚合站，不是她的站点，这里只当索引。
-        这一版改写成可执行的流程与量具，取舍与判断由改写者负责。
+        这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
       </p>
-      <p class="mono">potato v0.4.0 · 页面与仓库同源，改一处两边都变 · 设计语言见 <a href="./motion.html">动效</a></p>
+      <p class="mono">potato v0.5.0 · 页面与仓库同源，改一处两边都变</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/Rethymus/potato-skills">GitHub</a>
-      <a href="./evidence.html">证据</a>
       <a href="./principles.html">原则</a>
-      <a href="./motion.html">动效</a>
+      <a href="./playbooks.html">场景</a>
+      <a href="./prompts.html">提示词</a>
+      <a href="./evidence.html">证据</a>
     </div>
   </div>
 </footer>
-
-<div class="spud" data-spud data-mood="idle">
-  <div class="spud-bubble" data-bubble role="status" aria-live="polite"></div>
-  <button class="spud-btn" data-spud-btn type="button" aria-label="薯仔：点一下，换一句自检问题">
-    <svg class="spud-svg" viewBox="0 0 44 44" aria-hidden="true">
-      <path class="spud-body" d="M22 4.4c9.7 0 16.6 5.7 16.6 13.5 0 5.7-2.7 10.4-6.2 13.8-2.4 2.4-6 3.9-10.4 3.9s-8-1.5-10.4-3.9C8.1 28.3 5.4 23.6 5.4 17.9 5.4 10.1 12.3 4.4 22 4.4Z"/>
-      <g class="spud-freckle">
-        <ellipse cx="15.2" cy="11.6" rx="1.5" ry="1.1" transform="rotate(-18 15.2 11.6)"/>
-        <ellipse cx="29.6" cy="13.4" rx="1.2" ry=".9" transform="rotate(14 29.6 13.4)"/>
-        <ellipse cx="33.4" cy="24.2" rx="1" ry=".8" transform="rotate(-8 33.4 24.2)"/>
-      </g>
-      <circle data-eye class="spud-eye-white" cx="16.4" cy="20" r="4.7"/>
-      <circle data-eye class="spud-eye-white" cx="27.6" cy="20" r="4.7"/>
-      <circle data-pupil class="spud-eye" cx="16.4" cy="20" r="2"/>
-      <circle data-pupil class="spud-eye" cx="27.6" cy="20" r="2"/>
-      <ellipse class="spud-blush" cx="11.6" cy="26.6" rx="2.9" ry="1.7"/>
-      <ellipse class="spud-blush" cx="32.4" cy="26.6" rx="2.9" ry="1.7"/>
-      <path class="spud-mouth" d="M19.2 28.4q2.8 2.4 5.6 0"/>
-      <rect class="spud-lid" x="11.7" y="15.3" width="9.4" height="9.4" rx="4.7"/>
-      <rect class="spud-lid" x="22.9" y="15.3" width="9.4" height="9.4" rx="4.7"/>
-    </svg>
-  </button>
-</div>
 
 <script src="./assets/app.js" defer></script>
 </body>
