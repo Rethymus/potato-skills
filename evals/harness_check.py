@@ -6,11 +6,12 @@
   2. 探针在参考修复上必须变绿。红了说明判据过严，正常代码也会被咬。
   3. 每条探针单独看：缺陷红 + 修复绿。聚合红了不代表每条都红（上一轮 P2 就是这么漏的）。
   4. 计分器聚合算法对：at_least_2 的门槛、否决、成本换算。
-  5. 样本自带的单元测试必须能跑。挂了说明样本被改坏，后面的结论都无效。
-  6. 结构不变量必须全过。
-  7. 文件名与路径卫生必须干净。
+  5. 隔离扫描器能区分干净目录与混进指令文件的目录。
+  6. 样本自带的单元测试必须能跑。挂了说明样本被改坏，后面的结论都无效。
+  7. 结构不变量必须全过。
+  8. 文件名与路径卫生必须干净。
 
-退出码 0 = 七条都符合预期，1 = 有一条不符。
+退出码 0 = 八条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -35,6 +36,7 @@ expect("probe goes red on the buggy fixture", ["probes/check.py", "fixtures/ledg
 expect("probe goes green on the reference fix", ["probes/check.py", "probes/_solution"], 0)
 expect("every probe individually red-on-buggy / green-on-fix", ["probes/selftest.py"], 0)
 expect("scorer aggregation is correct", ["score.py", "--self-test"], 0)
+expect("D-arm isolation scanner discriminates", ["isolate.py", "--selftest"], 0)
 expect("fixture unit tests still run", ["-m", "unittest", "discover", "-s", "fixtures/ledger"], 0)
 expect("structural invariants pass", ["evals/invariants.py"], 0, cwd=os.path.dirname(HERE))
 expect("publish hygiene is clean", ["evals/hygiene.py"], 0, cwd=os.path.dirname(HERE))
