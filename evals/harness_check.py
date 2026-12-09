@@ -11,8 +11,10 @@
   7. 样本自带的单元测试必须能跑。挂了说明样本被改坏，后面的结论都无效。
   8. 结构不变量必须全过。
   9. 文件名与路径卫生必须干净。
+ 10. 配色门禁这杆秤自己要准：白/黑=21、AA 边界 4.54 都得称对。
+ 11. 两套主题的 token 实算必须全过 AA。
 
-退出码 0 = 九条都符合预期，1 = 有一条不符。
+退出码 0 = 十一条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -42,6 +44,9 @@ expect("live loop scores buggy 0/8 and fix 8/8", ["live.py", "--selftest"], 0)
 expect("fixture unit tests still run", ["-m", "unittest", "discover", "-s", "fixtures/ledger"], 0)
 expect("structural invariants pass", ["evals/invariants.py"], 0, cwd=os.path.dirname(HERE))
 expect("publish hygiene is clean", ["evals/hygiene.py"], 0, cwd=os.path.dirname(HERE))
+expect("contrast math is trustworthy", ["evals/contrast.py", "--self-test"], 0,
+       cwd=os.path.dirname(HERE))
+expect("both themes pass WCAG AA", ["evals/contrast.py"], 0, cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:
