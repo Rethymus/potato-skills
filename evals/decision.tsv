@@ -4,3 +4,4 @@ E4-2	换判据后 P2 有区分	apply_tax 改截断实现	false	true	+1	探针 ch
 E1-1	全量包优于极简指令	三臂试点 A/B/C	—	3/3/3	0	确定性探针	killed	天花板，无方差
 E3-1	description 覆盖核心场景	40 条请求 ×3	recall 0.90	recall 0.90	0	模拟调度	kept	稳定漏"模糊想法"，补描述
 S1-1	6 条零引用原则不可达	计数 #N 引用	—	0 次	—	grep 全库	kept	搬进场景文件而非删除
+E5-0	3 条判据的 at_least_2 分辨率不足	判据扩到 8 条	0/0.33/0.67/1 四档	1/8 步长九档	+5 条	probes/selftest.py	kept	8 条根因互不重复，逐条验缺陷红/修复绿
