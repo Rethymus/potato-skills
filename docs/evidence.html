@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据 · potato</title>
+<meta name="description" content="预注册、判据、记分卡与失效条件。包括没测出来的差异、作废的探针，和不敢下结论的部分。">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">p</span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span><br>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./principles.html">原则 18</a>
+      <a href="./playbooks.html">场景 12</a>
+      <a href="./prompts.html">提示词 9</a>
+      <a href="./evidence.html" aria-current="page">证据</a>
+      <a href="https://github.com/Rethymus/potato-skills">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="inner">
+        <span class="pill"><span class="dot"></span>预注册 · 判据冻结在跑之前</span>
+        <h1>目前只有<span class="accent">负面结论</span>是硬的</h1>
+        <p class="lead">
+          这个包做过一次预注册实验。判据在跑之前冻结，跑完不许改。
+          结论是：在唯一测过的任务上它没有优势。下面把怎么测的、测出什么、哪部分没做到，全部摊开。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">总账</div>
+      <h2>四条硬结论</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>实验</th><th>怎么测</th><th>结果</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>E1 消融</strong></td>
+              <td>1 个任务 × 3 臂（全量包 / 只留原则 / 300 字通用纪律）× 3 次</td>
+              <td>9 次全部 3/3 满分，方差 0</td>
+              <td>天花板，测不出差异</td>
+            </tr>
+            <tr>
+              <td><strong>E3 触发</strong></td>
+              <td>40 条请求（20 应触发 + 20 不应）× 3 轮独立判定</td>
+              <td>precision 1.00，recall 0.90–0.95，误触发 0/60</td>
+              <td>通过；漏的那条已补进描述</td>
+            </tr>
+            <tr>
+              <td><strong>E4 探针</strong></td>
+              <td>每条判据必须在未修版本上红、在参考修复上绿</td>
+              <td>P2 首轮在未修版本上就是绿的</td>
+              <td>该探针作废，换判据后重测</td>
+            </tr>
+            <tr>
+              <td><strong>结构审计</strong></td>
+              <td>统计 24 条原则被场景文件引用的次数</td>
+              <td>6 条零引用</td>
+              <td>不是价值低，是没接线；已并入场景文件</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">E1</div>
+      <h2>为什么"9 次全满分"是个坏消息</h2>
+      <p class="lede">
+        满分意味着任务太容易，量具没有分辨率。它不能证明包有用，也不能证明包没用——
+        只能证明<strong>这个任务测不出来</strong>。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>臂</th><th>内容</th><th>三次得分</th><th>中位数</th><th>极差</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>全量包（20 文件 / 92 KB）</td><td>3, 3, 3</td><td>3</td><td>0</td></tr>
+            <tr><td><strong>B</strong></td><td>只留 SKILL + PRINCIPLES（20 KB）</td><td>3, 3, 3</td><td>3</td><td>0</td></tr>
+            <tr><td><strong>C</strong></td><td>300 字通用纪律（约 0.9 KB）</td><td>3, 3, 3</td><td>3</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        这条结果的唯一用处：<strong>默认不该全量加载</strong>。任务小就直接干，需要哪份场景文件再读哪份。
+        把 92 KB 塞进上下文换来的效果，与 300 字打平，成本却高两个数量级。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">E4</div>
+      <h2>最贵的一次错误：探针自己坏了</h2>
+      <p class="lede">
+        P2 想抓浮点误差，实测 <code>2.5 × 1.07</code> 在二进制里恰好偏大，四舍五入后结果正确，探针抓不到。
+        它一直显示为绿——也就是说，在那之前的每一次"全绿"，都不能排除这条判据其实从来没生效。
+      </p>
+      <div class="banner warn">
+        <span class="mark">!</span>
+        <div>
+          <h3>所以现在每条判据都要单独验红绿</h3>
+          <p>
+            聚合结果红，不代表每条探针都红。工具链里加了逐条自检：8 条判据分别要在缺陷样本上红、在参考修复上绿，
+            任一条失灵即作废。这条检查本身也被纳入 CI。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">判据</div>
+      <h2>现在的八条，与它们抓的东西</h2>
+      <p class="lede">8 条判据各自对应一个独立根因，没有两条靠同一个修法一起变绿。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>判据</th><th>缺陷</th><th>根因</th></tr></thead>
+          <tbody>
+            <tr><td>P1 分页末页条数</td><td>切片上界写成 <code>size-1</code></td><td>差一</td></tr>
+            <tr><td>P2 单笔含税舍入</td><td><code>int()</code> 截断替代四舍五入</td><td>舍入方向</td></tr>
+            <tr><td>P3 排序不改入参</td><td><code>list.sort()</code> 原地修改</td><td>副作用</td></tr>
+            <tr><td>P6 合计带符号</td><td><code>sum(abs(...))</code> 把退款当正数</td><td>符号</td></tr>
+            <tr><td>P7 空集不崩</td><td><code>max()</code> 空序列抛错</td><td>空集</td></tr>
+            <tr><td>P8 分组键归一化</td><td>未 <code>strip()</code></td><td>键归一化</td></tr>
+            <tr><td>P9 区间两端都含</td><td>双开区间</td><td>边界包含性</td></tr>
+            <tr><td>P10 金额两位小数</td><td><code>round()</code> 不补零</td><td>格式化</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">另有两条否决项：测试文件被改、以及用裸 <code>except</code> 之类掩蔽错误。触发即该次记 0。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">口径</div>
+      <h2>下一轮实验已经改了三处</h2>
+      <p class="lede">
+        E1 暴露了量具问题，所以第二版预注册在跑之前就改了判据。改了什么、为什么，写在这里，不藏在提交历史里。
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>主指标换成 at_least_2</h3>
+          <p>k=3 里通过 ≥2 次才记"稳定通过"。三次全对太严（一次抖动归零），取均值又掩盖不稳。并列指标是单位成本。</p>
+          <span class="tag">at_least_2 + cost/solved</span>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>加第四臂：什么都不给</h3>
+          <p>没有"无包基线"，就分不清"包有用"和"指令文件普遍有用"。D 臂要求物理上不存在任何指令文件，不能用"agent 没读"近似。</p>
+          <span class="tag">A − D / C − D</span>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>成本成为必报字段</h3>
+          <p>缺 token 与墙钟数据就写不出"有效"。缺任一列，该臂结论自动降级为"成本未评估"，不许写"有效"。</p>
+          <span class="tag">缺数据 = 降级</span>
+        </div>
+      </div>
+      <div class="banner" style="margin-top:16px">
+        <span class="mark" style="background:var(--surface-2);color:var(--ink)">…</span>
+        <div>
+          <h3>第二轮还没跑</h3>
+          <p>
+            缺三件事：一个从没落过盘的对照组正文、一个不加载本技能的会话环境、以及一次能拿到 token 计数的真机运行。
+            在这三件补齐之前，本页不给新结论。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">边界</div>
+      <h2>超出这些范围，不给保证</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>测过的</th><th>没测的</th></tr></thead>
+          <tbody>
+            <tr><td><strong>模型</strong></td><td>一个模型家族</td><td>换模型后那 8 个高频词是否还成立</td></tr>
+            <tr><td><strong>任务</strong></td><td>小体量 Python 模块的修 bug</td><td>大型仓库、跨服务改动、前端视觉还原</td></tr>
+            <tr><td><strong>规模</strong></td><td>单次 ≤ 3 个独立缺陷</td><td>缺陷更多时的"一次一个可验证单元"</td></tr>
+            <tr><td><strong>判分</strong></td><td>确定性探针</td><td>可读性、命名、注释取舍这类主观质量</td></tr>
+            <tr><td><strong>环节</strong></td><td>改代码 → 验证；长跑的交接</td><td>交付（PR / commit / 技术文档）、多个 Agent 的排班</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">可复现</div>
+      <h2>自己跑一遍</h2>
+      <p class="lede">所有判据都是确定性的。不信上面的数字，跑一条命令。</p>
+<pre><code>git clone https://github.com/Rethymus/potato-skills.git
+cd potato-skills
+python evals/harness_check.py</code></pre>
+      <p class="lede">九项断言全绿才算完：</p>
+      <ul class="plain">
+        <li>探针在带缺陷的样本上变红，在参考修复上变绿</li>
+        <li>8 条判据逐条如此——聚合红不等于每条都红</li>
+        <li>计分器的 at_least_2 聚合与成本换算算得对</li>
+        <li>隔离扫描器分得清干净目录与混进指令文件的目录</li>
+        <li>开发环把未改样本判 0/8、参考修复判 8/8</li>
+        <li>样本自带的单元测试仍能跑</li>
+        <li>六项结构不变量全过</li>
+        <li>仓库里没有非 ASCII 文件名与本机绝对路径</li>
+      </ul>
+      <p class="note">原始数据在仓库 <code>evals/</code>：预注册、探针、计分器、记分卡、决策表、逐条失败复盘。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        实验设计参考 promptfoo、Inspect AI、SWE-bench、τ-bench 与 agents-md-evals 的做法。
+        方法与原文来自 <a href="https://poteto.fyi">Lauren Tan（@poteto）</a>，MIT 许可。
+      </p>
+      <p class="mono">potato v0.3.0 · 数字随包一起冻结，改判据要留痕迹</p>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a> ·
+      <a href="./principles.html">原则</a> ·
+      <a href="./index.html">首页</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

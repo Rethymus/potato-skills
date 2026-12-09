@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -60,6 +60,12 @@ ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <
 
 A copy drifts the moment you edit the source; a link cannot.
 
+## Read it as a site
+
+https://rethymus.github.io/potato-skills/ — served from `docs/` on `main` (Pages source: *Deploy from a branch*, `main` / `/docs`; no second workflow, by design).
+
+The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group. Break one and CI fails.
+
 ## Check the pack
 
 ```sh
@@ -67,7 +73,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-One command, nine assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass; the tree carries no non-ASCII filenames and no local paths. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+One command, nine assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
 A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 

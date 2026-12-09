@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 条原则 · potato</title>
+<meta name="description" content="决定造多少、状态住在哪、什么才算证明。每条原则带触发条件、规则与自检问题。">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">p</span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span><br>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./principles.html" aria-current="page">原则 18</a>
+      <a href="./playbooks.html">场景 12</a>
+      <a href="./prompts.html">提示词 9</a>
+      <a href="./evidence.html">证据</a>
+      <a href="https://github.com/Rethymus/potato-skills">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="inner">
+        <span class="pill ok"><span class="dot"></span>18 条 · 编号沿用初版</span>
+        <h1>原则不是知识，是<span class="accent">指挥词</span></h1>
+        <p class="lead">
+          说四个字比写一段话更准。每条三部分：什么时候想起它、规则、一个自检问题。
+          答不上自检，就是没应用。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="banner">
+        <span class="mark" style="background:var(--surface-2);color:var(--ink)">#</span>
+        <div>
+          <h3>为什么编号有空缺</h3>
+          <p>
+            初版 24 条，其中 6 条（懒惰协议、结果导向执行、体验优先、边界纪律、测行为不测实现、解释这个数字）零引用：
+            只挂在索引上，正文永远读不到。它们没有删掉，而是搬进了真正会用到它们的场景文件
+            ——<code>feature</code>、<code>refactor</code>、<code>verify</code>、<code>perf</code>。编号保留，所以你能看到 1、7、8、12、20、21 不在本页。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="group">
+        <div class="group-head">
+          <h2>一、核心</h2>
+          <span class="count">7 条 · 决定造多少、什么时候重想</span>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">02</span>
+            <h3 class="item-title">地基思维<span class="item-en">Foundational Thinking</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>先定核心类型与数据结构，把所有访问路径走一遍，选匹配主路径的那个结构。</li>
+              <li>结构 DRY，不必每一行都 DRY。</li>
+              <li>脚手架优先：CI、测试、共享类型，这些帮到后面每个阶段的东西先做。</li>
+            </ul>
+            <div class="check"><b>自检</b>：数据结构选错的话，下游要写多少补丁？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">03</span>
+            <h3 class="item-title">从第一性重设计<span class="item-en">Redesign from First Principles</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>读完所有受影响文件，理解现设计。</li>
+              <li>问：如果一开始就带着这个需求写，会长成什么样？</li>
+              <li>改动传播到每一处引用：类型、文档、示例、注释里的理由。整体想清楚，分步交付。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这次是把新东西焊上去，还是重新长出来的？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">04</span>
+            <h3 class="item-title">攻前提<span class="item-en">Attack the Premise</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>触发信号很具体：两个以上修法共享同一个前提，且都栽在同一个检查上。</li>
+              <li>把那个共同假设写下来，先验证它，再写下下一个修法。</li>
+              <li>看失败怎么分布，不只看有多大。总在同一部分输，就改让它输的原因。</li>
+            </ul>
+            <div class="check"><b>自检</b>：我是在修症状，还是在换掉那个错的前提？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">05</span>
+            <h3 class="item-title">先减后加<span class="item-en">Subtract Before You Add</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>先删死代码、冗余校验、空的占位引用，再在更简单的地基上盖。</li>
+              <li>按观察到的用法设计，不为假想的边界情况写校验器。</li>
+              <li>顺手让设计比接手时更简单、能力更强、表面积更小。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这次改动之后，删掉的行数是多少？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">06</span>
+            <h3 class="item-title">降低读者负担<span class="item-en">Minimize Reader Load</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>负担分两轴：从问题到答案要穿几层；脑子里要记住多少隐藏或可变的状态。两轴都管。</li>
+              <li>折叠只做转发的层：单一调用者的包装、没有第二实现的适配器、直通方法，直接内联。</li>
+              <li>缩小状态作用域：返回值优先于改外部，局部变量优先于字段，字段优先于模块状态。</li>
+            </ul>
+            <div class="check"><b>自检</b>：新来的人能在 30 秒内答出"X 从哪来""什么能改它"吗？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">09</span>
+            <h3 class="item-title">穷尽设计空间<span class="item-en">Exhaust the Design Space</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>做 2–3 个竞争原型，并排比较，从实物里选。</li>
+              <li>第一个方案通常只是模型最先想到的形状，别拿它开工。</li>
+            </ul>
+            <div class="check"><b>自检</b>：我比较过几个能跑的东西？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">10</span>
+            <h3 class="item-title">造杠杆<span class="item-en">Build the Lever</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>造那个"做这件事"或"证明这件事"的工具：codemod、脚本、生成器、可复跑的检查。</li>
+              <li>门槛是琐碎与否，不是重复与否。两三处明显改动才值得手工。</li>
+              <li>先手工做第一个单元，再造工具，再拿这个单元复跑验证工具。产出是一个文件：diff 里没有脚本，等于没应用这条。</li>
+            </ul>
+            <div class="check"><b>自检</b>：交给我的这个结论，别人能一条命令复现吗？</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>二、架构</h2>
+          <span class="count">5 条 · 决定状态、校验、兼容住在哪</span>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">11</span>
+            <h3 class="item-title">领域建模<span class="item-en">Model the Domain</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>把领域编进一个数据结构，别撒进条件分支：状态机、带类型的模型、映射表、归约器、索引。</li>
+              <li>别硬套。形状清楚、局部、不太会长大的代码，保持朴素。</li>
+              <li>反向信号：一个新功能只会让 if/else 多一个分支，或者多一个必须和第一个同步的布尔。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这个分支，是数据形状错了的证据吗？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">13</span>
+            <h3 class="item-title">类型系统纪律<span class="item-en">Type System Discipline</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>让编译器拦住不可能的状态、对不上的原始类型、没处理完的变体。</li>
+              <li>语义原始值要打标：两个参数同为 string 但意思不同，各给一个类型，只在创建时校验一次。</li>
+              <li>外部数据在被解析前都是无类型的。JSON、RPC 载荷、CLI 参数、配置、环境变量、数据库行，都过边界上的解析函数。</li>
+            </ul>
+            <div class="check"><b>自检</b>：写错的那一刻，编译器会拦吗？不会，就是类型没用到位。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">14</span>
+            <h3 class="item-title">操作幂等<span class="item-en">Make Operations Idempotent</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>每一步从"现在存在什么状态"推导，不从"上一次想做什么"推导。读当前状态，比目标，只做差量。</li>
+              <li>残留物（锁、临时文件、半条记录）必须能被下一次识别为过期；写临时路径再原子重命名到位。</li>
+              <li>测试：跑两次会怎样？上一次在每个可能的位置崩过会怎样？</li>
+            </ul>
+            <div class="check"><b>自检</b>：这个脚本中途 Ctrl-C，再跑一遍会重复扣款或重复发消息吗？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">15</span>
+            <h3 class="item-title">迁调用方再删旧 API<span class="item-en">Migrate Callers Then Delete Legacy APIs</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>同一波里迁完调用方，删掉旧 API。不留兼容层，不留新旧双轨。</li>
+              <li>测试断言新契约，删掉只保护重构前实现细节的测试。</li>
+              <li>前提：没有外部用户依赖向后兼容，项目能承受一次协同的破坏性变更。</li>
+            </ul>
+            <div class="check"><b>自检</b>：旧的还在，下一个 Agent 会抄哪个？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">16</span>
+            <h3 class="item-title">先隔离再串行化<span class="item-en">Separate Before Serializing</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>先问：它们真的需要共享一个对象，还是在各自发布独立事实。</li>
+              <li>默认给每个执行方自己的文件、key、分支、状态目录，只在读的地方合并。</li>
+              <li>两个 worker 各写同一个 <code>state.json</code> 里自己的字段，仍然是共享写入。只有共享写入本身是真正的不变量时，才上锁。</li>
+            </ul>
+            <div class="check"><b>自检</b>：我在用提示词当并发控制吗？</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>三、验证</h2>
+          <span class="count">3 条 · 什么才算证明</span>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">17</span>
+            <h3 class="item-title">证明它能跑<span class="item-en">Prove It Works</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>验真实产物：跑那个功能、读那个值、看那个 diff。</li>
+              <li>代理指标不算：文件修改时间、自述、缓存输出、"编译通过了"。</li>
+              <li>检查失败时，先怀疑观察方法，再怀疑系统。能脚本化就脚本化。</li>
+            </ul>
+            <div class="check"><b>自检</b>：我给的证据，是用户自己能跑出来的东西吗？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">18</span>
+            <h3 class="item-title">修根因<span class="item-en">Fix Root Causes</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>修故障，不修它冒头的地方。根因是系统第一次做了不该做的事。</li>
+              <li>先复现，再连问几次"为什么"，直到答案落在代码里的一个错误决定。</li>
+              <li>常见的藏法：加守卫、加重试、吞异常、把值夹到范围内、丢弃状态。修模式，不修实例。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这个守卫保护的是一个合法状态，还是一个不该存在的状态？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">19</span>
+            <h3 class="item-title">切成可验证单元<span class="item-en">Sequence Verifiable Units</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>每单元是一对括号：已知良好状态 → 一个改动 → 跑检查 → 下一步。</li>
+              <li>即使工具在做编辑，也要跑单元检查。</li>
+              <li>按"能自证"的顺序交付：先失败的测试再修复，先减法再重塑，先基线再处理。每个提交独立落地。</li>
+            </ul>
+            <div class="check"><b>自检</b>：第 3 步错了，第 4 步能发现吗？</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>四、委派</h2>
+          <span class="count">2 条 · 让并行不失控</span>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">22</span>
+            <h3 class="item-title">守住上下文窗口<span class="item-en">Guard the Context Window</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>上下文溢出会降推理质量、产生压缩失真、直接卡死。</li>
+              <li>定阶段尺寸，卡死范围上限，给轮次预算。</li>
+              <li>批量读取下放给子任务，主线程只留摘要与结论，不留原始载荷。</li>
+            </ul>
+            <div class="check"><b>自检</b>：我正在把整个文件塞进主线程，而只需要其中三行吗？</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">23</span>
+            <h3 class="item-title">别卡在人身上<span class="item-en">Never Block on the Human</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>人是在异步监督。做合理决定往下走，让人事后纠偏。</li>
+              <li>先做再展示：做掉，说清为什么。发现问题记下并下一轮修，不等指令。</li>
+              <li>不可逆动作仍要确认：强推、删生产数据、对外发消息。产品方向归人，执行不该阻塞。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这个问题的答案，会改变我接下来一小时做的事吗？不会就别问。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>五、元原则</h2>
+          <span class="count">1 条 · 管其他 17 条怎么落地</span>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><span class="item-num">24</span>
+            <h3 class="item-title">把教训写进结构<span class="item-en">Encode Lessons in Structure</span></h3></div>
+          <div class="item-body">
+            <ul>
+              <li>把规则变成 lint、类型、运行时检查、元数据标记或脚本，而不是更多文字。</li>
+              <li>层级从高到低：架构 → 类型 → 报错指向解法的 lint/CI → 测试 → 文档。</li>
+              <li>推论：如果修法是结构性的，就只做结构性修法。那条指令只是症状。</li>
+            </ul>
+            <div class="check"><b>自检</b>：这条规矩我写过几次了？第二次就该动手改结构。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">下一步</div>
+      <h2>原则说不清"现在该干什么"</h2>
+      <p class="lede">原则管判断。手上有个具体任务时，去场景页按任务形态选一份流程，照着做。</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="./playbooks.html">12 个场景 →</a>
+        <a class="btn btn-ghost" href="./prompts.html">9 组提示词</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        方法来自 <a href="https://poteto.fyi">Lauren Tan（@poteto）</a> 的公开长文与 <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，
+        MIT 许可。这一版改写成可执行的流程，判断与取舍由改写者负责。
+      </p>
+      <p class="mono">potato v0.3.0 · 内容与仓库同源，改一处两边都变</p>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a> ·
+      <a href="./evidence.html">证据</a> ·
+      <a href="./index.html">首页</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

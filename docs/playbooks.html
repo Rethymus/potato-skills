@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 个场景 · potato</title>
+<meta name="description" content="按任务形态选的 12 份流程：修 bug、调性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能。">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">p</span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span><br>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./principles.html">原则 18</a>
+      <a href="./playbooks.html" aria-current="page">场景 12</a>
+      <a href="./prompts.html">提示词 9</a>
+      <a href="./evidence.html">证据</a>
+      <a href="https://github.com/Rethymus/potato-skills">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="inner">
+        <span class="pill ok"><span class="dot"></span>12 份 · 按任务形态选</span>
+        <h1>按任务形态选，<br>不按<span class="accent">工具</span>选</h1>
+        <p class="lead">
+          每份场景开头写"用于什么"，正文是照着做的步骤，末尾是退出条件。
+          选错场景比不选更糟：形态不对，步骤越标准，跑偏越整齐。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">路由</div>
+      <h2>先定位，再打开</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>任务长什么样</th><th>去哪个场景</th></tr></thead>
+          <tbody>
+            <tr><td>报错、行为不对、偶发失败</td><td><strong>修 bug</strong></td></tr>
+            <tr><td>慢、卡、内存涨、成本高</td><td><strong>性能与爬山</strong></td></tr>
+            <tr><td>结构要改，行为不许变</td><td><strong>重构</strong></td></tr>
+            <tr><td>加新功能、新模块、新接口</td><td><strong>新功能</strong></td></tr>
+            <tr><td>搞清一个子系统怎么跑、动它会炸哪</td><td><strong>调查</strong>（只读）</td></tr>
+            <tr><td>几个方案拿不准，得先看实物</td><td><strong>原型</strong></td></tr>
+            <tr><td>规则文件越堆越胖，模型像变笨</td><td><strong>文本清债</strong></td></tr>
+            <tr><td>要确认"真的做完了"、数字能不能信</td><td><strong>验收与数字</strong></td></tr>
+            <tr><td>多个独立切片、要并行、要多模型对比</td><td><strong>并行</strong></td></tr>
+            <tr><td>跨小时、跨天、人走开还要继续</td><td><strong>长跑与无人值守</strong></td></tr>
+            <tr><td>每周都要做的事、盯一个东西</td><td><strong>把重复的活交出去</strong></td></tr>
+            <tr><td>写或改一个技能</td><td><strong>写技能</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">跨两类以上、或者没有一类装得下：先按长跑的"定框架"三步走，再回到这张表。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">十二份</div>
+      <h2>每份的骨架和出口</h2>
+      <p class="lede">下面是骨架，不是全文。细则、常见坑、收尾答复的写法在仓库对应文件里。</p>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="num">bug</div>
+          <h3>修 bug</h3>
+          <p>用于：报错、行为不对、偶发失败。</p>
+          <ul class="plain">
+            <li>自己复现，不靠描述</li>
+            <li>二分找因，不做猜测性修改</li>
+            <li>两个修法都失败 → 转攻前提</li>
+            <li>定修法、验收、按单元提交</li>
+          </ul>
+          <span class="tag">出口：失败的测试先红，修完变绿</span>
+        </div>
+
+        <div class="card">
+          <div class="num">perf</div>
+          <h3>性能与爬山</h3>
+          <p>用于：慢、卡、内存涨、成本高。要让一个数字变小，或者证明它真的变小了。</p>
+          <ul class="plain">
+            <li>一次性修复：先量基线，再改，再量</li>
+            <li>爬山：对同一个指标持续改进，每次只动一个变量</li>
+            <li>解释这个数字：量级、单位、样本数、限速因素</li>
+          </ul>
+          <span class="tag">出口：同一命令能复现改前改后两个数</span>
+        </div>
+
+        <div class="card">
+          <div class="num">refactor</div>
+          <h3>重构</h3>
+          <p>用于：结构要改，行为不许变。</p>
+          <ul class="plain">
+            <li>先钉住契约（测试先绿）</li>
+            <li>说出缺的是哪个结构、目标形状长什么样</li>
+            <li>先减后加，小步走，每步让钉子保持绿</li>
+            <li>判断值不值得留</li>
+          </ul>
+          <span class="tag">出口：行为没变的证据，不是"我看过了"</span>
+        </div>
+
+        <div class="card">
+          <div class="num">feature</div>
+          <h3>新功能</h3>
+          <p>用于：加新功能、模块、对外接口。行为要新增，不是改旧行为。</p>
+          <ul class="plain">
+            <li>追踪受影响的子系统</li>
+            <li>先定形状，再写吞吐检查点</li>
+            <li>实现、验收；有争议先对抗审查</li>
+          </ul>
+          <span class="tag">出口：新行为有测试，旧行为没动</span>
+        </div>
+
+        <div class="card">
+          <div class="num">investigate</div>
+          <h3>调查</h3>
+          <p>用于：搞清一个子系统怎么跑、为什么写成这样、动它会炸哪。只读，不改代码。</p>
+          <ul class="plain">
+            <li>怎么跑：入口、数据流、依赖</li>
+            <li>为什么这样：找出留下这个形状的决定</li>
+            <li>会炸哪：爆炸半径，按调用方列</li>
+          </ul>
+          <span class="tag">出口：结论带文件与行号，不带"大概"</span>
+        </div>
+
+        <div class="card">
+          <div class="num">prototype</div>
+          <h3>原型</h3>
+          <p>你负责一个决定，不负责代码。原型是一次性仪器。</p>
+          <ul class="plain">
+            <li>圈定要做的那个决定</li>
+            <li>有开放设计空间先收参考</li>
+            <li>隔离草稿目录里搭，多方案放一个开关后面</li>
+            <li>在对应界面上观察，交付决定不交付代码</li>
+          </ul>
+          <span class="tag">出口：一句话决定 + 支撑它的实物</span>
+        </div>
+
+        <div class="card">
+          <div class="num">debt</div>
+          <h3>文本清债</h3>
+          <p>用于：规则文件越堆越胖、互相冲突，模型像变笨了，同一个任务一次比一次贵。</p>
+          <ul class="plain">
+            <li>先盘点（只读，不改）</li>
+            <li>先机制化，再删</li>
+            <li>盲测消融：文字要留在窗口里，就得证明它值</li>
+            <li>把失败模式编进结构</li>
+          </ul>
+          <span class="tag">出口：每行文字要么有机检，要么删</span>
+        </div>
+
+        <div class="card">
+          <div class="num">verify</div>
+          <h3>验收与数字</h3>
+          <p>用于两件事：宣布完成之前的自检，以及汇报任何一个测量数字之前。</p>
+          <ul class="plain">
+            <li>完成的定义、证据分三级</li>
+            <li>代理指标不算证据</li>
+            <li>性能数字七问</li>
+            <li>比较两个方案要盲评</li>
+          </ul>
+          <span class="tag">出口：证据是用户自己能跑出来的</span>
+        </div>
+
+        <div class="card">
+          <div class="num">parallel</div>
+          <h3>并行</h3>
+          <p>两个形状，用途不同，别混：竞技场比方案，蜂群切任务。</p>
+          <ul class="plain">
+            <li>竞技场：同一问题多个实现，并排比</li>
+            <li>蜂群：独立切片，各自收尾再合并</li>
+            <li>硬性约束：一个工作树一个 Agent</li>
+          </ul>
+          <span class="tag">出口：合并前每片自己绿</span>
+        </div>
+
+        <div class="card">
+          <div class="num">longrun</div>
+          <h3>长跑与无人值守</h3>
+          <p>用于：跨小时、跨天、人走开之后还要继续的工作。</p>
+          <ul class="plain">
+            <li>先写退出条件，再定唤醒方式</li>
+            <li>循环纪律、顺手发现的事自己处理</li>
+            <li>决策日志；平台期不是终点</li>
+            <li>交接与接手别人的长跑</li>
+          </ul>
+          <span class="tag">出口：退出条件先于开跑写下</span>
+        </div>
+
+        <div class="card">
+          <div class="num">automate</div>
+          <h3>把重复的活交出去</h3>
+          <p>用于：每周都要做的事、盯一个东西、按条件触发的工作。</p>
+          <ul class="plain">
+            <li>别把流程当目标</li>
+            <li>四件事缺一件就不叫自动化</li>
+            <li>触发器、上线之后、收尾答复</li>
+          </ul>
+          <span class="tag">出口：没人看着也能自己收尾</span>
+        </div>
+
+        <div class="card">
+          <div class="num">skill-authoring</div>
+          <h3>写技能</h3>
+          <p>用于：新增一个技能、改一个技能、把重复的纠正固化成技能。</p>
+          <ul class="plain">
+            <li>先判断该不该写成技能</li>
+            <li>结构、入口怎么写</li>
+            <li>每句话都要能改变一个决定</li>
+            <li>验证；从历史记录里挖"我的工作方式"</li>
+          </ul>
+          <span class="tag">出口：能指出它改变了哪个决定</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">共性</div>
+      <h2>十二份共用六条不变量</h2>
+      <p class="lede">任何场景都不覆盖这六条。它们是所有流程的底，不在某个文件里。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>不变量</th><th>为什么</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>先复述，再动手</strong></td><td>复述错了，用户一句话就能纠正；写错一小时纠正不回来</td></tr>
+            <tr><td>2</td><td><strong>先定数据形状，再写逻辑</strong></td><td>类型定对了，下游代码自己会变简单</td></tr>
+            <tr><td>3</td><td><strong>证据分三级并标出来</strong></td><td>实测 / 推断 / 猜测。把推断说成实测是最贵的错</td></tr>
+            <tr><td>4</td><td><strong>可逆的不问，不可逆的必停</strong></td><td>强推共享分支、部署、删数据、对外发消息</td></tr>
+            <tr><td>5</td><td><strong>"不"是合法答案</strong></td><td>附和不是协助</td></tr>
+            <tr><td>6</td><td><strong>文字规则是最后手段</strong></td><td>能被类型、lint、测试接住，就去改结构</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">下一步</div>
+      <h2>流程要开口的时候，抄提示词</h2>
+      <div class="actions">
+        <a class="btn btn-dark" href="./prompts.html">9 组提示词 →</a>
+        <a class="btn btn-ghost" href="./principles.html">回到原则</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        方法来自 <a href="https://poteto.fyi">Lauren Tan（@poteto）</a> 的公开长文与 <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，
+        MIT 许可。这一版改写成可执行的流程，判断与取舍由改写者负责。
+      </p>
+      <p class="mono">potato v0.3.0 · 内容与仓库同源，改一处两边都变</p>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a> ·
+      <a href="./evidence.html">证据</a> ·
+      <a href="./index.html">首页</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -135,7 +135,47 @@ check("I2", "编号映射机读且跨文件自洽", i2)
 check("I3", "版本可判定", i3)
 check("I4", "description 能力全部可路由", i4)
 check("I5", "单元自带前置条件", i5)
+
+# ── I7 站点与源文件同步：页面里写死的数字必须能在源文件里对上
+def i7():
+    bad = []
+    pages = sorted(glob.glob("docs/*.html"))
+    if not pages:
+        return ["docs/ 下没有页面"]
+    ver = re.search(r"^version:\s*(\d+\.\d+\.\d+)\s*$", TEXT[S], re.M)
+    if not ver:
+        return ["SKILL.md 无 version，站点无从对齐"]
+    for p in pages:
+        h = open(p, encoding="utf-8").read()
+        if "potato v" + ver.group(1) not in h:
+            bad.append(f"{p}: 页脚版本不是 v{ver.group(1)}")
+        for href in re.findall(r'href="\./([A-Za-z0-9_.-]+\.html)"', h):
+            if not os.path.isfile(os.path.join("docs", href)):
+                bad.append(f"{p}: 指向不存在的 {href}")
+
+    ph = open(os.path.join("docs", "principles.html"), encoding="utf-8").read()
+    for n, name in re.findall(r"^### (\d+)\.\s*([^\n（(]+)", TEXT[P], re.M):
+        if f'<span class="item-num">{int(n):02d}</span>' not in ph:
+            bad.append(f"principles.html 缺原则 #{n}（{name.strip()}）")
+
+    bh = open(os.path.join("docs", "playbooks.html"), encoding="utf-8").read()
+    for f in sorted(glob.glob("playbooks/*.md")):
+        stem = os.path.basename(f)[:-3]
+        if f'<div class="num">{stem}</div>' not in bh:
+            bad.append(f"playbooks.html 缺场景 {stem}")
+
+    lib = open("prompts/library.md", encoding="utf-8").read()
+    groups = re.findall(r"^## (\d+)\s", lib, re.M)
+    qh = open(os.path.join("docs", "prompts.html"), encoding="utf-8").read()
+    if len(groups) != 9:
+        bad.append(f"prompts/library.md 分组数变成 {len(groups)}，页面与文案要同步")
+    for g in groups:
+        if f'<div class="kicker">{int(g):02d}</div>' not in qh:
+            bad.append(f"prompts.html 缺第 {g} 组")
+    return bad
+
 check("I6", "预注册记录偏离", i6)
+check("I7", "站点与源文件同步", i7)
 
 fails = [r for r in results if not r[2]]
 print("potato 不变量检查 —— 沿加载路径 SKILL.md -> 路由 -> 具体文件")

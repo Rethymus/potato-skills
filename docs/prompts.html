@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 组提示词 · potato</title>
+<meta name="description" content="许愿式指令、实证作弊码、复述对齐、加深任务、换词、对抗审查、语音脑暴、纠偏短句、长期判据。每组一个痛点，配能直接抄的原句。">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">p</span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span><br>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./principles.html">原则 18</a>
+      <a href="./playbooks.html">场景 12</a>
+      <a href="./prompts.html" aria-current="page">提示词 9</a>
+      <a href="./evidence.html">证据</a>
+      <a href="https://github.com/Rethymus/potato-skills">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="inner">
+        <span class="pill ok"><span class="dot"></span>9 组 · 用英文原句更稳</span>
+        <h1>叫得出名字，<br>才<span class="accent">要</span>得到</h1>
+        <p class="lead">
+          每组一个痛点，配一句能直接说的话。英文原句命中率通常更高，中文版用来确认自己到底在要什么。
+          效果强依赖仓库质量与模型，<strong>别当万灵药</strong>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="kicker">01</div>
+      <h2>许愿式：四条"妄想"指令</h2>
+      <p class="lede">客客气气让它"帮忙优化一下"，它会在原写法上小修小补。给极端目标，才逼它跳出去重想数据结构与瓶颈。</p>
+<pre><code>your prompts should feel a little delusional
+• make this 100x faster
+• delete half the codebase without breaking anything
+• turn every bug we've ever fixed into a property test
+• find all implicit invariants, formally prove them or find counterexamples</code></pre>
+      <div class="banner warn" style="margin-top:8px">
+        <span class="mark">!</span>
+        <div>
+          <h3>反面证据必须一起读</h3>
+          <p>
+            这条原帖的高赞回复里有 "did not go so well for me"、"at least for me it didn't work"。
+            它是"打开设计空间"的一次实验，不是开关：跑完必须验证，数字没过七问就不许汇报。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">02</div>
+      <h2>实证作弊码</h2>
+      <p class="lede">插在任务句后面即可。作用是逼它停止凭空猜瓶颈、停止口头宣布"已修复"，转去跑基准、抓日志。</p>
+<pre><code>be empirical. run the benchmark, paste the before and after,
+and tell me what limits the number.</code></pre>
+      <p class="lede">就一个词也行：</p>
+<pre><code>be empirical
+prove empirically</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">03</div>
+      <h2>复述对齐</h2>
+      <p class="lede">放在开工前，不是放在中途。复述错了，一句话就能纠。</p>
+<pre><code>restate in your own words what you think my goals are
+and what the problem i'm trying to solve is</code></pre>
+      <p class="lede">
+        进阶用法：先对着语音说十分钟，不用组织，思路乱也不要紧，再让它复述——复述会把它理出来。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">04</div>
+      <h2>加深而不加量</h2>
+      <p class="lede">任务越大越虚。这套只改提示词，不执行任务；看完改写版再发。</p>
+<pre><code>I want a deeper version of this task, not a bigger one.
+Before rewriting it, do four things:
+
+1. Say what a top professional in this field would do here that I'm not asking for.
+2. Name the rawest material they would start from instead of what has already been digested for me.
+3. Name the specific methods and tools they would use.
+4. Say what, other than you or me, would show the result is right.
+
+Then rewrite my prompt to ask for exactly that.</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">05</div>
+      <h2>换词：从"丝滑"到"优先进度披露"</h2>
+      <p class="lede">
+        想表达一种感觉但叫不出术语时用。说"做得更丝滑高级"基本无效；说 <code>optimistic UI</code> 或
+        <code>progressive disclosure</code>，模型立刻调出对应最佳实践。
+      </p>
+<pre><code>Teach me the expert words for what I'm building.
+Start from my own files and description, not a summary.
+
+1. Give 8 to 12 terms, ranked by how much each would change what gets built.
+   For each: the word, its meaning in one plain sentence, which part of my
+   description it names, one real project or paper that uses it that way
+   (with a link), and what it lets me ask an agent for.
+2. Pick 2 or 3 neighboring fields that solved the same shape of problem under
+   other names. For each, say what carries over, where the analogy breaks,
+   and which terms come back.
+3. Name what I didn't mention but should care about.
+4. Rewrite my description with the new words.
+
+Open every link and confirm it uses the term that way.
+Cut any citation you can't confirm.</code></pre>
+      <p class="note">最后两句是关键。不要求核对链接，就会收获一串看起来像论文的编造引用。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">06</div>
+      <h2>对抗审查</h2>
+      <p class="lede">让另一个视角来破坏这个改动，而且必须跑真实代码证明。</p>
+<pre><code>Break this change. Prove each finding with a run against the real code:
+a failing test, a repro script, or command output that shows the wrong behavior.
+Keep repros in your own worktree.
+
+Report each finding with a title, the exact command, the output it printed,
+and the output the intent requires. Leave out anything you did not run.
+No findings is a valid result.</code></pre>
+      <p class="note">关键在最后一句。不许"零发现"的结果，就会换来一堆凑数的意见。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">07</div>
+      <h2>语音脑暴，把隐性判断挖出来</h2>
+      <p class="lede">你先把流程倒出来，再让它把没说的问出来。<strong>一次只问一个问题</strong>是重点——一次抛十个，你会开始敷衍作答。</p>
+<pre><code>Potato, this is how I usually do this goal myself: &lt;流程倒出来&gt;
+
+I want you to think about how you can take this over completely from me.
+Before you begin, restate what you think my goal and process is in simple English
+so I can give you feedback and confirm it. I don't want you to start executing
+on this yet, let's focus on getting the process planned first.</code></pre>
+<pre><code>Help me figure out what I haven't told you about this process yet.
+Ask me questions about how I make decisions, where I get my information,
+how I check the work, and when you should ask me for help.
+Ask one question at a time, then walk me through a few examples
+so I can give you feedback before we automate this.</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">08</div>
+      <h2>纠偏短句</h2>
+      <p class="lede">跑偏时一句话就够，不需要解释。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>情况</th><th>说这句</th></tr></thead>
+          <tbody>
+            <tr><td>它开始修了，但你只要复现</td><td>我说的是复现，我没让你修。</td></tr>
+            <tr><td>它拿构建日志当证据</td><td>给我真实运行输出，不要构建日志。</td></tr>
+            <tr><td>文字开始有 AI 味</td><td>去 AI 味，不要破折号。</td></tr>
+            <tr><td>它在问可逆的事</td><td>直接做，做完给我看。</td></tr>
+            <tr><td>它给了个没验证的数字</td><td>这个数字的限速因素是什么？跑了几次？</td></tr>
+            <tr><td>它拿第一个设计就开工</td><td>先做三个原型，放一个开关后面，截图给我。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">09</div>
+      <h2>写进项目根的不是规则，是判据</h2>
+      <p class="lede">反例抓不到任何具体行为，只占窗口。</p>
+<pre><code>请编写高质量代码，注重可读性和可维护性，遵循最佳实践，注意边界情况。</code></pre>
+      <p class="lede">正例是判据加强制手段。后者是 lint 名字，不是形容词。</p>
+<pre><code>新增代码必须通过 `pnpm typecheck` 和 `pnpm test:unit`。
+禁止在 `src/features/**` 里直接调用 `fetch`，用 `src/lib/http.ts` 的 `request()`。
+这条由 eslint 规则 `no-raw-fetch` 强制。</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">顺序</div>
+      <h2>先复述，再开设计空间，最后才谈优化</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>用哪组</th><th>为什么这个顺序</th></tr></thead>
+          <tbody>
+            <tr><td>还没开工</td><td>03 复述对齐</td><td>方向错了，后面全白干，而纠错成本此时最低</td></tr>
+            <tr><td>任务本身虚</td><td>04 加深、05 换词</td><td>先弄清要什么，再谈怎么做</td></tr>
+            <tr><td>开始做了</td><td>01 许愿式、02 实证</td><td>逼它跳出局部最优，同时逼它交证据</td></tr>
+            <tr><td>做完了</td><td>06 对抗审查</td><td>自己审自己不算审</td></tr>
+            <tr><td>跑偏了</td><td>08 纠偏短句</td><td>解释越多，它越容易顺着你的解释跑偏</td></tr>
+            <tr><td>反复犯同一个错</td><td>09 长期判据</td><td>写第三遍就该变成 lint</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        提示词原句来自 Lauren Tan（@poteto）的公开帖子，中文为译文，MIT 许可。
+        各组的效果标注了原帖数据，只作参考，不当权威。
+      </p>
+      <p class="mono">potato v0.3.0 · 完整版含中英对照与出处：仓库 prompts/</p>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a> ·
+      <a href="./evidence.html">证据</a> ·
+      <a href="./index.html">首页</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -60,6 +60,12 @@ ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <
 
 拷贝从你动源文件那一刻起就开始漂，链接不会。
 
+## 当站点读
+
+https://rethymus.github.io/potato-skills/ —— 由 `main` 的 `docs/` 目录提供（Pages 源选 *Deploy from a branch*，`main` / `/docs`；不加第二个工作流，这是故意的）。
+
+页面是手写 HTML，会和 Markdown 源漂。第七项结构检查就是拦这个：每个页脚的版本号、每条原则标题、每份场景名、每组提示词，对不上 CI 就红。
+
 ## 检查这个包
 
 ```sh
@@ -67,7 +73,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-一条命令，九项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；结构不变量全过；文件名与路径卫生干净。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
+一条命令，九项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项专门盯站点与 Markdown 是否同步；文件名与路径卫生干净。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
 永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 

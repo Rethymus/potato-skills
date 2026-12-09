@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>potato · Agent 工程与提示词</title>
+<meta name="description" content="从 Lauren Tan (@poteto) 的方法蒸馏出的 Agent 工程手册：18 条原则、12 个场景流程、9 组提示词。每条带触发条件、自检问题和可跑的检查。">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">p</span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span><br>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./principles.html">原则 18</a>
+      <a href="./playbooks.html">场景 12</a>
+      <a href="./prompts.html">提示词 9</a>
+      <a href="./evidence.html">证据</a>
+      <a href="https://github.com/Rethymus/potato-skills">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="inner">
+        <span class="pill"><span class="dot"></span>预注册实验：全量包与 300 字通用纪律打平</span>
+        <h1>Agent 工程与提示词<br><span class="accent">potato</span></h1>
+        <p class="lead">
+          从 Lauren Tan（@poteto）的方法里蒸馏出来的一本<strong>可执行</strong>手册：18 条原则、12 个场景流程、9 组提示词。
+          不是读完点头的读物——每条都带触发条件、自检问题，和一条能跑的检查。
+        </p>
+        <div class="actions">
+          <a class="btn btn-dark" href="./principles.html">从原则开始 →</a>
+          <a class="btn btn-ghost" href="./evidence.html">先看证据</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">三层</div>
+      <h2>原则管判断，场景管流程，提示词管开口</h2>
+      <p class="lede">三层不重复。原则只在拿不准的时候用；场景是照着做的步骤；提示词是直接抄的句子。</p>
+
+      <div class="grid">
+        <a class="card" href="./principles.html">
+          <div class="num">18</div>
+          <h3>原则</h3>
+          <p>决定造多少、状态住在哪、什么才算证明。每条一个问题，答不上来就是没应用。</p>
+          <span class="tag">指挥词汇</span>
+        </a>
+        <a class="card" href="./playbooks.html">
+          <div class="num">12</div>
+          <h3>场景</h3>
+          <p>修 bug、调性能、重构、长跑、并行。按任务形态选，不按用户提到的工具选。</p>
+          <span class="tag">照着做</span>
+        </a>
+        <a class="card" href="./prompts.html">
+          <div class="num">9</div>
+          <h3>提示词</h3>
+          <p>需求说不清、AI 敷衍改两行、自述已修复。每组一个痛点，配一句能直接说的话。</p>
+          <span class="tag">直接抄</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">先读这个</div>
+      <h2>它没有证明自己比"随便写 300 字"更好</h2>
+
+      <div class="banner warn">
+        <span class="mark">!</span>
+        <div>
+          <h3>唯一的对照实验结果：平手</h3>
+          <p>
+            3 处缺陷的修 bug 任务，全量包、只留原则、300 字通用纪律各跑 3 次，9 次全部满分，方差为 0。
+            任务对当前模型太容易，测不出差异。所以<strong>默认不该全量加载</strong>：任务小就直接干，需要哪份场景文件再读哪份。
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr><th>测过什么</th><th>结果</th><th>怎么读</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>消融对照</strong><br>全量 / 原则 / 300 字</td>
+              <td>9/9 满分，中位数与极差都是 3 和 0</td>
+              <td>天花板，无信息量。不能当成"包有用"的证据</td>
+            </tr>
+            <tr>
+              <td><strong>触发准确率</strong><br>40 条请求 × 3 轮</td>
+              <td>precision 1.00，recall 0.90–0.95</td>
+              <td>误触发 0/60；稳定漏"把模糊想法说清楚"，已补进描述</td>
+            </tr>
+            <tr>
+              <td><strong>结构性引用</strong><br>18 条原则被引用次数</td>
+              <td>6 条零引用</td>
+              <td>零引用=正文永远读不到，已并入用到它的场景文件</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">完整台账、失败复盘和没做到的清单在 <a href="./evidence.html">证据</a> 页。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">目录</div>
+      <h2>五章</h2>
+      <div class="grid">
+        <a class="card" href="./principles.html">
+          <div class="num">01</div><h3>原则</h3>
+          <p>五组：核心、架构、验证、委派、元原则。编号沿用初版，缺的 6 条已并入场景文件。</p>
+          <span class="tag">18 条 · 8 分钟</span>
+        </a>
+        <a class="card" href="./playbooks.html">
+          <div class="num">02</div><h3>场景</h3>
+          <p>每个场景开头写清"用于什么"，末尾写退出条件。选错场景比不选更糟。</p>
+          <span class="tag">12 个 · 按任务形态</span>
+        </a>
+        <a class="card" href="./prompts.html">
+          <div class="num">03</div><h3>提示词</h3>
+          <p>从"许愿式指令"到"实证作弊码"，九组按痛点排。复述对齐是入口。</p>
+          <span class="tag">9 组 · 直接抄</span>
+        </a>
+        <a class="card" href="./evidence.html">
+          <div class="num">04</div><h3>证据</h3>
+          <p>预注册、判据、记分卡、失效条件。包括没测出来的和不敢下结论的。</p>
+          <span class="tag">含反面结论</span>
+        </a>
+        <a class="card" href="https://github.com/Rethymus/potato-skills">
+          <div class="num">05</div><h3>仓库</h3>
+          <p>源文件是 Markdown。改完跑一条命令，九项断言全绿才算完。</p>
+          <span class="tag">MIT · 可改</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">怎么用</div>
+      <h2>三条阅读路径</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>你的处境</th><th>先读</th><th>然后</th></tr></thead>
+          <tbody>
+            <tr><td>第一次来，想判断它值不值得装</td><td>证据页的"没测出差异"</td><td>再决定要不要读原则</td></tr>
+            <tr><td>手上正卡着一个具体任务</td><td>场景页找到对应形态</td><td>照着那份场景做，别先读原则</td></tr>
+            <tr><td>要改这个包本身</td><td>仓库的预注册与量具自检</td><td>改完跑 <code>harness_check.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:28px">
+        <div class="kicker">检查这个包</div>
+        <pre><code>git clone https://github.com/Rethymus/potato-skills.git
+cd potato-skills
+python evals/harness_check.py</code></pre>
+        <p class="lede" style="margin-bottom:0">
+          九项断言：探针在缺陷样本上变红、在参考修复上变绿；8 条判据逐条如此；计分器聚合算得对；
+          隔离扫描器分得清干净目录与混进指令文件的目录；开发环把未改样本判 0/8；样本单测能跑；
+          结构不变量全过；仓库里没有非 ASCII 文件名和本机路径。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        方法来自 <a href="https://poteto.fyi">Lauren Tan（@poteto）</a> 的公开长文与 <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，
+        MIT 许可。这一版改写成可执行的流程，判断与取舍由改写者负责。
+      </p>
+      <p class="mono">potato v0.3.0 · 内容与仓库同源，改一处两边都变</p>
+    </div>
+    <div class="mono">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a> ·
+      <a href="./evidence.html">证据</a> ·
+      <a href="./principles.html">原则</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
