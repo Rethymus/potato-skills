@@ -21,7 +21,7 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 | `prompts/` | Verbatim prompt originals, a text-debt audit procedure, a de-slop checklist. |
 | `glossary/` | 12 terms that make requirements precise. |
 | `evals/` | Pre-registered experiment, test fixtures, probes, scorer, invariant checker, colour gate, scorecard. |
-| `DESIGN.md` | Why the site looks the way it does: the palette and how each step is checked, the card and shadow recipe, the type scale, how the 3D potato is drawn, the seven effects that survive, and what it refuses to do. |
+| `DESIGN.md` | Why the site looks the way it does: the palette and how each step is checked, the card and shadow recipe, the type scale, where the potato comes from and why it is a rendered asset rather than drawn code, the seven effects that survive, and what it refuses to do. |
 | `docs/` | Site source: hand-written HTML, one CSS file, one JS file, no framework, no CDN, no font downloads. |
 
 ## How it routes
@@ -66,7 +66,7 @@ A copy drifts the moment you edit the source; a link cannot.
 
 https://rethymus.github.io/potato-skills/ — served from `docs/` on `main` (Pages source: *Deploy from a branch*, `main` / `/docs`; no second workflow, by design).
 
-The site exists to make the book readable, not to be looked at. Light is the primary theme, dark is the same skeleton with different values; one ochre accent, used only for things you can count or click; white cards on a hairline border; and one piece of personality — a potato in the hero that turns when you move the pointer, drawn by hand on a canvas in about 200 lines, no 3D library. The reasoning, the numbers, and what it refuses to do are in [`DESIGN.md`](DESIGN.md).
+The site exists to make the book readable, not to be looked at. Light is the primary theme, dark is the same skeleton with different values; one ochre accent, used only for things you can count or click; white cards on a hairline border; and one piece of personality — a potato in the hero that leans a few degrees as you move the pointer. It is a rendered asset, not code faking volume: two earlier attempts drew it on a canvas and both came out looking like crumpled foil, because hand-written flat shading can be neither photoreal nor cel-shaded, only something in between and worse than either. The reasoning, the numbers, and what it refuses to do are in [`DESIGN.md`](DESIGN.md).
 
 The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group, and every internal link. Break one and CI fails.
 

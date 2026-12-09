@@ -31,6 +31,14 @@
   --jade: #14715c;
   --rust: #b23a2b;
 
+  /* 土豆的四档色阶：和 --accent 同源，只是明度分开。
+     卡通渲染要的是「分立的色块」，不是连续渐变，所以每档必须是实色。 */
+  --spud-hi:   #fbebcd;
+  --spud-base: #e9bc78;
+  --spud-deep: #c08a42;
+  --spud-line: #8a5e1e;
+  --spud-spot: #a5701f;
+
   --shadow-1: 0 1px 2px rgba(16, 24, 40, .05);
   --shadow-2: 0 2px 4px -2px rgba(16, 24, 40, .06), 0 12px 28px -18px rgba(16, 24, 40, .22);
   --shadow-3: 0 4px 8px -4px rgba(16, 24, 40, .07), 0 28px 60px -32px rgba(16, 24, 40, .28);
@@ -75,6 +83,13 @@ html[data-theme="dark"] {
 
   --jade: #62caae;
   --rust: #ef8d76;
+
+  /* 深色底上整体压暗一档，但描边要抬亮：纯深描边在近黑背景上会化掉 */
+  --spud-hi:   #f2dcb4;
+  --spud-base: #cfa159;
+  --spud-deep: #96671f;
+  --spud-line: #7a5218;
+  --spud-spot: #8a5a1a;
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
   --shadow-2: 0 2px 4px -2px rgba(0, 0, 0, .5), 0 14px 30px -20px rgba(0, 0, 0, .8);
@@ -391,34 +406,66 @@ html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
 }
 .hero-stats span { font-size: 11.5px; color: var(--faint); letter-spacing: .02em; }
 
-/* 土豆台：一颗能跟着指针转的土豆。canvas 由 app.js 画，这里只管框和光 */
+/* 土豆台：一颗渲染好的土豆，整颗随指针轻微倾斜。
+   素材是渲染产物（spud.webp），不是代码算出来的体积——CSS 只负责摆位和倾斜，
+   所以不存在「面片感」「发丝缝」这类自己造假 3D 才会有的毛病。 */
 .spud-stage {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1 / 1;
-  max-height: 460px;
   isolation: isolate;
+  perspective: 900px;
+  /* 略微下沉：和标题块的重心对齐，而不是跟整列几何居中 */
+  margin-top: clamp(0px, 2.4vw, 34px);
 }
 .spud-stage::before {
   content: "";
   position: absolute;
-  inset: 6% 4% 0;
+  inset: 16% 12% 12%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--accent-soft), transparent 72%);
+  background: radial-gradient(closest-side, var(--accent-soft), transparent 70%);
   z-index: -1;
 }
-#spud3d {
+.spud-tilt {
+  -webkit-appearance: none;
+  appearance: none;
   display: block;
-  width: 100%;
-  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  width: min(100%, 296px);
+  transform-style: preserve-3d;
+  transition: transform var(--dur-2) var(--ease);
+  will-change: transform;
   cursor: grab;
   touch-action: pan-y;
 }
-#spud3d:active { cursor: grabbing; }
+.spud-tilt:active { cursor: grabbing; }
+.spud-tilt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 12px;
+  border-radius: 50%;
+}
+.spud-tilt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 22px 30px rgba(16, 24, 40, .16));
+  /* 挤压放在内层：父级的倾斜用 transition，两者不能抢同一个 transform */
+  transition: transform 420ms var(--spring);
+}
+.spud-tilt[data-pop="1"] img { transform: scale(1.035, .955); }
+html[data-theme="dark"] .spud-tilt img {
+  /* 深色底上同一张图会「发亮」：压明度、降饱和，再往冷里偏一点。
+     黑色背景上投影本来就不存在，换成一小圈极淡的暖反射，让它有地方待着。 */
+  filter: brightness(.80) saturate(.84) contrast(1.03)
+          drop-shadow(0 0 70px rgba(227, 177, 119, .12));
+}
 .spud-hint {
   position: absolute;
-  left: 50%; bottom: 2%;
+  left: 50%; bottom: -6px;
   transform: translateX(-50%);
   font: 500 10px/1 ui-monospace, "JetBrains Mono", monospace;
   letter-spacing: .12em;
@@ -434,7 +481,7 @@ html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
 .spud-bubble {
   position: absolute;
   left: 50%;
-  bottom: 12%;
+  bottom: 84%;
   transform: translate(-50%, 8px);
   max-width: 15em;
   padding: 10px 14px;
@@ -786,7 +833,8 @@ ul.plain li::before {
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero-copy { max-width: none; }
-  .spud-stage { max-height: 320px; aspect-ratio: 4 / 3; margin-top: 8px; }
+  .spud-tilt { width: min(100%, 300px); }
+  .spud-stage { margin-top: 10px; }
   .grid, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -804,10 +852,14 @@ ul.plain li::before {
 }
 @media (max-width: 520px) {
   :root { --head-h: 56px; }
+  /* 430 宽时四项满打满算差十几像素，最右一项会被切掉半截；
+     收紧内边距和字号，比让它横向滚动更像成品 */
+  .nav { gap: 0; padding: 3px; }
+  .nav a { padding: 6px 9px; font-size: 12.5px; }
   h1 { font-size: clamp(28px, 8.4vw, 36px); }
   .hero-stats { gap: 20px; row-gap: 14px; }
   .hero-stats b { font-size: 18px; }
-  .spud-stage { max-height: 280px; }
+  .spud-tilt { width: min(100%, 240px); }
   .btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
 }
 
