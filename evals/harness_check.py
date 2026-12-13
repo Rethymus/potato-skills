@@ -11,10 +11,12 @@
   7. 样本自带的单元测试必须能跑。挂了说明样本被改坏，后面的结论都无效。
   8. 结构不变量必须全过。
   9. 文件名与路径卫生必须干净。
- 10. 配色门禁这杆秤自己要准：白/黑=21、AA 边界 4.54 都得称对。
- 11. 两套主题的 token 实算必须全过 AA。
+ 10. 配色门禁这杆秤自己要准：白/黑=21、AA 边界 4.54、同色=1.00 都得称对。
+ 11. 两套主题的 token 对与交互状态对必须全过 AA（36 + 12，共 48 对）。
+ 12. 历史 Bug 的随机压力规则全过：先证明 8 个旧缺陷能被重新咬住，
+     再用随机与极端输入撞参考修复、门禁、计分器、配色、卫生、隔离、站点同步。
 
-退出码 0 = 十一条都符合预期，1 = 有一条不符。
+退出码 0 = 十二条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -46,7 +48,8 @@ expect("structural invariants pass", ["evals/invariants.py"], 0, cwd=os.path.dir
 expect("publish hygiene is clean", ["evals/hygiene.py"], 0, cwd=os.path.dirname(HERE))
 expect("contrast math is trustworthy", ["evals/contrast.py", "--self-test"], 0,
        cwd=os.path.dirname(HERE))
-expect("both themes pass WCAG AA", ["evals/contrast.py"], 0, cwd=os.path.dirname(HERE))
+expect("both themes pass WCAG AA (36 tokens + 12 states)", ["evals/contrast.py"], 0, cwd=os.path.dirname(HERE))
+expect("random stress rules catch historical bugs", ["stress.py", "--iters", "60"], 0)
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:

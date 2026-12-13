@@ -166,12 +166,17 @@ def i7():
             bad.append(f"playbooks.html 缺场景 {stem}")
 
     lib = open("prompts/library.md", encoding="utf-8").read()
-    groups = re.findall(r"^## (\d+)\s", lib, re.M)
+    # 组标题是二或三级（三级挂在「## 阶段N」底下），阶段标题不以数字开头，不会误匹配
+    groups = re.findall(r"^#{2,3} (\d+)\s", lib, re.M)
     qh = open(os.path.join("docs", "prompts.html"), encoding="utf-8").read()
-    if len(groups) != 9:
-        bad.append(f"prompts/library.md 分组数变成 {len(groups)}，页面与文案要同步")
+    # 页面上的组号写在 .pgroup-num 里；kicker 留给阶段标题，不再承担编号。
+    page = [int(n) for n in re.findall(r'<span class="pgroup-num">(\d+)</span>', qh)]
+    if not groups:
+        bad.append("prompts/library.md 没有分组")
+    elif len(page) != len(groups):
+        bad.append(f"prompts.html 有 {len(page)} 组，prompts/library.md 有 {len(groups)} 组")
     for g in groups:
-        if f'<div class="kicker">{int(g):02d}</div>' not in qh:
+        if int(g) not in page:
             bad.append(f"prompts.html 缺第 {g} 组")
     return bad
 

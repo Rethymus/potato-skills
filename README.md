@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -20,7 +20,7 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 | `playbooks/` | 12 task files: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring. |
 | `prompts/` | Verbatim prompt originals, a text-debt audit procedure, a de-slop checklist. |
 | `glossary/` | 12 terms that make requirements precise. |
-| `evals/` | Pre-registered experiment, test fixtures, probes, scorer, invariant checker, colour gate, scorecard. |
+| `evals/` | Pre-registered experiment, test fixtures, probes, scorer, invariant checker, colour gate, scorecard, seeded random stress rules for every historical bug class. |
 | `DESIGN.md` | Why the site looks the way it does: the palette and how each step is checked, the card and shadow recipe, the type scale, where the potato comes from and why it is a rendered asset rather than drawn code, the seven effects that survive, and what it refuses to do. |
 | `docs/` | Site source: hand-written HTML, one CSS file, one JS file, no framework, no CDN, no font downloads. |
 
@@ -70,6 +70,8 @@ The site exists to make the book readable, not to be looked at. Light is the pri
 
 The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group, and every internal link. Break one and CI fails.
 
+The prompt page is the one place with a left rail: eleven prompts grouped under her own six stages (understand, design, build, verify, overnight, principles), not by popularity. Each rail item expands three lines — the pain, when to use it, what the original sentence looks like — on hover or keyboard focus, and stays open on touch devices where there is no hover. Colors are checked in two layers: 36 token pairs plus 12 interaction states. The second layer exists because the first cannot see a combination nobody declared: the navigation's hovered item was `--ink` on `--ink`, 1.00:1 in both themes, and no token pair could ever have caught it.
+
 ## Check the pack
 
 ```sh
@@ -77,7 +79,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-One command, eleven assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; and both themes clear WCAG AA. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+One command, twelve assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; and both themes clear WCAG AA across 36 token pairs plus 12 interaction states; seeded stress rules reintroduce all eight old defects, then throw random and extreme inputs at the fixes and at every gate that let those defects through. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
 A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 

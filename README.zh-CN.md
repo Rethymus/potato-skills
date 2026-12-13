@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -20,7 +20,7 @@
 | `playbooks/` | 12 个任务文件：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能。 |
 | `prompts/` | 原版提示词原文、文本清债流程、去 AI 味清单。 |
 | `glossary/` | 12 个能把需求说准的术语。 |
-| `evals/` | 预注册实验、测试素材、探针、计分脚本、不变量检查器、配色门禁、记分卡。 |
+| `evals/` | 预注册实验、测试素材、探针、计分脚本、不变量检查器、配色门禁、记分卡，以及每个历史 Bug 类别的定种子随机压力规则。 |
 | `DESIGN.md` | 站点为什么长这样：配色与逐对实算、卡片与阴影配方、字号阶梯、土豆的素材从哪来（以及为什么不自己画）、只留下的七种动效、以及不做什么。 |
 | `docs/` | 站点源码，手写 HTML + 一份 CSS + 一份 JS，无框架、无 CDN、不下载字体。 |
 
@@ -68,6 +68,8 @@ https://rethymus.github.io/potato-skills/ —— 由 `main` 的 `docs/` 目录�
 
 页面是手写 HTML，会和 Markdown 源漂。第七项结构检查就是拦这个：每个页脚的版本号、每条原则标题、每份场景名、每组提示词、每条站内链接，对不上 CI 就红。
 
+提示词页是全站唯一有左栏的一页：11 组按她自己的六个阶段排（理解、设计、构建、验证、夜间、原则），不按热度。每个条目在悬停或键盘聚焦时展开三行——痛在哪、什么时候用、原话长什么样；触摸设备没有悬停，所以那边常显。配色分两层验：36 对 token 加 12 对交互状态。第二层必须有，因为第一层看不见一个没人声明过的组合：导航的悬停项是 `--ink` 压在 `--ink` 上，两套主题都算出 1.00:1，任何 token 对都抓不到它。
+
 ## 检查这个包
 
 ```sh
@@ -75,7 +77,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-一条命令，十一项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项盯站点与 Markdown 是否同步；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 token 实算，全部过 AA。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
+一条命令，十二项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项盯站点与 Markdown 是否同步；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 36 对 token 加 12 对交互状态实算，全部过 AA；定种子的压力规则先让八个旧缺陷逐个复活，再用随机和极端输入撞修复本身与当初漏掉它们的门禁。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
 永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 

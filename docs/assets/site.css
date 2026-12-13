@@ -21,6 +21,10 @@
   --muted:  #4e5761;   /* 浅底上要压深一档，否则 4.5 拿不到 */
   --faint:  #636c75;
 
+  /* 药丸导航的底面。原本是 surface 72% 叠 bg，隐式混合让门禁算不准，
+     现在算出实值直接给：color-mix 的实际结果是 #fcfcfd */
+  --nav-face: #fcfcfd;
+
   --line:   rgba(16, 20, 24, .08);
   --line-2: rgba(16, 20, 24, .16);
 
@@ -48,6 +52,17 @@
   --r-3: 20px;
   --r-4: 28px;
 
+  /* 间距是一条序列，不是一堆数。相邻两级比值 1.5–1.75，不许出现「12 紧接着 152」。
+     一级 4 只用于图标与字之间；正文层级从三级起。
+     判据与用法见 DESIGN.md 第 7 节：同组内 ≤ --sp-4，跨组 ≥ --sp-5。 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 14px;
+  --sp-4: 22px;
+  --sp-5: 34px;
+  --sp-6: 56px;
+  --sp-7: 88px;
+
   --dur-1: 130ms;
   --dur-2: 220ms;
   --dur-3: 380ms;
@@ -73,6 +88,8 @@ html[data-theme="dark"] {
   --ink-2:  #c3cad1;
   --muted:  #98a1a9;
   --faint:  #79838b;
+
+  --nav-face: #111416;
 
   --line:   rgba(255, 255, 255, .08);
   --line-2: rgba(255, 255, 255, .15);
@@ -151,7 +168,7 @@ pre code { padding: 0; background: none; white-space: pre; }
 
 strong, b { font-weight: 600; color: var(--ink); }
 img, canvas, svg { max-width: 100%; }
-hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-5) 0; }
 
 .sr {
   position: absolute; width: 1px; height: 1px;
@@ -241,7 +258,16 @@ html[data-theme="dark"] .field {
   color: var(--faint);
 }
 
-/* 药丸导航：容器是底，当前项是实心药丸。位置由 JS 量，不写死 */
+/* 药丸导航：容器是底，当前项是实心实药丸。位置由 JS 量，不写死。
+
+   状态矩阵（六个状态，缺一个就会在某个主题下看不见字）：
+     default         --muted on --nav-face
+     hover           JS 把药丸滑到指针下 → 文字必须翻成 --bg（不是 --ink，那等于同色）
+     active          同 hover
+     focus-visible   同 hover，键盘与指针同权
+     current         实心药丸 + --bg
+     covered         药丸压着的任意一项，由 JS 打 data-covered，与 current 同一套翻色
+   1.0:1 的格子由 evals/contrast.py 的 STATE_PAIRS 拦。 */
 .nav {
   position: relative;
   display: flex;
@@ -250,7 +276,7 @@ html[data-theme="dark"] .field {
   margin-left: auto;
   padding: 4px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: var(--nav-face);
   box-shadow: inset 0 0 0 1px var(--line);
   min-width: 0;
   overflow-x: auto;
@@ -271,7 +297,13 @@ html[data-theme="dark"] .field {
 }
 .nav a:hover { color: var(--ink); text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-.nav[data-pill="1"] a[aria-current="page"] { color: var(--bg); }
+
+/* 药丸一旦滑到某一项底下，那一项的文字必须反相。
+   漏掉 data-covered 就是这版之前 hover 看不见字的直接原因：
+   hover 项被写成 --ink，而药丸底也是 --ink，两套主题都算出 1.00:1。 */
+.nav[data-pill="1"] a[aria-current="page"],
+.nav[data-pill="1"] a[data-covered="1"] { color: var(--bg); }
+.nav[data-pill="1"] a[data-covered="1"]:hover { text-decoration: none; }
 .nav-pill {
   position: absolute;
   left: 0; top: 4px;
@@ -307,13 +339,19 @@ html[data-theme="dark"] .field {
 html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
 .theme-btn .ico {
   position: absolute;
-  top: 50%; font-size: 10px; line-height: 1;
+  top: 50%;
+  font-size: 10px;
+  line-height: 1;
   transform: translateY(-50%);
-  color: var(--faint);
-  transition: color var(--dur-1);
+  color: var(--muted);
+  transition: opacity var(--dur-1);
 }
-.theme-btn .ico-sun { left: 6px; }
-.theme-btn .ico-moon { right: 6px; }
+/* 圆滑到哪侧就占住哪侧，所以只显示对侧那个图标。
+   两个都显示会被圆压掉一半，看起来像颗没画完的按钮。 */
+.theme-btn .ico-sun { left: 6px; opacity: 0; }
+.theme-btn .ico-moon { right: 6px; opacity: 1; }
+html[data-theme="dark"] .theme-btn .ico-sun { opacity: 1; }
+html[data-theme="dark"] .theme-btn .ico-moon { opacity: 0; }
 
 /* ── 5. 首屏 ────────────────────────────────────────────────────────── */
 
@@ -346,9 +384,9 @@ html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
   flex: none;
 }
 
-.hero-title { margin: 20px 0 0; }
+.hero-title { margin: var(--sp-4) 0 0; }
 .hero-title .line2 { display: block; color: var(--accent); }
-.hero .lede { margin-top: 18px; }
+.hero .lede { margin-top: var(--sp-4); }
 
 .lede {
   font-size: 16.5px;
@@ -357,7 +395,7 @@ html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
 }
 .lede strong { color: var(--ink); }
 
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--sp-5); }
 
 .btn {
   display: inline-flex;
@@ -393,8 +431,8 @@ html[data-theme="dark"] .theme-btn .knob { transform: translateX(18px); }
   display: flex;
   flex-wrap: wrap;
   gap: 28px;
-  margin-top: 34px;
-  padding-top: 22px;
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
   border-top: 1px solid var(--line);
 }
 .hero-stats div { display: flex; flex-direction: column; gap: 3px; }
@@ -501,10 +539,10 @@ html[data-theme="dark"] .spud-tilt img {
 
 /* ── 6. 内容页页头 ──────────────────────────────────────────────────── */
 
-.pagehead { padding-block: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 32px); }
+.pagehead { padding-block: clamp(var(--sp-4), 4vw, var(--sp-6)) clamp(var(--sp-4), 3vw, var(--sp-5)); }
 .pagehead h1 { max-width: 22ch; }
-.pagehead .lede { margin-top: 16px; max-width: 56ch; }
-.pagehead .pill { margin-bottom: 16px; }
+.pagehead .lede { margin-top: var(--sp-3); max-width: 56ch; }
+.pagehead .pill { margin-bottom: var(--sp-3); }
 
 .pill {
   display: inline-flex;
@@ -530,29 +568,29 @@ html[data-theme="dark"] .spud-tilt img {
 /* ── 7. 段 ──────────────────────────────────────────────────────────── */
 
 .band {
-  padding-block: clamp(44px, 6vw, 76px);
+  padding-block: clamp(var(--sp-5), 4.6vw, var(--sp-6));
   border-top: 1px solid var(--line);
 }
 .band:first-of-type { border-top: 0; }
-.band .lede { margin-top: 12px; }
+.band .lede { margin-top: var(--sp-3); }
 
 .kicker {
   font: 500 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--faint);
-  margin-bottom: 12px;
+  margin-bottom: var(--sp-3);
 }
 h2 + .lede { color: var(--muted); }
 .note {
-  margin-top: 18px;
+  margin-top: var(--sp-4);
   font-size: 13px;
   line-height: 1.65;
   color: var(--faint);
 }
 .accent { color: var(--accent); }
-.mt-2 { margin-top: 20px; }
-.mt-3 { margin-top: 28px; }
+.mt-2 { margin-top: var(--sp-4); }
+.mt-3 { margin-top: var(--sp-5); }
 
 /* ── 8. 卡片 ────────────────────────────────────────────────────────── */
 
@@ -597,8 +635,8 @@ a.card:hover {
 
 /* ── 9. 原则条目 ────────────────────────────────────────────────────── */
 
-.group { margin-top: clamp(32px, 4vw, 48px); }
-.group:first-of-type { margin-top: 8px; }
+.group { margin-top: var(--sp-6); }
+.group:first-of-type { margin-top: var(--sp-2); }
 .group-head {
   display: flex;
   align-items: baseline;
@@ -645,12 +683,12 @@ a.card:hover {
   text-transform: uppercase;
   color: var(--faint);
 }
-.item-body { grid-column: 2; margin-top: 10px; max-width: var(--read); }
+.item-body { grid-column: 2; margin-top: var(--sp-2); max-width: var(--read); }
 .item { grid-template-columns: 3.2rem minmax(0, 74ch); }
 .item-body ul { padding-left: 1.05em; }
 .item-body li { font-size: 14.5px; line-height: 1.72; color: var(--ink-2); }
 .item-check {
-  margin-top: 12px;
+  margin-top: var(--sp-3);
   padding: 10px 14px;
   border-radius: var(--r-1);
   background: var(--accent-soft);
@@ -689,7 +727,7 @@ a.card:hover {
   color: var(--ink-2);
   flex: none;
 }
-.callout h3 { font-size: 15px; margin-bottom: 6px; }
+.callout h3 { font-size: 15px; margin-bottom: var(--sp-2); }
 .callout p { font-size: 14px; line-height: 1.7; color: var(--ink-2); }
 .callout.warn { border-color: color-mix(in srgb, var(--rust) 30%, var(--line-2)); }
 .callout.warn .mark { background: color-mix(in srgb, var(--rust) 12%, transparent); color: var(--rust); }
@@ -733,7 +771,7 @@ table code { white-space: nowrap; }
 
 .codebox {
   position: relative;
-  margin-top: 18px;
+  margin-top: var(--sp-4);
   border-radius: var(--r-2);
   border: 1px solid var(--line);
   background: var(--surface-3);
@@ -767,7 +805,7 @@ table code { white-space: nowrap; }
 
 /* ── 13. 列表与正文 ─────────────────────────────────────────────────── */
 
-ul.plain { list-style: none; padding: 0; margin-top: 16px; }
+ul.plain { list-style: none; padding: 0; margin-top: var(--sp-3); }
 ul.plain li {
   position: relative;
   padding-left: 22px;
@@ -789,13 +827,13 @@ ul.plain li::before {
 /* ── 14. 页脚 ───────────────────────────────────────────────────────── */
 
 .foot {
-  margin-top: clamp(48px, 7vw, 88px);
-  padding-block: 36px 44px;
+  margin-top: clamp(var(--sp-6), 7vw, var(--sp-7));
+  padding-block: var(--sp-5) var(--sp-6);
   border-top: 1px solid var(--line);
 }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; }
 .foot p { color: var(--faint); font-size: 12.5px; max-width: 54ch; line-height: 1.7; }
-.foot p + p { margin-top: 10px; }
+.foot p + p { margin-top: var(--sp-2); }
 .foot .mono { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .04em; }
 .foot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .foot-links { display: flex; flex-direction: column; gap: 8px; text-align: right; }
@@ -825,16 +863,203 @@ ul.plain li::before {
 @view-transition { navigation: auto; }
 .hero-title { view-transition-name: page-title; }
 ::view-transition-group(page-title) { animation-duration: var(--dur-3); }
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: var(--dur-3); }
 
-/* ── 16. 响应式 ─────────────────────────────────────────────────────── */
+/* ── 15. 换肤：从按钮圆心扩散的 iris wipe ──────────────────────────────
+
+   为什么不给每个元素加 color/background 的 transition：主题一变，几百个元素
+   同时插值，中间帧是一片浑水，而且每一帧都在重排。View Transitions 拍两张
+   静态图，只用 clip-path 的圆去揭幕，重排次数为零。
+
+   old 的默认 cross-fade 必须关掉，否则圆还没长开就已经糊成一半一半；
+   那是「渐变」，不是「水波」。 */
+
+.site-head { view-transition-name: site-head; }
+.progress { view-transition-name: read-progress; }
+
+/* 吸顶元素必须单独命名，否则会被拍进 root 快照，扩散到它时出现两层顶栏。
+   命名之后再把自己的过渡也关掉：它们本来就该原地不动。 */
+::view-transition-group(site-head),
+::view-transition-group(read-progress),
+::view-transition-old(site-head),
+::view-transition-new(site-head),
+::view-transition-old(read-progress),
+::view-transition-new(read-progress) { animation: none; }
+
+::view-transition-old(root) { animation: none; z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-iris 520ms var(--ease) both;
+}
+@keyframes vt-iris {
+  from { clip-path: circle(0 at var(--pour-x, 50%) var(--pour-y, 0px)); }
+  to   { clip-path: circle(var(--pour-r, 150vmax) at var(--pour-x, 50%) var(--pour-y, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* ── 16. 文档双栏：左栏是位置指示器，不是一跳了之的目录 ────────────────
+
+   桌面：左栏常驻，滚到哪一节就亮哪一项（scroll-spy），
+   hover 或键盘聚焦时展开三行：痛在哪、什么时候用、原话长什么样。
+   这个展开叫渐进披露，靠 grid-template-rows 0fr→1fr 做，不改高度不重排。
+
+   触摸设备没有 hover，所以细节层在 (hover: none) 下直接常显。
+   手机上左栏收成横向索引条，细节由正文承担——正文本身是完整的。 */
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: clamp(var(--sp-5), 4vw, var(--sp-6));
+  align-items: start;
+}
+.doc-body { min-width: 0; }
+.doc-body > .pagehead { padding-top: 0; }
+
+.rail {
+  position: sticky;
+  top: calc(var(--head-h) + var(--sp-4));
+  max-height: calc(100vh - var(--head-h) - var(--sp-6));
+  overflow-y: auto;
+  padding-right: var(--sp-1);
+  scrollbar-width: thin;
+}
+.rail-title {
+  font: 500 10px/1 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 var(--sp-3);
+  padding-left: 12px;
+}
+.rail-stage { margin-top: var(--sp-4); }
+.rail-stage:first-of-type { margin-top: 0; }
+.rail-stage-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: var(--sp-2);
+  padding-left: 12px;
+}
+.rail-item {
+  position: relative;
+  display: block;
+  padding: 6px 8px 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  transition: color var(--dur-1), background var(--dur-1);
+}
+/* 竖条只在三种时候长出来：悬停、键盘聚焦、当前节。
+   它比「滑块旋转」这类位移更省：只动 transform，不碰布局。 */
+.rail-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform var(--dur-2) var(--ease);
+}
+.rail-item:hover,
+.rail-item:focus-visible { color: var(--ink); background: var(--surface); text-decoration: none; }
+.rail-item:hover::before,
+.rail-item:focus-visible::before,
+.rail-item[aria-current="true"]::before { transform: scaleY(1); }
+.rail-item[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.rail-num {
+  font: 500 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--faint);
+  margin-right: 6px;
+}
+.rail-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-2) var(--ease), opacity var(--dur-2);
+}
+.rail-detail > span { display: block; overflow: hidden; }
+.rail-item:hover .rail-detail,
+.rail-item:focus-visible .rail-detail { grid-template-rows: 1fr; opacity: 1; }
+.rail-detail b {
+  display: block;
+  font: 600 9.5px/1.7 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-top: var(--sp-2);
+}
+.rail-detail i {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 一组提示词：编号 + 标题 + 导语 + 代码。组与组之间靠间距分层，不靠分割线 */
+.pgroup { margin-top: var(--sp-6); max-width: calc(var(--read) + 4ch); }
+.pgroup:first-of-type { margin-top: var(--sp-5); }
+.pgroup-head { display: flex; align-items: baseline; gap: var(--sp-2); }
+.pgroup-num {
+  font: 500 11px/1 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.pgroup-head h3 { font-size: 19px; letter-spacing: -.015em; }
+.pgroup .lede { margin-top: var(--sp-2); }
+.pgroup .codebox:first-of-type { margin-top: var(--sp-4); }
+
+/* 窄屏上「复制」按钮会压住代码第一行的尾巴，给它让出一条 */
+@media (max-width: 640px) {
+  .codebox pre { padding-right: 58px; }
+}
+
+/* ── 17. 响应式 ─────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .rail {
+    position: static;
+    max-height: none;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0 0 var(--sp-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail-title, .rail-stage-name { display: none; }
+  .rail-stage { display: contents; }
+  .rail-item {
+    flex: none;
+    white-space: nowrap;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  .rail-item::before { display: none; }
+  .rail-detail { display: none; }
+}
+/* 触摸设备没有 hover，细节层不能只在指针下才存在 */
+@media (hover: none) and (min-width: 1024px) {
+  .rail-detail { grid-template-rows: 1fr; opacity: 1; }
+}
 
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero-copy { max-width: none; }
   .spud-tilt { width: min(100%, 300px); }
-  .spud-stage { margin-top: 10px; }
+  .spud-stage { margin-top: var(--sp-2); }
   .grid, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {

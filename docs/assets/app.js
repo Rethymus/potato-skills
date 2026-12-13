@@ -15,6 +15,7 @@
   /* ── 1. 主题 ──────────────────────────────────────────────────────── */
 
   var KEY = "potato:theme";
+  var vt = null;   // 正在播的那场视图过渡，连点时要能掐掉
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -47,10 +48,24 @@
     var x = r.left + r.width / 2;
     var y = r.top + r.height / 2;
 
+    // 不支持视图过渡、或用户要求减少动态：瞬时换，不泼水
     if (!doc.startViewTransition || reduce.matches) { paint(next); return; }
+
+    // 圆要长到能盖住最远的那个角，否则扩散到最后四周会剩一圈旧主题
+    var far = Math.max(
+      Math.hypot(x, y),
+      Math.hypot(innerWidth - x, y),
+      Math.hypot(x, innerHeight - y),
+      Math.hypot(innerWidth - x, innerHeight - y)
+    );
     root.style.setProperty("--pour-x", x + "px");
     root.style.setProperty("--pour-y", y + "px");
-    doc.startViewTransition(function () { paint(next); });
+    root.style.setProperty("--pour-r", Math.ceil(far) + "px");
+
+    // 连点两次不许叠两层快照：上一场还没播完就先掐掉
+    if (vt && vt.skipTransition) vt.skipTransition();
+    vt = doc.startViewTransition(function () { paint(next); });
+    if (vt.finished) vt.finished.then(function () { vt = null; }, function () { vt = null; });
   }
   $$("[data-theme-btn]").forEach(function (b) {
     b.addEventListener("click", toggleTheme);
@@ -103,6 +118,9 @@
       else nav.setAttribute("data-fresh", "1");
       pill.style.width = r.width + "px";
       pill.style.transform = "translateX(" + (r.left - base.left - 4) + "px)";
+      // 药丸压到谁身上，谁就得翻色。少这一步，hover 项就是 ink on ink = 1:1
+      $$("a", nav).forEach(function (a) { a.removeAttribute("data-covered"); });
+      el.setAttribute("data-covered", "1");
       if (first) {
         first = false;
         requestAnimationFrame(function () { nav.removeAttribute("data-fresh"); });
@@ -120,7 +138,58 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { place(cur, false); });
   })();
 
-  /* ── 4. 首屏计数 ──────────────────────────────────────────────────── */
+  /* ── 4. 左栏位置指示器（只提示词页有） ───────────────────────────── */
+
+  (function rail() {
+    var rail = $("[data-rail]");
+    if (!rail) return;
+    var items = $$("[data-spy]", rail);
+    if (!items.length) return;
+
+    var targets = [];
+    items.forEach(function (a) {
+      var t = doc.getElementById(a.getAttribute("data-spy"));
+      if (t) targets.push(t);
+    });
+    if (!targets.length) return;
+
+    function setCurrent(id) {
+      items.forEach(function (a) {
+        if (a.getAttribute("data-spy") === id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    // 判据是「谁的顶边已经进入视口上四成，且其中最靠下的那个」。
+    // 只判「越过吸顶线」会差一点点：锚点跳转时 scroll-padding 把标题停在吸顶线下方
+    // 十几像素处，那一节反而不算越过，指示器就停在上一节。
+    var tick = false;
+    function sync() {
+      tick = false;
+      var limit = innerHeight * 0.4;
+      var best = null, bestTop = -Infinity;
+      targets.forEach(function (t) {
+        var top = t.getBoundingClientRect().top;
+        if (top <= limit && top > bestTop) { bestTop = top; best = t; }
+      });
+      setCurrent((best || targets[0]).id);
+    }
+    function queue() {
+      if (tick) return;
+      tick = true;
+      // 用定时器节流而不是 rAF：这里只读 11 个矩形，成本可忽略；
+      // 而 rAF 在没有合成器的环境（无头截图、部分嵌入浏览器）里不回调，
+      // 会让指示器永远停在第一节。
+      setTimeout(sync, 16);
+    }
+    addEventListener("scroll", queue, { passive: true });
+    // 某些嵌入环境里 window 收不到滚动，document 捕获能兜住；重复触发会被 tick 吃掉
+    doc.addEventListener("scroll", queue, { passive: true, capture: true });
+    addEventListener("resize", queue);
+    sync();
+  })();
+
+  /* ── 5. 首屏计数 ──────────────────────────────────────────────────── */
 
   function countUp(el) {
     var to = +el.getAttribute("data-count");
