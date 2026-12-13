@@ -15,8 +15,11 @@
  11. 两套主题的 token 对与交互状态对必须全过 AA（36 + 12，共 48 对）。
  12. 历史 Bug 的随机压力规则全过：先证明 8 个旧缺陷能被重新咬住，
      再用随机与极端输入撞参考修复、门禁、计分器、配色、卫生、隔离、站点同步。
+ 13. 垂直节奏：四类间距按 em 声明、五类规则齐全、内容块没有裸 px margin；
+     本机有 Chrome 时再实测五页的相邻元素，0 间隙与非标题对低于 0.6 行都算红。
+     没有浏览器时这一段 SKIP，不算失败——CI 跑的就是 SKIP 这条路。
 
-退出码 0 = 十二条都符合预期，1 = 有一条不符。
+退出码 0 = 十三条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -50,6 +53,8 @@ expect("contrast math is trustworthy", ["evals/contrast.py", "--self-test"], 0,
        cwd=os.path.dirname(HERE))
 expect("both themes pass WCAG AA (36 tokens + 12 states)", ["evals/contrast.py"], 0, cwd=os.path.dirname(HERE))
 expect("random stress rules catch historical bugs", ["stress.py", "--iters", "60"], 0)
+expect("vertical rhythm: em flow, no zero gaps", ["evals/rhythm.py"], 0,
+       cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:

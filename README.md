@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.8.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -79,7 +79,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-One command, twelve assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; and both themes clear WCAG AA across 36 token pairs plus 12 interaction states; seeded stress rules reintroduce all eight old defects, then throw random and extreme inputs at the fixes and at every gate that let those defects through. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+One command, thirteen assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; both themes clear WCAG AA across 36 token pairs plus 12 interaction states; and the vertical rhythm gate measures every adjacent pair of blocks in a real browser and fails on any zero gap or any non-heading pair under 0.6 of a line — it skips itself when no browser is present, which is what CI does; seeded stress rules reintroduce all eight old defects, then throw random and extreme inputs at the fixes and at every gate that let those defects through. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
 
 A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
 
