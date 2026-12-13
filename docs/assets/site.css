@@ -734,6 +734,35 @@ a.card:hover {
 .callout.ok { border-color: color-mix(in srgb, var(--jade) 30%, var(--line-2)); }
 .callout.ok .mark { background: color-mix(in srgb, var(--jade) 12%, transparent); color: var(--jade); }
 
+/* 她的原话：不装进卡片，只靠左侧一道线断句。
+   理由是这些话是证据，不是装饰——卡片会让它看起来像我们的结论。 */
+.said {
+  margin: var(--sp-3) 0;
+  padding-left: var(--sp-3);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 50%, var(--line-2));
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.said strong { color: var(--ink); font-weight: 600; }
+.said cite {
+  display: block;
+  margin-top: var(--sp-1);
+  font: 500 11px/1.6 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .04em;
+  font-style: normal;
+  color: var(--faint);
+}
+
+/* 五列表在窄屏放不下四列。第四列（漏网风险）与第三列（成本）单调同向，
+   正文也写了「成本与漏网风险一起放大」，所以窄屏只砍这一列，不砍成本。 */
+@media (max-width: 560px) {
+  table.t-pyramid { min-width: 0; }
+  table.t-pyramid th:nth-child(4),
+  table.t-pyramid td:nth-child(4) { display: none; }
+}
+
 /* ── 11. 表格 ───────────────────────────────────────────────────────── */
 
 .table-wrap {

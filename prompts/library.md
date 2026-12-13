@@ -8,11 +8,41 @@
 
 ---
 
+## 读法：提示词是最后一层，不是第一层
+
+这一页容易读错。它看起来像"提示词大全"，但她 2026 年 11 月在 AI Engineer Code Summit 讲《All Code Is Slop (Except Mine)》时，把提示词放在了**最下面**。
+
+她的信任模型是一张倒金字塔（她管它叫 Poteto Pyramid，Pyramid 用的是自己的外号），从上到下五层：
+
+| 层 | 装什么 | 单次成本 | 漏网风险 |
+|---|---|---|---|
+| 1 | 代码库与 API 形状——让坏写法根本表达不出来 | 一次性 | 最低 |
+| 2 | 静态分析与编译器——lint、类型、import 边界 | 毫秒级 | 低 |
+| 3 | 自动化验证——测试、属性测试、模糊、模型检查、证明 | 每跑一次 | 中 |
+| 4 | 运行时——真的把应用跑起来，抓 trace 与快照 | 每跑一次 | 中 |
+| 5 | 散文——规则、技能、`AGENTS.md`、你打的这几行字 | 每轮都占窗口 | 最高 |
+
+她的操作铁律只有一句：**每纠正 agent 一次，先别加提示词，试着把这次纠正往上抬一层。**能靠改 API 让它写不出来的，不留到 lint；能在 lint 里毫秒拦下的，不留到测试里烧 token；能自动产出证据的，不交给人眼看。她在台上说得更直：代码库像花园，约束是浇在地上的混凝土地基，新代码只能绕着它长。
+
+三个数字说明了为什么顺序不能反。
+
+- **0.8¹⁰ ≈ 10.7%**。单次内循环出干净 PR 的概率八成，人盯着还能兜住那两成；一旦接上十次无人干预的连续自动化，仓库仍健康的概率就剩一成。**自动化不创造秩序，只放大你原来的底色。**顺序必须是内循环先硬，外循环后开。
+- **70% 的 token 花在验证上**。这是她同事 Cindy 报的数字，她自己的说法是"我大部分 token 也用在验证上"。别把 70% 当指标抄——她在同一场里提醒，头部实验室 token 充裕，普通团队该把零成本的第 1、2 层做到极致，再把昂贵的验证砸在支付、权限、状态同步这些命脉上。
+- **技能堆到 1000 个，开场就吃掉 10% 的上下文**。这是她在 Matt Palmer 播客里的说法。所以这一页的每一组都带一句"什么时候不该用"——写了不生效的规则，成本由之后每一次会话分摊。
+
+她的判断依据也不是"我试过觉得好"。她要求对自己写的技能做**盲法消融**：三组对照（全量 / 只留领域 / 只留最小根指令），预注册剪枝规则，跑三次独立复制，审 transcript 看文件到底有没有被打开，再盲评。这条原帖就在下面第 10 组。
+
+所以这一页的正确读法是：**先看第 7、10、11 组（怎么让机器自己看见、怎么审计你写的字、怎么忍住不当场修），再看其余。**提示词是最后才动的那一层，动它之前先问一句：这条能不能变成一行检查？
+
+出处：演讲录像与口播（`youtube.com/watch?v=O_zcc6Xl12g`）、原帖 `x.com/poteto/status/2130046873268334977`（七层清单全文）、Matt Palmer 播客《Software factories, the future of engineering, and mindset with Lauren Tan》（2026-11）、Matt Pocock 直播逐字稿（2026-10）。
+
+---
+
 ## 阶段一 理解
 
 ### 1 复述对齐
 
-一手出处：`skills/in-your-own-words/SKILL.md`；原帖 `x.com/poteto/status/2104744961904394699`（2026-09-28）。
+一手出处：`skills/in-your-own-words/SKILL.md`；原帖 `x.com/poteto/status/2104744961904394699`（2026-09-28，13,654 赞）。
 
 ```
 restate in your own words what you think my goals are and what the problem i'm trying to solve is
@@ -21,6 +51,8 @@ restate in your own words what you think my goals are and what the problem i'm t
 **中文**：用你自己的话复述一下，你认为我的目标是什么、我要解决的问题是什么。
 
 **为什么是第一步**：方向错了，后面全白干，而此刻纠错成本最低，一条消息。她的补充用法：**先对着语音说十分钟，再让它复述**。说的时候不用组织，思路乱也不要紧，复述会把它理出来。
+
+**她的判据**：复述之后，你要能说"对，就是这个"或者"不对，你听歪了"。如果你只能回"嗯，差不多"，这次复述就白做了——说明你自己也还没想清。
 
 **放在开工前，不是中途。** 中途复述等于事后解释。
 
@@ -42,6 +74,8 @@ restate in your own words what you think my goals are and what the problem i'm t
 
 - **`convince me`** 是这组里最值钱的四个字。它把讲解变成一段你能反驳的论证，而不是一次参观。
 - `/why` 的规矩是**从记录答，不写「没人记下来为什么」本身也是答案**。它还必须把自己的推断标成推断。
+
+**失效边界**：这三条都假设"代码里已经有答案"。如果设计意图只活在某个人的脑子里，`/why` 会给你一段听起来合理、其实是编的历史——它必须标推断，你必须在它标了推断的地方自己去问人。
 
 **反面**：「反正它会自己读代码」是最常见的省法。省下的时间，会在第二个 bug 上还回去。
 
@@ -75,6 +109,12 @@ take screenshots or videos for me to compare.
 便宜的地方不要开，那是拿成本换仪式感。
 
 **`/arena` 不是投票。** 它是选一个基座，再把输家身上一两处好东西手工折进去。要是几个候选完全跑向不同方向，说明 brief 没写清，要重写再跑，不是取平均。
+
+**这条原则的原始表述**在她自己的原则文件里（`brainmaxxing/brain/principles/exhaust-the-design-space.md`）：
+
+> For decisions where the right answer isn't obvious, build 2-3 competing prototypes or sketches. Compare them side-by-side. Only then commit.
+
+同一条原则她还写了反向的适用边界：机械实现、目标清楚的修 bug、约束已经锁死只剩一条路——这三类不要开原型，那是把成本换成仪式。
 
 ### 4 加深而不加量（`/sharpen`）
 
@@ -111,11 +151,13 @@ preference choices that no experiment can settle for me to make.
 
 **最后一段最容易漏，也是它区别于「写得更漂亮」的地方。** 少了这一句，改写版会把两类决定混在一起，一起丢回给你选。
 
+这也是她"把判断交给实验、不交给讨论"的通用动作——同一句在演讲里出现过：能测的做原型按结果定，只有偏好留给人。
+
 它只改提示词，不执行任务。看完改写版再发。
 
 ### 5 换词（`/reframe`）
 
-一手出处：`skills/reframe/SKILL.md`；原帖 `x.com/poteto/status/2128224903812006072`（2026-12-02）。
+一手出处：`skills/reframe/SKILL.md`；原帖 `x.com/poteto/status/2128224903812006072`（2026-12-02，14,736 赞）。
 
 ```
 Teach me the expert words for what I'm building. Start from my own files and description, not a summary.
@@ -137,6 +179,8 @@ Open every link and confirm it uses the term that way. Cut any citation you can'
 
 核心：**叫得出名字，才要得到。** 说「做得更丝滑高级」基本无效，说 `optimistic UI` 或 `progressive disclosure`，模型立刻调出对应的最佳实践。词表见 `../glossary/terms.md`。
 
+她在直播里解释了为什么词这么重要：你找到一个词，智能体会"咬住"它，在思考轨迹里复用、强化。所以词不是修辞，是给模型一个可以反复靠拢的锚。
+
 **结尾两句是护栏**：不要求核对链接，就会收到一串看起来像论文的编造引用。`No padding` 是同一件事的另一半：不许凑字数。
 
 ---
@@ -145,7 +189,7 @@ Open every link and confirm it uses the term that way. Cut any citation you can'
 
 ### 6 许愿式：四条「妄想」指令
 
-一手出处：原帖 `x.com/poteto/status/2126754224843473374`（2026-11-28）。
+一手出处：原帖 `x.com/poteto/status/2126754224843473374`（2026-11-28，40,403 赞——她流量最高的一条）。
 
 ```
 your prompts should feel a little delusional
@@ -170,13 +214,76 @@ your prompts should feel a little delusional
 
 **顺序提醒**：极端目标只在「已经看懂现状」之后有用。现状没看懂就喊快 100 倍，它只会替你挑一个听起来合理的瓶颈。
 
+**她后来自己加的限速**：这四条里有两条的产出必须落在机器能判定的地方——属性测试跑得起来，反例必须可复现。剩下两条（快 100 倍、删一半）如果没有任何可测的验收，就退化成口号。
+
+### 7 先让机器能看见，再谈改
+
+一手出处：Matt Pocock 直播逐字稿（2026-10）、YC Light Cone 访谈（2026-11）、`verification-skill-example` 仓库（`verify-atlas` 技能 + 34 个功能文件）、`docs/guide`。
+
+**这是她说"工具箱里最重要的一项技能"的东西，也是这一页最该先读的一组。**
+
+她在直播里给了一个很硬的判据：agent 能写代码、也能跑代码，但如果**跑代码的人还是你**，那就不构成循环。缺的不是生成能力，是"看结果"的能力。
+
+```
+Before you change anything: tell me how you will prove this worked.
+Build that check first, then make the change.
+
+Run the app. Exercise this path the way a real user would: type into it,
+click through it, switch away and back. Paste the trace, the screenshot,
+or the video you got — not a description of what you expect to see.
+
+Use `pnpm verify:<area>`. Do not write a new driver script.
+```
+
+**中文**
+```
+改之前先说清楚：你打算怎么证明这次改动生效。
+先把这条检查建起来，再动代码。
+
+把应用跑起来，像真实用户那样走这条路径：输入、点击、切走再切回。
+把你拿到的 trace、截图或视频贴上来——不要描述你预期会看到什么。
+
+用 `pnpm verify:<area>`，不要新写一套驱动脚本。
+```
+
+三件事缺一个就会退化成表演：
+
+1. **先建检查，再改代码**。顺序反了，检查就会照着结果写。
+2. **证据是产物，不是自述**。"我已经验证过了"不算证据；trace、截图、命令输出才算。
+3. **不要每个 agent 重造一遍工具**。她在 Cursor 时发现，没有共享 CLI 时每个 agent 都重写一套验证脚本，跑不通、丢掉、下一个再来一遍——浪费的不只是 token，还有墙钟时间。所以她把确定性步骤做成 CLI，只把判断留给模型。
+
+**`feature map` 是这套东西的核心零件**：一份从用户视角列的功能清单（左侧栏、命令面板、文件浏览、登录、Toast……），让"左边那个东西"不需要猜。她和 agent 从此用同一套词。仓库 `verification-skill-example` 里那份 `verify-atlas` 就是模板：一个技能文件 + 三十几个功能文件，每个功能写"怎么算它坏了"。
+
+**失效边界（她自己划的）**：最小循环只保证**正确**，不保证**好**。她的原话是——有了这个循环，agent 会做你要它做的事，但可能很慢、很占资源。让代码"好"是工程师的活，不是循环的产物。
+
+**另外**：应用级验证技能要随应用维护。她的团队给每个应用都配了一个自动维护的验证技能，一个人接好，所有人的 agent 都能用。这是一次性投入摊到全队的地方。
+
+### 8 让失败无处可躲：把 bug 变成不会重演的形状
+
+一手出处：原帖 `x.com/poteto/status/2126754224843473374` 第四条；演讲里 Grok Bot 的实例；`skills/correct`；`playbooks/debt.md`。
+
+```
+Take every bug we've fixed in the last six months and turn each one into a test
+that would have caught it. For any that can't be tested, say why.
+
+Then tell me which of these tests would still pass if we deleted the fix.
+```
+
+最后一句是重点。**能通过"删掉修复"的测试，测的不是那个 bug。**这一句就把"加了一堆测试"和"加了一堆真测试"分开了。
+
+配套的极端版（她自己那条"妄想"指令）：找出所有隐含不变量，要么形式化证明，要么给反例。
+
+**为什么这条现在值得做**：她在演讲里说，验证经济学反转了。TLA+、Lean、属性测试都不是 2026 年的新技术，过去只用在芯片、航空航天、数据库内核，因为**写规约的人太贵**。模型能写规约之后，这笔账第一次算得过来。她的团队用 TLA+ 查跨设备通知流程，用 Lean 查自己写的虚拟列表库会不会闪、会不会抖，用 Bombadil 做基于属性的 UI 测试。
+
+**失效边界**：形式化验证不是银弹——她自己强调"还在试验"。它能证明"这条性质在所有输入下成立"，不能证明"这条性质是你想要的那条"。规约写错，证明越漂亮越危险。
+
 ---
 
 ## 阶段四 验证
 
-### 7 实证作弊码
+### 9 实证作弊码
 
-一手出处：原帖 `x.com/poteto/status/2127183911050690606`（2026-11-29）。
+一手出处：原帖 `x.com/poteto/status/2127183911050690606`（2026-11-29，9,348 赞）。
 
 ```
 it's kind of a cheat code to sprinkle in "empirical(ly)" into your prompts
@@ -199,7 +306,42 @@ be empirical. run the benchmark, paste the before and after, and tell me what li
 
 **后半句比前半句狠。** 「是什么限制了这个数字」逼它说出限速因素；说不出来，通常意味着它根本没跑过。
 
-### 8 对抗审查（`/interrogate`）
+### 10 审计 agent 面向的文本（盲法消融）
+
+一手出处：原帖 `x.com/poteto/status/2128595523787431957`（2026-12-03，24,106 赞）。这是全站最长的一条提示词，也是她把"be empirical"用在自己写的字上的那次。
+
+```
+Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+
+1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
+   - Restates code or types (delete)
+   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
+   - Irreducible judgment call (candidate to keep, only if concise)
+
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
+
+3. Run a blinded ablation eval before keeping any remaining instructions/skills:
+   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
+   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).
+   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
+     - A: full current instructions/skills
+     - B: domain-only instructions
+     - C: minimal root instructions only (0 skills/extra docs)
+   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
+   - Grade blinded.
+```
+
+**中文要点**：先盘点每份文档、规则、技能文件的字节数，把每句话分成三类——复述代码或类型的（删）、可以机械强制的（变成 lint / 编译器检查 / 类型 / 测试，然后删掉散文）、不可约的判断（候选保留，且必须简短）。然后**在任何保留之前跑一次盲法消融**：预注册剪枝规则，A/B/C 三组，每组三次独立复制，只让被测文本不同；审 transcript 看文件到底被打开过还是只躺在系统提示里；盲评。
+
+**这一组是整页的元方法。**它审的不是代码，是你写给 agent 的字。三个细节值得抄：
+
+- **预注册**。"除非大集合的中位数比小集合高出 2 分，否则砍掉大的。"先定判据再看结果，防止你事后给自己的文本找理由。
+- **审泄漏**。技能文件在系统提示里 ≠ 被用过。要查 transcript 里到底 `open` 了哪些文件。这一条能戳破大部分"我的技能很有效"的自我感觉。
+- **盲评**。知道哪份是哪份，就会给熟悉的写法加分。
+
+**失效边界**：样本量小（1–2 个任务 × 3 次）只能筛掉"明显没用"的文本，不能证明"这条微弱的正收益"。她的用法是剪枝门槛，不是学术结论。
+
+### 11 对抗审查（`/interrogate`）
 
 一手出处：`skills/interrogate/SKILL.md`。
 
@@ -223,13 +365,46 @@ Report each finding with a title, the exact command, the output it printed, and 
 
 关键在最后一句。不许「零发现」的结果，就会换来一堆凑数的意见。
 
+**她后来自己往回收了一步**，这点很少有人提。她在 YC 访谈里说，跨模型家族的对抗评审（起不同模型的 agent 互审）**几个月前很热，她退出来了**。理由是过拟合：agent 没有足够的判断力分辨什么是好反馈，"就像没有 agent 之前，一堆工程师在讨论做这件事最完美、最理想的乌托邦方式，但两个月后我们打算把这个东西废弃"。
+
+所以第 11 组的正确用法是：**审"这条改动有没有坏"，不审"这个产品该长什么样"**。后者没有可跑的判据，只会产出漂亮的分歧。
+
+### 12 队列，而不是当场就修
+
+一手出处：Matt Pocock 直播逐字稿（2026-10），她讲自己的日常例程。
+
+```
+You're going to find banned patterns. Do not fix them.
+
+Append each finding to `docs/pattern-scan.md` with: the pattern, where it appears,
+and one line on what it looks like the agent was trying to do.
+Every few days I'll read the file and decide what becomes a rule.
+```
+
+**中文**
+```
+你会找到被禁的模式。先不要修。
+
+把每条发现追加到 `docs/pattern-scan.md`：模式是什么、出现在哪、
+一行说明 agent 当时想干什么。
+过几天我来读这份文件，决定哪些值得变成一条规则。
+```
+
+**为什么反直觉**：她原话是——她有个 agent 一直在找 React 里的坏模式，但**发现之后先追加到文档，不立刻修**。隔几天看，常常发现"其实这些都是同一件事"。这时候一次改规则或改结构，胜过逐个修二十处。
+
+这个缓冲区解决的是另一个问题：**处在纯执行模式时，你会丢掉全局视野。**一批 bug 涌进来，逐个修看起来最勤快，实际上是在给同一个根因交二十次学费。
+
+同一套逻辑在评审上：上了规模之后，你不可能把厨房端出的每道菜都尝一遍。她做的是**抽样**——每天挑几个 PR 严格看，看的不是"这一份对不对"，是"agent 普遍在犯什么错"。单个偶发不改规则；好几个 agent 走同一条捷径，才说明该改厨房。
+
+**失效边界**：单向门（会造成数据丢失、不可回退的操作）不能进队列等几天，也不能抽样放行。她自己划的线是：可逆的先做后看，不可逆的留在环里。
+
 ---
 
 ## 阶段五 夜间
 
-### 9 把流程交出去：语音脑暴 + 决策账
+### 13 把流程交出去：语音脑暴 + 决策账
 
-一手出处：原帖 `x.com/poteto/status/2123159537016533493`（2026-11-18）；决策账见 `skills/show-me-your-work/SKILL.md`；流程见 `../playbooks/automate.md`。
+一手出处：原帖 `x.com/poteto/status/2123159537016533493`（2026-11-18，20,018 赞）；决策账见 `skills/show-me-your-work/SKILL.md`；流程见 `../playbooks/automate.md`。
 
 先倒流程：
 
@@ -259,11 +434,20 @@ When you step away, I audit the log, not your summary.
 
 一行一个决定，TSV 就够，本地留着；需要别人信的时候再提交。**有了这本账，「它为什么这么选」才不是事后编的故事。**
 
+**她自己在用的两个循环**，可以直接照抄结构：
+
+- **内循环**：Cursor（或任何编码 agent）里的协调者——它不亲手写，它拆任务、分给子 agent、收结果。
+- **外循环**：一个能订阅 Slack / X / 邮件的外部 bot，把"用户报了什么、需求变了什么"送进内循环。她的原话是，没有这个连接器，人就得当那个中转，把上下文一趟趟搬过去。
+
+两头接上之后才谈得上"夜间"。她的黑灯工厂不是"让 agent 一直跑"，是**验证足够硬，才敢让它自己合**。
+
+**失效边界**：她说得很直——"我不想把它包装成用 pstack 就能轻松做到"。到这一步要投入大量时间：观察 agent 在哪里失败、搭护栏、设约束。跳到夜间这一步之前，先把第 7 组做扎实。
+
 ---
 
 ## 阶段六 原则
 
-### 10 纠偏短句（含 `/bro` `/ketchup`）
+### 14 纠偏短句（含 `/bro` `/ketchup`）
 
 一手出处：本项目整理；`/bro`、`/ketchup` 见 `skills/bro`、`skills/ketchup`。
 
@@ -285,9 +469,15 @@ When you step away, I audit the log, not your summary.
 - `/bro` 只管把上一句说人话，不管任务。
 - `/ketchup` 管「从我上条消息之后都变了什么，哪些决定在等我」。**最容易漏的是后半句**：等你的决定，要能只看回复就拍板。
 
-### 11 写进项目根的不是规则，是判据与强制手段
+**"直接做，做完给我看"有边界**，这条边界写在她自己的原则文件里（`never-block-on-the-human.md`）：
 
-一手出处：`skills/no-prose`、`skills/correct`；清债流程见 `../playbooks/debt.md`，原版审计 Prompt 见 `text-debt.md`。
+> Irreversible actions (force-push, delete production data, send external messages) still require confirmation. Reversible actions should proceed without blocking.
+
+可逆的别问，不可逆的必须问。分不清可逆不可逆，就问这一句。
+
+### 15 写进项目根的不是规则，是判据与强制手段
+
+一手出处：`skills/no-prose`、`skills/correct`；原版审计 Prompt 见 `text-debt.md`；原则原文 `brainmaxxing/brain/principles/encode-lessons-in-structure.md`。
 
 反面写法（真实存在的典型）：
 ```
@@ -302,7 +492,16 @@ When you step away, I audit the log, not your summary.
 ```
 判据 + 强制手段。后者是 lint 名字，不是形容词。
 
-同一个错犯第三遍，就不要再加一句话了，改结构。她的顺序是固定的：
+**这条原则的原始判据**，她写得很干脆：
+
+> When you catch yourself writing the same instruction a second time:
+> 1. Ask: can this be a lint rule, a metadata flag, a runtime check, or a script?
+> 2. If yes, encode it. **Delete the instruction.**
+> 3. If no (genuinely requires judgment), make the instruction more prominent and add an example of the failure mode.
+
+> **Corollary:** Don't paper over symptoms. If the fix is structural, ONLY use the structural fix. **The instruction IS the symptom.**
+
+所以她管这条叫"把教训写进结构"，而不是"把教训写得更清楚"。同一个错犯第三遍，就不要再加一句话了，改结构。她的顺序是固定的：
 
 ```
 Assume every contributor is an agent that sees only the files it opened,
@@ -316,3 +515,18 @@ Prove each check fails on a real past mistake.
 ```
 
 **最后一句是整段的重点。** 没这一步，你加的检查和那个错没关系，只是让你安心。
+
+**为什么注释也被她划进"散文"**：Grok Bot 直接禁了 99% 的注释。她的理由有三条——注释最快腐烂；没人读；**注释是模型的逃生舱**：做对的事太难，它就写一段漂亮的理由解释自己为什么没做对。所以她把"为什么"和"怎么改"搬进了 lint 的报错文案里，让检查在拦下的那一刻就把正确做法递过去。
+
+**失效边界**：她说得很清楚——这些约束是"我们项目里的做法"，不是对所有代码库的通用建议。禁用 `useEffect` 成立，是因为他们有自己的框架 Dune 承接；没有那层承接，一刀切只会把问题赶到别处。
+
+---
+
+## 这一页没写的
+
+- **她的数字口径会漂**。同一件事她报过 1,000 / 800 / 2,000 / 2,500 / 4,000（不同月份、不同场合），且都是自报、未经外部审计。用这些数字说明"这条路走得通"可以，用它定 KPI 不行。
+- **回滚率 ≠ 逃逸缺陷率**。0.5% 统计的是"被发现并撤回的改动"，不是"漏到线上没被发现的缺陷"。她自己团队另配了线上错误监控。
+- **PR 数受拆分粒度影响**。把一个重构拆成二十个小 PR，数字立刻翻倍，和质量无关。
+- **她的方法有前置条件**：充足的 token 预算、能改框架的权限、一个有验证设施可复用的代码库。这三样缺一样，照抄顺序会卡在第 3 层。
+
+出处：演讲口播、Matt Pocock 直播、YC Light Cone 访谈、Matt Palmer 播客；数字与边界的批评性核对见 `atlasnote.ai` 与 Medium 上对 PR 数字的质疑文（2026-12）。

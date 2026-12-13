@@ -9,7 +9,7 @@
 | 1 | 本技能包的主义来源：pstack 插件包（60 技能 / 24 原则 / 22 playbook） | `github.com/cursor/plugins/tree/main/pstack` | 抓取于 2026-12-09，v0.15.51 | 稀疏克隆到本地逐个读完原则与 playbook |
 | 2 | 24 条原则 | pstack `skills/principle-*/SKILL.md` | 同上 | 24 个文件全部读完，`skills/` 下计数确为 60，`principle-*` 恰 24 |
 | 3 | 文本清债 Prompt | `x.com/poteto/status/2128595523787431957` | 2026-12-03 | 原文逐字取得，见 `prompts/text-debt.md` |
-| 4 | 7 层确定性清单 + 痛批 "software factory" | `x.com/poteto/status/2130046873268334977` | 2026-12-07 | 原文逐字取得；七层清单**未进正文**，只由 `SKILL.md` 六条不变量第 6 条承担同一判断（文字是最后手段） |
+| 4 | 7 层确定性清单 + 痛批 "software factory" | `x.com/poteto/status/2130046873268334977` | 2026-12-07 | 原文逐字取得（2,929 字符，含七层清单全文与演讲视频链接）；七层清单已进 `prompts/library.md` 读法一节 |
 | 5 | 许愿式四条指令 | `x.com/poteto/status/2126754224843473374` | 2026-11-28 | 原文逐字取得；评论区有"对我没用"的反例，已在提示词库标注 |
 | 6 | `be empirical` | `x.com/poteto/status/2127183911050690606` | 2026-11-29 | 原文取得 |
 | 7 | `restate in your own words` | `x.com/poteto/status/2104744961904394699` | 2026-09-28 | 原文取得；作者补充"先说十分钟语音再让它复述" |
@@ -20,6 +20,47 @@
 | 12 | 转载/策展文（本项目的起点） | `x.com/boss_leo_liu/article/2130271276753457356` | 2026-12-08 | 全文取得 |
 
 一手素材是 pstack 的稀疏克隆，未入库。按上表链接可自行复查。
+
+## 一之二 她说的（公开对话，逐字或口播）
+
+这一层之前整层缺席。技能文件是她的**结论**，对话是她的**过程**：切分依据、放弃条件、被质疑时的加固，全在这里。
+
+| # | 内容 | 链接 | 时间 | 核验 |
+|---|---|---|---|---|
+| 13 | 演讲《All Code Is Slop (Except Mine)》全片 | `youtube.com/watch?v=O_zcc6Xl12g` | 2026-11-11，AI Engineer Code Summit | 抓取口播中文全译与「按口播+幻灯片」整理两版，交叉比对；字幕轨道取不到（timedtext 需签名），故以两份独立转录为准 |
+| 14 | Matt Pocock 直播对谈，1:14:41 | `x.com/poteto/status/2102050467505430555`（22,699 赞） | 2026-09-21 发布 / 2026-10 直播 | 中文逐字稿全文取得（约 2.9 万字），覆盖信任阶梯、内循环/外循环、CLI 与判断的分工、队列缓冲、单向门 |
+| 15 | YC《The Light Cone》：《The Rise of AI Coworkers》 | `youtube.com/watch?v=y1-9yeYLJUo` | 2026-11 | 中文逐字稿全文取得（kejun/blogpost 转写）；含最小循环定义、抗评审过拟合的自我修正、「4,000 PR」口径 |
+| 16 | Matt Palmer 播客：软件工厂、技能与 token 成本 | `podcasts.apple.com` #866 | 2026-11 | 取得节目简介与时间戳；「技能堆到 1000 个占 10% 窗口」一句出自此场 |
+| 17 | Grok Bot 团队官方访谈（Roman Ugarte 同场） | 同上 #15 | 2026-11 | 用于核对产品侧事实（七周上线、bot 身份与权限），不入方法论正文 |
+
+**这层带来的三个纠正**（都写进了页面）：
+
+- 「70% token 花在验证」是**她同事 Cindy 的数字**，不是她的；她自己的说法是「大部分」。
+- 她的 PR 口径随月份与场合漂移：1,000 / 800 / 2,000 / 2,500 / 4,000 都出现过，且均为自报。
+- 她**退出了**跨模型家族的对抗评审，理由是过拟合。上一版把 `/interrogate` 讲成纯粹的加分项，是错的。
+
+## 一之三 她写的（其他仓库，非 pstack）
+
+| # | 仓库 | 是什么 | 抓取 | 用在哪 |
+|---|---|---|---|---|
+| 18 | `poteto/brainmaxxing` | 16 条工程原则的原始文本 + 六个技能（reflect / ruminate / meditate / plan / review / brain）+ 两个 hook | 2026-12-13，逐文件 raw 拉取 | 页面里的 `.said` 引用块全部出自 `brain/principles/*.md`；分组照她的 Core / Architecture / Verification / Delegation / Meta |
+| 19 | `poteto/noodle` | 早期技能集（945 星），含 `brain/` 目录与 `reflect` 的**路由检查** | 同上 | 「先问能不能变成 lint，能就不写笔记」的原始写法；证明「技能是写下来的流程」不是后来的说法 |
+| 20 | `poteto/verification-skill-example` | `verify-atlas` 技能 + 34 个功能文件的功能地图模板 | 同上 | 第 07 组的 `feature map` 具体形状 |
+| 21 | `poteto/plugins` | pstack 所在仓库（387 星） | 同上 | 与本地稀疏克隆互校版本 |
+
+`brainmaxxing` 的原则文件只有 700–1,600 字节/条，写法统一：一句主张、一段 **Why**、一组 **Pattern**、一条 **The Test**。本站的「判据 / 边界」字段就是照这个结构加的——不是我们发明的格式，是她的。
+
+## 一之四 别人写的（二手与批评，只用来说明边界）
+
+| # | 内容 | 链接 | 用途 |
+|---|---|---|---|
+| 22 | `xdlkc.github.io` 2026-11-18 的 Pyramid 深度分析 | 同上 | 五层顺序、`0.8^10` 算式、四层证据链的交叉核对 |
+| 23 | `qubitlab.cc` 按口播+幻灯片整理 | 同上 | 标注最严谨的一份：明确区分「她说的」与「别人摘要加满的」 |
+| 24 | `atlasnote.ai`（英文） | 同上 | 边界：PR 清单、缺陷率、成本都不可独立核查 |
+| 25 | Medium《One Engineer, 2,500 PRs a Month》 | 同上 | 数字口径漂移的逐项对照；对「PR 数 ≠ 产出」的质疑 |
+
+二手只用来**证伪与定边界**，不用来补事实。凡二手与口播冲突，以口播为准，并在页面里写明冲突点。
+
 
 ## 二 我没能核到的
 
@@ -46,7 +87,7 @@
 
 pstack 是 MIT，版权 Lauren Tan（2026）。本技能包是对它的改写与重组，同样按 MIT 对待：可以改，可以分发，保留这段说明。
 
-原始的 60 技能版在 `github.com/cursor/plugins/tree/main/pstack`，她的个人仓库还有 `poteto/how`、`poteto/noodle`、`poteto/brainmaxxing`，社区整理在 `poteto.fyi`。
+原始的 60 技能版在 `github.com/cursor/plugins/tree/main/pstack`，她的个人仓库还有 `poteto/how`、`poteto/noodle`、`poteto/brainmaxxing`、`poteto/verification-skill-example`。
 
 如果你要的是完整工程设施（真并行、真 PR 流水线），去装原版。这一版是给"没有那套设施，但仍想要那套判断力"的场景用的。
 
@@ -64,3 +105,6 @@ pstack 是 MIT，版权 Lauren Tan（2026）。本技能包是对它的改写与
 | 2026-12-13 | 提示词库 9 组 → 11 组，按六个阶段重排 | 原先把顺序表放在页尾，读者要滚到底才知道该先用哪条；现在阶段就是导航。新增 `how`/`why`/`teach`、`architect`/`arena`/原型两条，并把 `bro`/`ketchup`、`show-me-your-work` 并进现有组 |
 | 2026-12-13 | 补回三处漏掉的原文 | `sharpen` 少了「可实验定输赢的做原型、偏好留给人」一段；`reframe` 少了「多问题先分叉」与 `No padding`；`interrogate` 少了定意图 / 重跑 / 丢掉三个环节。漏的原因都是只读了帖子里被转发最多的那段，没回到 `skills/*/SKILL.md` |
 | 2026-12-13 | 新增 `CONTENT.md` 覆盖矩阵 | 扩容前先数：60 个技能里读者能直接用 30 个，已进 13、部分 3、未进 10、不进 4；未进的 10 条里 5 条已被场景文件覆盖，真空白 5 条。没有这张表，「内容太粗」只能靠感觉吵 |
+| 2026-12-13 | 提示词库 11 组 → 15 组，新增「读法」与三组 | 前三轮都只读了 pstack（她的结论层）。这轮补上对话层与仓库层：演讲、两场直播、一场播客、四个个人仓库。新增 07 验证优先、10 文本盲法消融、12 队列而非当场修——三组都是她反复讲、而站里一条都没有的 |
+| 2026-12-13 | 每条加「她的判据 / 失效边界 / 原话」 | 判据取自 `brainmaxxing` 原则文件的 **The Test** 段；原话保留英文，不再只给译文。判据是「换成任何资深工程师也成立」的反面 |
+| 2026-12-13 | 写下三条自我纠正 | ① 70% 是 Cindy 的不是她的；② 她退出了跨模型对抗评审（过拟合）；③ 数字口径漂移且未经审计。此前把这三处都讲满了 |

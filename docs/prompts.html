@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提示词 · potato</title>
-<meta name="description" content="11 组提示词，按六个阶段排：理解、设计、构建、验证、夜间、原则。每组一个痛点，配一句能直接说的话。">
+<meta name="description" content="15 组提示词，按六个阶段排。但提示词是最后一层，不是第一层：先看倒金字塔的五层判据，再决定要不要动嘴。">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="stylesheet" href="./assets/site.css">
 <script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
@@ -45,7 +45,19 @@
   <div class="doc-grid wrap">
 
     <aside class="rail" data-rail aria-label="提示词阶段索引">
-      <p class="rail-title">六阶段</p>
+      <p class="rail-title">阶段索引</p>
+
+      <div class="rail-stage">
+        <span class="rail-stage-name">〇 · 读法</span>
+        <a class="rail-item" href="#s0" data-spy="s0">
+          <span class="rail-num">00</span><span class="rail-name">提示词是最后一层</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>把提示词当第一手段，规则越堆越厚，模型越不听话</i>
+            <b>时机</b><i>动嘴之前</i>
+            <b>原话</b><i>code is the largest input</i>
+          </span></span>
+        </a>
+      </div>
 
       <div class="rail-stage">
         <span class="rail-stage-name">一 · 理解</span>
@@ -60,9 +72,9 @@
         <a class="rail-item" href="#p02" data-spy="p02">
           <span class="rail-num">02</span><span class="rail-name">理解三件套</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>改不懂的代码，症状会被修在第一个看着像的地方</i>
-            <b>时机</b><i>动手前的只读调查</i>
-            <b>原话</b><i>/how · /why · /teach</i>
+            <b>痛</b><i>它改得挺快，但你说不出它改了什么</i>
+            <b>时机</b><i>读别人代码、读陌生模块</i>
+            <b>原话</b><i>convince me it fixes the cause</i>
           </span></span>
         </a>
       </div>
@@ -72,25 +84,25 @@
         <a class="rail-item" href="#p03" data-spy="p03">
           <span class="rail-num">03</span><span class="rail-name">别拿第一个设计开工</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>第一个形状一旦开工就锁死，后面全在给它打补丁</i>
-            <b>时机</b><i>写代码之前，只到计划为止</i>
-            <b>原话</b><i>/architect · /arena · prototype</i>
+            <b>痛</b><i>第一次尝试会把形状焊死，改起来很贵</i>
+            <b>时机</b><i>接缝贵、答案不明显时</i>
+            <b>原话</b><i>take my prompt to the arena</i>
           </span></span>
         </a>
         <a class="rail-item" href="#p04" data-spy="p04">
           <span class="rail-num">04</span><span class="rail-name">加深而不加量</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>任务越大越虚，改完还是不知道从哪下手</i>
-            <b>时机</b><i>需求本身说不清时，先改需求再发</i>
+            <b>痛</b><i>改出来的任务更长，但没更深</i>
+            <b>时机</b><i>发出去之前</i>
             <b>原话</b><i>a deeper version, not a bigger one</i>
           </span></span>
         </a>
         <a class="rail-item" href="#p05" data-spy="p05">
           <span class="rail-num">05</span><span class="rail-name">换词</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>说「更丝滑高级」只能换回一堆渐变阴影</i>
-            <b>时机</b><i>知道要什么，叫不出名字</i>
-            <b>原话</b><i>teach me the expert words</i>
+            <b>痛</b><i>「更丝滑高级」说不进模型，也说不进人</i>
+            <b>时机</b><i>想法有了、词还没有</i>
+            <b>原话</b><i>you can only ask for what you can imagine</i>
           </span></span>
         </a>
       </div>
@@ -98,42 +110,74 @@
       <div class="rail-stage">
         <span class="rail-stage-name">三 · 构建</span>
         <a class="rail-item" href="#p06" data-spy="p06">
-          <span class="rail-num">06</span><span class="rail-name">许愿式四条指令</span>
+          <span class="rail-num">06</span><span class="rail-name">许愿式四条</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>客气地让它「优化一下」，它只在你原来的写法上小修</i>
-            <b>时机</b><i>已经看懂现状，想跳出局部最优</i>
-            <b>原话</b><i>your prompts should feel a little delusional</i>
+            <b>痛</b><i>客气地说「优化一下」，它只在原地小修</i>
+            <b>时机</b><i>已经看懂现状之后</i>
+            <b>原话</b><i>feel a little delusional</i>
+          </span></span>
+        </a>
+        <a class="rail-item" href="#p07" data-spy="p07">
+          <span class="rail-num">07</span><span class="rail-name">先让机器能看见</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>跑代码的人还是你，那就不算循环</i>
+            <b>时机</b><i>任何改动之前，第一个建的东西</i>
+            <b>原话</b><i>give it eyes and hands</i>
+          </span></span>
+        </a>
+        <a class="rail-item" href="#p08" data-spy="p08">
+          <span class="rail-num">08</span><span class="rail-name">让失败无处可躲</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>同一个 bug 修了三次，还来第四次</i>
+            <b>时机</b><i>修完 bug 的当天</i>
+            <b>原话</b><i>would still pass if we deleted the fix</i>
           </span></span>
         </a>
       </div>
 
       <div class="rail-stage">
         <span class="rail-stage-name">四 · 验证</span>
-        <a class="rail-item" href="#p07" data-spy="p07">
-          <span class="rail-num">07</span><span class="rail-name">实证作弊码</span>
+        <a class="rail-item" href="#p09" data-spy="p09">
+          <span class="rail-num">09</span><span class="rail-name">实证作弊码</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>它口头宣布「已修复」，你手里没有数字</i>
-            <b>时机</b><i>任务句后面随时加</i>
-            <b>原话</b><i>be empirical</i>
+            <b>痛</b><i>它口头宣布「已修复」，你没数字</i>
+            <b>时机</b><i>性能、修 bug、任何可测的事</i>
+            <b>原话</b><i>be empirical, prove empirically</i>
           </span></span>
         </a>
-        <a class="rail-item" href="#p08" data-spy="p08">
-          <span class="rail-num">08</span><span class="rail-name">对抗审查</span>
+        <a class="rail-item" href="#p10" data-spy="p10">
+          <span class="rail-num">10</span><span class="rail-name">审计你写的字</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>自己审自己不算审，零发现听起来像认真</i>
-            <b>时机</b><i>做完、合并前</i>
-            <b>原话</b><i>break this change, prove each finding</i>
+            <b>痛</b><i>规则文件几百行，没人知道哪条真起作用</i>
+            <b>时机</b><i>规则堆到第二次、第三次</i>
+            <b>原话</b><i>prove what text earns its context window</i>
+          </span></span>
+        </a>
+        <a class="rail-item" href="#p11" data-spy="p11">
+          <span class="rail-num">11</span><span class="rail-name">对抗审查</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>审查变成意见征集，一堆看着对的废话</i>
+            <b>时机</b><i>改动要合、但你不放心</i>
+            <b>原话</b><i>no findings is a valid result</i>
+          </span></span>
+        </a>
+        <a class="rail-item" href="#p12" data-spy="p12">
+          <span class="rail-num">12</span><span class="rail-name">队列，而不是当场就修</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>逐个修二十处，其实是一个根因</i>
+            <b>时机</b><i>批量发现、批量报错</i>
+            <b>原话</b><i>do not fix them, append to a doc</i>
           </span></span>
         </a>
       </div>
 
       <div class="rail-stage">
         <span class="rail-stage-name">五 · 夜间</span>
-        <a class="rail-item" href="#p09" data-spy="p09">
-          <span class="rail-num">09</span><span class="rail-name">把流程交出去</span>
+        <a class="rail-item" href="#p13" data-spy="p13">
+          <span class="rail-num">13</span><span class="rail-name">把流程交出去</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>走了几小时，回来只看到结果，说不出它为什么这么选</i>
-            <b>时机</b><i>把一个流程整个交给它跑之前</i>
+            <b>痛</b><i>你要睡觉，但它每步都在等你</i>
+            <b>时机</b><i>流程已经跑顺、想开第二家店</i>
             <b>原话</b><i>take this over completely from me</i>
           </span></span>
         </a>
@@ -141,20 +185,20 @@
 
       <div class="rail-stage">
         <span class="rail-stage-name">六 · 原则</span>
-        <a class="rail-item" href="#p10" data-spy="p10">
-          <span class="rail-num">10</span><span class="rail-name">纠偏短句</span>
+        <a class="rail-item" href="#p14" data-spy="p14">
+          <span class="rail-num">14</span><span class="rail-name">纠偏短句</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>它跑偏了，你解释一通，它顺着你的解释跑得更偏</i>
-            <b>时机</b><i>跑偏当场，一句话</i>
-            <b>原话</b><i>我说的是复现，我没让你修</i>
+            <b>痛</b><i>它跑偏了，而你在写第三段解释</i>
+            <b>时机</b><i>当场，一句话</i>
+            <b>原话</b><i>只说对我有什么变化</i>
           </span></span>
         </a>
-        <a class="rail-item" href="#p11" data-spy="p11">
-          <span class="rail-num">11</span><span class="rail-name">判据与强制手段</span>
+        <a class="rail-item" href="#p15" data-spy="p15">
+          <span class="rail-num">15</span><span class="rail-name">写进结构，不是写得更清楚</span>
           <span class="rail-detail"><span>
-            <b>痛</b><i>「注意边界情况」这种句子抓不到任何具体行为</i>
-            <b>时机</b><i>同一个错犯第三遍</i>
-            <b>原话</b><i>该变成 lint，不是形容词</i>
+            <b>痛</b><i>同一个错犯第三遍，你还在加句子</i>
+            <b>时机</b><i>第二次写同一条指令时</i>
+            <b>原话</b><i>the instruction IS the symptom</i>
           </span></span>
         </a>
       </div>
@@ -163,12 +207,91 @@
     <div class="doc-body">
 
       <section class="pagehead">
-        <span class="pill ok"><span class="dot"></span>11 组 · 六阶段 · 英文原句更稳</span>
+        <span class="pill ok"><span class="dot"></span>15 组 · 六阶段 · 英文原句更稳</span>
         <h1>叫得出名字，<br>才<span class="accent">要</span>得到</h1>
         <p class="lede">
           按你此刻要做的事分组，不是按热度分组。每组一个痛点，配一句能直接说的话。
           英文原文命中率通常更高；中文用来确认自己到底在要什么。
           效果强依赖仓库质量与模型，<strong>别当万灵药</strong>。
+        </p>
+      </section>
+
+      <section class="band" id="s0">
+        <div class="kicker">〇 · 读法</div>
+        <h2>提示词是最后一层，不是第一层</h2>
+        <p class="lede">
+          这一页容易读错。它看起来像「提示词大全」，但她 2026 年 11 月在 AI Engineer Code Summit
+          讲《All Code Is Slop (Except Mine)》时，把提示词放在了<strong>最下面</strong>。
+          她的信任模型是一张倒金字塔，从上往下看，成本与漏网风险一起放大。
+        </p>
+
+        <div class="table-wrap">
+          <table class="t-pyramid">
+            <thead>
+              <tr><th>层</th><th>装什么</th><th>成本</th><th>漏网风险</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>代码库与 API 形状——让坏写法根本表达不出来</td><td>一次性</td><td>最低</td></tr>
+              <tr><td>2</td><td>静态分析与编译器——lint、类型、import 边界</td><td>毫秒级</td><td>低</td></tr>
+              <tr><td>3</td><td>自动化验证——测试、属性测试、模糊、模型检查、证明</td><td>每跑一次</td><td>中</td></tr>
+              <tr><td>4</td><td>运行时——真的把应用跑起来，抓 trace 与快照</td><td>每跑一次</td><td>中</td></tr>
+              <tr><td>5</td><td>散文——规则、技能、<code>AGENTS.md</code>、你打的这几行字</td><td>每轮占窗口</td><td>最高</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout ok">
+          <span class="mark">✓</span>
+          <div>
+            <h3>一条铁律</h3>
+            <p>
+              每纠正 agent 一次，先别加提示词，试着把这次纠正往上抬一层。能改 API 让它写不出来的，
+              不留到 lint；能在 lint 里毫秒拦下的，不留到测试里烧 token；能自动产出证据的，不交给人眼看。
+            </p>
+          </div>
+        </div>
+
+        <p class="note">
+          她在台上把代码库比作花园：约束是浇在地上的混凝土地基，新代码只能绕着它长。
+          留在主干上的每一段临时补丁，都会被下一个 agent 当成团队的既定写法抄走——对 agent 来说，
+          你打的字只是任务引子，真正占上下文大头的是它读进来的现有代码。
+        </p>
+
+        <p class="lede">三个数字说明了为什么顺序不能反。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>数字</th><th>算法</th><th>它在说什么</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><code>0.8^10 ≈ 10.7%</code></td>
+                <td>单次出干净 PR 的概率八成；接上十次无人干预，仓库仍健康的概率</td>
+                <td>自动化不创造秩序，只放大你原来的底色。内循环先硬，外循环后开</td>
+              </tr>
+              <tr>
+                <td><code>70%</code></td>
+                <td>她同事 Cindy 报的验证 token 占比；她自己的说法是「大部分也用在验证」</td>
+                <td>别当指标抄。普通团队先把零成本的第 1、2 层做到极致</td>
+              </tr>
+              <tr>
+                <td><code>1000 → 10%</code></td>
+                <td>技能堆到一千个，开场就吃掉一成上下文</td>
+                <td>写了不生效的规则，成本由之后每一次会话分摊</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lede">
+          所以这一页的正确读法：<strong>先看 07、10、12 组</strong>——怎么让机器自己看见、
+          怎么审计你写的字、怎么忍住不当场修。提示词是最后才动的那一层；动它之前先问一句：
+          这条能不能变成一行检查？
+        </p>
+
+        <p class="note">
+          依附关系：五层来自演讲幻灯片（她把这张图叫 Poteto Pyramid）；她另有一条原帖给出七层技术清单
+          （代码形状 / 静态分析 / 测试 / 形式化 / 运行时 / 反馈回路 / 判断）。五层是「约束强度」的排法，
+          七层是「具体工具」的清单，两者位置对应、不冲突。
         </p>
       </section>
 
@@ -193,6 +316,10 @@ and what the problem i'm trying to solve is</code></pre></div>
             放在开工前，不是中途。复述错了，一句话就能纠，成本是一条消息。
             她的进阶用法：先对着语音说十分钟，不组织、说乱了也不要紧，再让它复述，复述会替你把思路理出来。
           </p>
+          <p class="note">
+            <strong>她的判据</strong>：复述之后，你要能说「对，就是这个」或者「不对，你听歪了」。
+            如果你只能回「嗯，差不多」，这次复述就白做了——说明你自己也还没想清。
+          </p>
         </article>
 
         <article class="pgroup" id="p02">
@@ -212,6 +339,10 @@ and what the problem i'm trying to solve is</code></pre></div>
           <p class="note">
             <code>convince me</code> 是这三句里最值钱的四个字。它把「讲解」变成一段你可以反驳的论证，
             而不是一次参观。<code>/why</code> 的规矩是从提交记录与讨论里答，写不出「为什么」本身也是答案。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：这三条都假设「代码里已经有答案」。设计意图如果只活在某个人的脑子里，
+            <code>/why</code> 会给你一段听着合理、其实是编的历史。它必须把推断标成推断，你必须在它标了推断的地方去问人。
           </p>
           <div class="callout warn">
             <span class="mark">!</span>
@@ -242,19 +373,22 @@ and what the problem i'm trying to solve is</code></pre></div>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>/architect design the import pipeline before writing any code.
 i care most about how callers use it.
 
-/arena take my prompt to the arena verbatim.
-i want to compare their proposals with yours.
+/arena this, 5 candidates. the cache key format is expensive to change later.
 
 /poteto-mode prototype a few options for the new dropdown menu.
 take screenshots or videos for me to compare.</code></pre></div>
-          <p class="lede">
-            <strong>什么时候值得开竞技场</strong>：改起来贵的接缝。她会直接说
-            <code>/arena this, 5 candidates. the cache key format is expensive to change later.</code>
-            便宜的地方不要开，那是拿成本换仪式感。
-          </p>
           <p class="note">
-            <code>/arena</code> 不是投票。它是选一个基座，再把输家身上一两处好东西手工折进去。
-            如果几个候选完全跑向不同方向，说明 brief 没写清，要重写再跑，不是取平均。
+            <strong>什么时候值得开竞技场</strong>：改起来贵的接缝。便宜的地方不要开，那是拿成本换仪式感。
+            <code>/arena</code> 不是投票——它选一个基座，再把输家身上一两处好东西手工折进去。
+            几个候选完全跑向不同方向，说明 brief 没写清，要重写再跑，不是取平均。
+          </p>
+          <div class="said">
+            For decisions where the right answer isn't obvious, build 2-3 competing prototypes
+            or sketches. Compare them side-by-side. Only then commit.
+            <cite>— brainmaxxing/brain/principles/exhaust-the-design-space.md</cite>
+          </div>
+          <p class="note">
+            同一条原则她还写了反向边界：机械实现、目标清楚的修 bug、约束已经锁死只剩一条路——这三类不要开原型。
           </p>
         </article>
 
@@ -263,9 +397,10 @@ take screenshots or videos for me to compare.</code></pre></div>
             <span class="pgroup-num">04</span>
             <h3>加深而不加量</h3>
           </div>
-          <p class="lede">任务越大越虚。这套只改提示词，不执行任务；看完改写版再发。</p>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>I want a deeper version of this task, not a bigger one.
-Before rewriting it, do four things:
+          <p class="lede">
+            你觉得任务「不够深」时，第一反应是加字。加字只会让它更啰嗦，不会更接近专业做法。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 
 1. Say what a top professional in this field would do here that I'm not asking for.
 2. Name the rawest material they would start from instead of what has already been digested for me.
@@ -277,55 +412,61 @@ Then rewrite my prompt to ask for exactly that.
 Have the rewritten prompt ask the agent to prototype any choice an experiment
 can settle and recommend an option based on what it observed. Leave product or
 preference choices that no experiment can settle for me to make.</code></pre></div>
+          <p class="lede">
+            中文：我要的是更深，不是更大。改写前先答四问——顶尖的人会做什么我没要求的、他会从什么原始材料起步、
+            用什么方法和工具、除了你我还有什么能证明结果对。然后按这些重写。重写版要要求「能靠实验分胜负的选择做原型并按观察推荐」，
+            「分不出、只能靠偏好的留给我」。
+          </p>
           <p class="note">
-            最后一段最容易漏，也是它区别于「写得更漂亮」的地方：
-            能靠一次实验分出胜负的，让执行方跑完按观察结果推荐；纯偏好的，留给人拍板。
-            少了这一句，改写版会把两类决定混在一起，一起丢回给你选。
+            最后一段最容易漏，也是它区别于「写得更漂亮」的地方。少了这一句，改写版会把两类决定混在一起一起丢回给你。
+            它只改提示词，不执行任务；看完改写版再发。
           </p>
         </article>
 
         <article class="pgroup" id="p05">
           <div class="pgroup-head">
             <span class="pgroup-num">05</span>
-            <h3>换词：把「感觉」换成术语</h3>
+            <h3>换词：叫得出名字，才要得到</h3>
           </div>
           <p class="lede">
-            说「做得更丝滑高级」基本无效；说 <code>optimistic UI</code> 或
-            <code>progressive disclosure</code>，它立刻调出这两个词背后的整套做法。
+            说「做得更丝滑高级」基本无效；说 <code>optimistic UI</code> 或 <code>progressive disclosure</code>，
+            模型立刻调出对应的最佳实践。词不是修辞，是给模型一个可以反复靠拢的锚。
           </p>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Teach me the expert words for what I'm building.
-Start from my own files and description, not a summary.
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Teach me the expert words for what I'm building. Start from my own files and description, not a summary.
 
 If my description could name more than one problem, first list the two or three
 problems it could be, each with the one term that names it and the sign that
 would tell it apart from the others. Then teach the words for the most likely one
 and say why you picked it.
 
-1. Give 8 to 12 terms, ranked by how much each would change what gets built.
-   For each: the word, its meaning in one plain sentence, which part of my
-   description it names, one real project or paper that uses it that way
-   (with a link), and what it lets me ask an agent for.
-2. Pick 2 or 3 neighboring fields that solved the same shape of problem under
-   other names. For each, say what carries over, where the analogy breaks,
-   and which terms come back.
+1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each: the word, its meaning in one plain sentence, which part of my description it names, one real project or paper that uses it that way (with a link), and what it lets me ask an agent for.
+2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
 3. Name what I didn't mention but should care about.
 4. Rewrite my description with the new words.
 
-Open every link and confirm it uses the term that way.
-Cut any citation you can't confirm. No padding.</code></pre></div>
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.</code></pre></div>
           <p class="note">
-            开头那段常被省略：一句描述可能同时指着好几个问题，先让它列出候选、各配一个词和一个能区分它们的信号，
-            再教最可能的那个。结尾两句是护栏，不要求核对链接，就会收到一串看起来像论文的编造引用。
+            <strong>开头那段常被省略</strong>：一句描述可能同时指着好几个问题，先让它列出候选、各配一个词和
+            一个能区分它们的信号，再教最可能的那个，并说为什么选它。
           </p>
+          <p class="note">
+            <strong>结尾两句是护栏</strong>：不要求核对链接，就会收到一串看起来像论文的编造引用；
+            <code>No padding</code> 是另一半——不许凑字数。词表见 <code>glossary/terms.md</code>。
+          </p>
+          <div class="said">
+            learn new words — you can only ask for what you can imagine
+            <cite>— x.com/poteto/status/2128224903812006072</cite>
+          </div>
         </article>
       </section>
 
       <section class="band" id="s3">
         <div class="kicker">阶段三 · 构建</div>
-        <h2>已经看懂现状，就把目标开到极端</h2>
+        <h2>让它动手，但先把「怎么算对」装上</h2>
         <p class="lede">
-          注意顺序：极端目标只在这个阶段有用。现状没看懂就喊「快 100 倍」，
-          它只会替你挑一个听起来合理的瓶颈。
+          这一段的三组是连着的：先给它一个极端目标打开设计空间（06），
+          再给它看见结果的能力（07），最后让失败变成不会再犯的形状（08）。
+          跳过 07 直接做 06，你会得到一个很自信、但你没法验证的改动。
         </p>
 
         <article class="pgroup" id="p06">
@@ -333,132 +474,334 @@ Cut any citation you can't confirm. No padding.</code></pre></div>
             <span class="pgroup-num">06</span>
             <h3>许愿式：四条「妄想」指令</h3>
           </div>
-          <p class="lede">客客气气让它「帮忙优化一下」，它会在原写法上小修小补。给极端目标，才逼它跳出去重想数据结构与瓶颈。</p>
+          <p class="lede">客气地说「优化一下」，它会在原写法上小修小补。给极端目标，才逼它跳出去重想结构。</p>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>your prompts should feel a little delusional
 • make this 100x faster
 • delete half the codebase without breaking anything
 • turn every bug we've ever fixed into a property test
 • find all implicit invariants, formally prove them or find counterexamples</code></pre></div>
+          <p class="lede">
+            中文：你的提示词应该显得有点妄想——提速 100 倍；不破坏任何功能删掉一半代码；
+            把修过的每个 bug 变成属性测试；找出所有隐含不变量，形式化证明或给出反例。
+          </p>
           <div class="callout warn">
             <span class="mark">!</span>
             <div>
-              <h3>反面证据必须一起读</h3>
+              <h3>必读的反面证据</h3>
               <p>
-                这条原帖的高赞回复里有 "did not go so well for me"、"at least for me it didn't work"。
-                它是「打开设计空间」的一次实验，不是开关：跑完必须验证，数字没过关就不许汇报。
+                这条原帖（40,403 赞，她流量最高的一条）的高赞回复里有
+                <em>did not go so well for me</em>、<em>at least for me it didn't work</em>。
+                效果强依赖仓库质量与模型。把它当「打开设计空间」的一次实验，不是万灵药。
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            <strong>顺序提醒</strong>：极端目标只在「已经看懂现状」之后有用。现状没看懂就喊快 100 倍，
+            它只会替你挑一个听起来合理的瓶颈。<strong>限速</strong>：四条里两条的产出必须落在机器能判定的地方——
+            属性测试跑得起来，反例必须可复现。剩下两条如果没有任何可测的验收，就退化成口号。
+          </p>
+        </article>
+
+        <article class="pgroup" id="p07">
+          <div class="pgroup-head">
+            <span class="pgroup-num">07</span>
+            <h3>先让机器能看见，再谈改</h3>
+          </div>
+          <p class="lede">
+            她说这是工具箱里最重要的一项技能。判据很硬：agent 能写代码、也能跑代码，
+            但如果<strong>跑代码的人还是你</strong>，那就不构成循环。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Before you change anything: tell me how you will prove this worked.
+Build that check first, then make the change.
+
+Run the app. Exercise this path the way a real user would: type into it,
+click through it, switch away and back. Paste the trace, the screenshot,
+or the video you got — not a description of what you expect to see.
+
+Use `pnpm verify:<area>`. Do not write a new driver script.</code></pre></div>
+          <p class="lede">
+            中文：改之前先说清楚你打算怎么证明它生效，先把这条检查建起来。然后把应用跑起来，
+            像真实用户那样走一遍，把 trace / 截图 / 视频贴上来——不要描述你预期会看到什么。
+            用现成的验证命令，不要新写一套驱动脚本。
+          </p>
+          <p class="note">
+            <strong>三件事缺一个就退化成表演</strong>：① 先建检查再改代码（顺序反了，检查会照着结果写）；
+            ② 证据是产物不是自述（「我验证过了」不算）；③ 不要每个 agent 重造一遍工具——
+            她在 Cursor 时发现，没有共享 CLI 时每个 agent 都重写验证脚本、跑不通、丢掉、下一个再来一遍，
+            浪费的不只是 token，还有墙钟时间。所以她把确定性步骤做成 CLI，只把判断留给模型。
+          </p>
+          <p class="note">
+            <strong>feature map</strong> 是这套东西的核心零件：一份从用户视角列的功能清单（左侧栏、命令面板、
+            文件浏览、登录、Toast……），让「左边那个东西」不需要猜。她和 agent 从此用同一套词。
+            仓库 <code>verification-skill-example</code> 里那份 <code>verify-atlas</code> 就是模板：
+            一个技能文件 + 三十几个功能文件，每个功能写清「怎么算它坏了」。
+          </p>
+          <div class="said">
+            For me, the minimal loop is teaching the agent to run code empirically, grab a CPU trace,
+            get metrics, run the app like a real user. It becomes a loop because now it can check its own work.
+            <cite>— YC Light Cone 访谈，2026-11</cite>
+          </div>
+          <div class="callout warn">
+            <span class="mark">!</span>
+            <div>
+              <h3>它只保证「正确」，不保证「好」</h3>
+              <p>
+                她的原话：有了这个循环，agent 会做你要它做的事，但可能很慢、很占资源。
+                让代码变好是工程师的活，不是循环的产物。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pgroup" id="p08">
+          <div class="pgroup-head">
+            <span class="pgroup-num">08</span>
+            <h3>让失败无处可躲</h3>
+          </div>
+          <p class="lede">同一个 bug 修了三次还来第四次，说明你的修法没留下任何能拦住它的东西。</p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Take every bug we've fixed in the last six months and turn each one into a test
+that would have caught it. For any that can't be tested, say why.
+
+Then tell me which of these tests would still pass if we deleted the fix.</code></pre></div>
+          <p class="lede">
+            中文：把这半年修过的每个 bug 变成一条「当时能抓住它」的测试；测不了的说明为什么。
+            然后告诉我：这些测试里，哪些在你把修复删掉之后仍然会通过。
+          </p>
+          <p class="note">
+            <strong>最后一句是重点。</strong>能通过「删掉修复」的测试，测的不是那个 bug。
+            这一句就把「加了一堆测试」和「加了一堆真测试」分开了。
+          </p>
+          <p class="note">
+            <strong>为什么这条现在值得做</strong>：她在演讲里说，验证经济学反转了。TLA+、Lean、属性测试
+            都不是 2026 年的新技术，过去只用在芯片、航空航天、数据库内核，因为<strong>写规约的人太贵</strong>。
+            模型能写规约之后，这笔账第一次算得过来。她的团队用 TLA+ 查跨设备通知流程，
+            用 Lean 查自研虚拟列表库会不会闪、会不会抖，用 Bombadil 做基于属性的 UI 测试。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：形式化验证不是银弹——她自己说「还在试验」。它能证明「这条性质对所有输入成立」，
+            不能证明「这条性质是你想要的那条」。规约写错，证明越漂亮越危险。
+          </p>
+        </article>
+      </section>
+
+      <section class="band" id="s4">
+        <div class="kicker">阶段四 · 验证</div>
+        <h2>先证明，再汇报</h2>
+        <p class="lede">
+          这一段的四组按「证据强度」排：实证（09）最轻，审文本（10）最狠，对抗审查（11）最容易跑偏，
+          队列（12）最反直觉。它们共同的判据只有一条——<strong>没跑过的东西不要写</strong>。
+        </p>
+
+        <article class="pgroup" id="p09">
+          <div class="pgroup-head">
+            <span class="pgroup-num">09</span>
+            <h3>实证作弊码</h3>
+          </div>
+          <p class="lede">插在任务句后面即可。作用是逼它停止凭空猜、停止口头宣布「已修复」。</p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>it's kind of a cheat code to sprinkle in "empirical(ly)" into your prompts
+• be empirical
+• prove empirically</code></pre></div>
+          <p class="lede">配合使用：</p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>be empirical. run the benchmark, paste the before and after,
+and tell me what limits the number.</code></pre></div>
+          <p class="note">
+            <strong>后半句比前半句狠。</strong>「是什么限制了这个数字」逼它说出限速因素；
+            说不出来，通常意味着它根本没跑过。
+          </p>
+        </article>
+
+        <article class="pgroup" id="p10">
+          <div class="pgroup-head">
+            <span class="pgroup-num">10</span>
+            <h3>审计 agent 面向的文本</h3>
+          </div>
+          <p class="lede">
+            这一组是整页的元方法。它审的不是代码，是你写给 agent 的字——
+            包括这个仓库里的技能、规则、架构文档。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+
+1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
+   - Restates code or types (delete)
+   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
+   - Irreducible judgment call (candidate to keep, only if concise)
+
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
+
+3. Run a blinded ablation eval before keeping any remaining instructions/skills:
+   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
+   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).
+   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
+     - A: full current instructions/skills
+     - B: domain-only instructions
+     - C: minimal root instructions only (0 skills/extra docs)
+   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
+   - Grade blinded.</code></pre></div>
+          <p class="lede">
+            中文要点：先盘点每份文档、规则、技能文件的字节数，把每句话分成三类——
+            复述代码或类型的（删）、可以机械强制的（变成 lint / 编译器检查 / 类型 / 测试，然后删掉散文）、
+            不可约的判断（候选保留，且必须简短）。然后<strong>在任何保留之前跑一次盲法消融</strong>：
+            预注册剪枝规则，A/B/C 三组，每组三次独立复制，只让被测文本不同；
+            审 transcript 看文件到底被打开过、还是只躺在系统提示里；盲评。
+          </p>
+          <p class="note">
+            <strong>三个细节值得抄</strong>：① 预注册——先定判据再看结果，防止事后给自己的文本找理由；
+            ② 审泄漏——技能文件在系统提示里 ≠ 被用过；③ 盲评——知道哪份是哪份，就会给熟悉的写法加分。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：1–2 个任务 × 3 次只能筛掉「明显没用」的文本，
+            不能证明「这条微弱的正收益」。她的用法是剪枝门槛，不是学术结论。
+          </p>
+        </article>
+
+        <article class="pgroup" id="p11">
+          <div class="pgroup-head">
+            <span class="pgroup-num">11</span>
+            <h3>对抗审查：跑不出失败就丢掉</h3>
+          </div>
+          <p class="lede">审查最容易退化成意见征集：一堆看着对、但没人跑过的话。</p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Break this change. Prove each finding with a run against the real code: a failing test, a repro script, or command output that shows the wrong behavior. Keep repros in your own worktree.
+
+Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. No findings is a valid result.</code></pre></div>
+          <p class="lede">
+            中文：来破坏这个改动。每个发现都要用真实代码跑出来证明：失败的测试、复现脚本、或者显示错误行为的命令输出。
+            每条给标题、确切命令、它打印的输出、按意图应该有的输出。你没跑过的东西不要写。零发现是合法结果。
+          </p>
+          <p class="note">
+            <strong>三个环节缺一个就退化成意见征集</strong>：① 先定意图（用你的原话复述，意图不清就先问）；
+            ② 重跑才算数（跑不出失败就丢掉，同根因合并）；③ 报告要有「丢掉」一栏（每个对手丢了几条、为什么）。
+            只报留下的，你没法判断它是不是在凑数。
+          </p>
+          <div class="said">
+            I've actually stepped back from that a little bit. It's still valuable, but you risk overfitting —
+            the agent doesn't have the judgment to tell what's good feedback and what isn't.
+            <cite>— YC Light Cone 访谈，谈跨模型对抗评审</cite>
+          </div>
+          <p class="note">
+            <strong>她后来自己往回收了一步</strong>：跨模型家族的对抗评审几个月前很热，她退出来了。
+            理由是过拟合——「就像没有 agent 之前，一堆工程师在讨论做这件事最完美的乌托邦方式，
+            但两个月后我们打算把这个东西废弃」。所以这一组的正确用法是：
+            <strong>审「这条改动有没有坏」，不审「这个产品该长什么样」</strong>。后者没有可跑的判据。
+          </p>
+        </article>
+
+        <article class="pgroup" id="p12">
+          <div class="pgroup-head">
+            <span class="pgroup-num">12</span>
+            <h3>队列，而不是当场就修</h3>
+          </div>
+          <p class="lede">
+            这是她日常例程里最反直觉的一条：让 agent 去找坏模式，但<strong>发现之后不许修</strong>。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>You're going to find banned patterns. Do not fix them.
+
+Append each finding to `docs/pattern-scan.md` with: the pattern, where it appears,
+and one line on what it looks like the agent was trying to do.
+Every few days I'll read the file and decide what becomes a rule.</code></pre></div>
+          <p class="lede">
+            中文：你会找到被禁的模式，先不要修。把每条发现追加到文档里：模式是什么、出现在哪、
+            一行说明 agent 当时想干什么。过几天我来读，决定哪些值得变成一条规则。
+          </p>
+          <div class="said">
+            I don't have it fix the problems first. I have it append to a document.
+            Every few days I look and realize — oh, these are all the same thing.
+            <cite>— Matt Pocock 直播，2026-10</cite>
+          </div>
+          <p class="note">
+            <strong>为什么反直觉</strong>：隔几天看，常常发现「其实这些都是同一件事」。
+            这时候一次改规则或改结构，胜过逐个修二十处。这个缓冲区解决的是另一个问题：
+            处在纯执行模式时，你会丢掉全局视野——一批 bug 涌进来，逐个修看起来最勤快，
+            实际上是在给同一个根因交二十次学费。
+          </p>
+          <p class="note">
+            <strong>评审同理</strong>：上了规模之后，你不可能把厨房端出的每道菜都尝一遍。
+            她做的是抽样——每天挑几个 PR 严格看，看的不是「这一份对不对」，
+            是「agent 普遍在犯什么错」。单个偶发不改规则；好几个 agent 走同一条捷径，才说明该改厨房。
+          </p>
+          <div class="callout warn">
+            <span class="mark">!</span>
+            <div>
+              <h3>这条有硬边界</h3>
+              <p>
+                单向门（会造成数据丢失、不可回退的操作）不能进队列等几天，也不能抽样放行。
+                她自己划的线：可逆的先做后看，不可逆的留在环里。
               </p>
             </div>
           </div>
         </article>
       </section>
 
-      <section class="band" id="s4">
-        <div class="kicker">阶段四 · 验证</div>
-        <h2>除了它自己说好，还有什么在说好</h2>
-        <p class="lede">
-          这一阶段只有一个标准：能重跑。它说通过了不算，你的机器重跑一遍才算证据。
-        </p>
-
-        <article class="pgroup" id="p07">
-          <div class="pgroup-head">
-            <span class="pgroup-num">07</span>
-            <h3>实证作弊码</h3>
-          </div>
-          <p class="lede">插在任务句后面即可。作用是逼它停止凭空猜瓶颈、停止口头宣布「已修复」，转去跑基准、抓日志。</p>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>be empirical. run the benchmark, paste the before and after,
-and tell me what limits the number.</code></pre></div>
-          <p class="lede">就一个词也行：</p>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>be empirical
-prove empirically</code></pre></div>
-          <p class="note">
-            后面那句「是什么限制了这个数字」比「贴前后对比」更狠。它逼它说出限速因素，
-            而限速因素说不出来，通常意味着它根本没跑过。
-          </p>
-        </article>
-
-        <article class="pgroup" id="p08">
-          <div class="pgroup-head">
-            <span class="pgroup-num">08</span>
-            <h3>对抗审查</h3>
-          </div>
-          <p class="lede">
-            让另一个视角来破坏这个改动，而且必须跑真实代码证明。三个环节缺一个，就会退化成意见征集。
-          </p>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Break this change. Prove each finding with a run against the real code:
-a failing test, a repro script, or command output that shows the wrong behavior.
-Keep repros in your own worktree.
-
-Report each finding with a title, the exact command, the output it printed,
-and the output the intent requires. Leave out anything you did not run.
-No findings is a valid result.</code></pre></div>
-          <p class="lede">三件事决定它是不是真的在审：</p>
-          <ul class="plain">
-            <li><strong>先定意图。</strong>范围用你的原话复述一遍。意图不清就先问，不然审的是一个没人想要的东西。</li>
-            <li><strong>重跑才算数。</strong>每条发现都要重跑它给的命令，跑不出失败就丢掉。同根因的合并。</li>
-            <li><strong>报告要有「丢掉」一栏。</strong>每个对手丢了几条、为什么丢。只报留下的，你没法判断它是不是在凑数。</li>
-          </ul>
-          <p class="note">最后一句是关键。不许「零发现」的结果，就会换来一堆凑数的意见。</p>
-        </article>
-      </section>
-
       <section class="band" id="s5">
         <div class="kicker">阶段五 · 夜间</div>
-        <h2>把流程交出去，同时留一本可审的账</h2>
+        <h2>你睡觉的时候，它还在跑</h2>
         <p class="lede">
-          无人值守不是「让它自己跑」。三件事缺一不可：先建立信任、写清契约、留下能审的决策记录。
+          「黑灯工厂」不是「让 agent 一直跑」，是<strong>验证足够硬，才敢让它自己合</strong>。
+          这一组教的是怎么把流程交出去，以及交出去之前要留下什么。
         </p>
 
-        <article class="pgroup" id="p09">
+        <article class="pgroup" id="p13">
           <div class="pgroup-head">
-            <span class="pgroup-num">09</span>
-            <h3>语音脑暴，把隐性判断挖出来</h3>
+            <span class="pgroup-num">13</span>
+            <h3>把流程交出去：语音脑暴 + 决策账</h3>
           </div>
-          <p class="lede">你先把流程倒出来，再让它把没说的问出来。<strong>一次只问一个问题</strong>是重点。</p>
+          <p class="lede">先倒流程，再挖你没说出口的判断，最后留一本能复查的账。</p>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Potato, this is how I usually do this goal myself: &lt;流程倒出来&gt;
 
-I want you to think about how you can take this over completely from me.
-Before you begin, restate what you think my goal and process is in simple English
-so I can give you feedback and confirm it. I don't want you to start executing
-on this yet, let's focus on getting the process planned first.</code></pre></div>
-<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Help me figure out what I haven't told you about this process yet.
-Ask me questions about how I make decisions, where I get my information,
-how I check the work, and when you should ask me for help.
-Ask one question at a time, then walk me through a few examples
-so I can give you feedback before we automate this.</code></pre></div>
+I want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first.</code></pre></div>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.</code></pre></div>
           <p class="note">
-            一次抛十个问题，你会开始敷衍作答，而敷衍出来的答案会被写进流程里。
+            <strong>一次只问一个问题</strong>是重点。一次抛十个，你会开始敷衍作答，
+            而敷衍出来的答案会被写进流程里。
           </p>
-          <p class="lede">
-            跑起来之后要一本账：一行一个决定，记做了什么、为什么、证据是什么、结果如何。
-            TSV 就够，本地留着；需要别人信的时候再提交。有了这本账，「它为什么这么选」才不是事后编的故事。
-          </p>
+          <p class="lede">跑起来之后要一本账：</p>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Keep one decision log: one TSV row per decision.
 Columns: what, why, evidence, result.
 
 A row is only valid if the evidence column points at something rerunnable.
 When you step away, I audit the log, not your summary.</code></pre></div>
+          <p class="note">
+            一行一个决定，TSV 就够，本地留着；需要别人信的时候再提交。
+            <strong>有了这本账，「它为什么这么选」才不是事后编的故事。</strong>
+          </p>
+          <p class="note">
+            <strong>她自己在用的两个循环</strong>，可以照抄结构：<em>内循环</em>是编码 agent 里的协调者——
+            它不亲手写，它拆任务、分给子 agent、收结果；<em>外循环</em>是一个能订阅 Slack / X / 邮件的 bot，
+            把「用户报了什么、需求变了什么」送进内循环。没有这个连接器，人就得当那个中转，
+            把上下文一趟趟搬过去。
+          </p>
+          <div class="callout warn">
+            <span class="mark">!</span>
+            <div>
+              <h3>别跳步</h3>
+              <p>
+                她说得很直：「我不想把它包装成用 pstack 就能轻松做到。」到这一步要投入大量时间——
+                观察 agent 在哪里失败、搭护栏、设约束。跳到夜间之前，先把 07 组做扎实。
+              </p>
+            </div>
+          </div>
         </article>
       </section>
 
       <section class="band" id="s6">
         <div class="kicker">阶段六 · 原则</div>
-        <h2>跑偏时一句话，同一个错第三遍就改结构</h2>
+        <h2>一句话纠偏，和一条不会再犯的结构</h2>
         <p class="lede">
-          解释越多，它越容易顺着你的解释跑偏。这一阶段全是不需要解释的短句，以及把短句变成检查的办法。
+          这一段是整页的收口：前面的十五组用久了，剩下的问题会收敛成两类——
+          它跑偏了（一句话就能纠），或者同一个错反复出现（那就不是话能解决的）。
         </p>
 
-        <article class="pgroup" id="p10">
+        <article class="pgroup" id="p14">
           <div class="pgroup-head">
-            <span class="pgroup-num">10</span>
+            <span class="pgroup-num">14</span>
             <h3>纠偏短句</h3>
           </div>
-          <p class="lede">跑偏时一句话就够。</p>
+          <p class="lede">跑偏时一句话就够，不需要解释。</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>情况</th><th>说这句</th></tr></thead>
+              <thead><tr><th>情况</th><th>说</th></tr></thead>
               <tbody>
-                <tr><td>它开始修了，但你只要复现</td><td>我说的是复现，我没让你修。</td></tr>
-                <tr><td>它拿构建日志当证据</td><td>给我真实运行输出，不要构建日志。</td></tr>
+                <tr><td>它开始修了，但你只要复现</td><td>我说的是复现。我没让你修。</td></tr>
+                <tr><td>它拿构建日志当证据</td><td>跑 proof it works。给我真实输出，不要构建日志。</td></tr>
                 <tr><td>文字开始有 AI 味</td><td>去 AI 味，不要破折号。</td></tr>
                 <tr><td>它在问可逆的事</td><td>直接做，做完给我看。</td></tr>
                 <tr><td>它给了个没验证的数字</td><td>这个数字的限速因素是什么？跑了几次？</td></tr>
@@ -469,16 +812,24 @@ When you step away, I audit the log, not your summary.</code></pre></div>
             </table>
           </div>
           <p class="note">
-            最后两行来自她两个专门技能：<code>/bro</code> 只管把上一句说人话，
+            最后两行来自两个专门技能：<code>/bro</code> 只管把上一句说人话，不管任务；
             <code>/ketchup</code> 管「从我上条消息之后都变了什么，哪些决定在等我」。
             后者最容易漏的是后半句：等你的决定，要能只看回复就拍板。
           </p>
+          <div class="said">
+            Irreversible actions (force-push, delete production data, send external messages)
+            still require confirmation. Reversible actions should proceed without blocking.
+            <cite>— brainmaxxing/brain/principles/never-block-on-the-human.md</cite>
+          </div>
+          <p class="note">
+            「直接做，做完给我看」有边界：可逆的别问，不可逆的必须问。分不清，就问这一句。
+          </p>
         </article>
 
-        <article class="pgroup" id="p11">
+        <article class="pgroup" id="p15">
           <div class="pgroup-head">
-            <span class="pgroup-num">11</span>
-            <h3>写进项目根的不是规则，是判据与强制手段</h3>
+            <span class="pgroup-num">15</span>
+            <h3>写进结构，不是写得更清楚</h3>
           </div>
           <p class="lede">反面写法抓不到任何具体行为，只占窗口。</p>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>请编写高质量代码，注重可读性和可维护性，遵循最佳实践，注意边界情况。</code></pre></div>
@@ -486,6 +837,16 @@ When you step away, I audit the log, not your summary.</code></pre></div>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>新增代码必须通过 `pnpm typecheck` 和 `pnpm test:unit`。
 禁止在 `src/features/**` 里直接调用 `fetch`，用 `src/lib/http.ts` 的 `request()`。
 这条由 eslint 规则 `no-raw-fetch` 强制。</code></pre></div>
+          <div class="said">
+            When you catch yourself writing the same instruction a second time:
+            1. Ask: can this be a lint rule, a metadata flag, a runtime check, or a script?
+            2. If yes, encode it. Delete the instruction.
+            3. If no, make the instruction more prominent and add an example of the failure mode.
+
+            Corollary: if the fix is structural, ONLY use the structural fix.
+            <strong>The instruction IS the symptom.</strong>
+            <cite>— brainmaxxing/brain/principles/encode-lessons-in-structure.md</cite>
+          </div>
           <p class="lede">同一个错犯第三遍，就不要再加一句话了，改结构。她的顺序是固定的：</p>
 <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Assume every contributor is an agent that sees only the files it opened,
 copies the nearest example, and takes the shortest path that compiles.
@@ -499,7 +860,39 @@ Prove each check fails on a real past mistake.</code></pre></div>
             「证明每个检查能在一次真实的历史错误上变红」是整段的重点。
             没这一步，你加的检查和那个错没关系，只是让你安心。
           </p>
+          <p class="note">
+            <strong>为什么注释也被她划进「散文」</strong>：Grok Bot 直接禁了 99% 的注释。
+            理由三条——注释最快腐烂；没人读；<strong>注释是模型的逃生舱</strong>：
+            做对的事太难，它就写一段漂亮的理由解释自己为什么没做对。所以她把「为什么」和「怎么改」
+            搬进了 lint 的报错文案里，让检查在拦下的那一刻就把正确做法递过去。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：她自己强调，这些约束是「我们项目里的做法」，不是通用建议。
+            禁用 <code>useEffect</code> 成立，是因为他们有自研框架 Dune 承接；没有那层承接，一刀切只会把问题赶到别处。
+          </p>
         </article>
+      </section>
+
+      <section class="band" id="s7">
+        <div class="kicker">附 · 这一页没写的</div>
+        <h2>数字会漂，边界要自己划线</h2>
+        <p class="lede">
+          把她讲成「方法论闭环」是不诚实的。下面四条是这套东西的已知边界，
+          写出来是因为少一条，这一页就会读成布道。
+        </p>
+        <ul class="plain">
+          <li><strong>她的数字口径会漂。</strong>同一件事她报过 1,000 / 800 / 2,000 / 2,500 / 4,000（不同月份、不同场合），
+            且都是自报、未经外部审计。用这些数字说明「这条路走得通」可以，用它定 KPI 不行。</li>
+          <li><strong>回滚率 ≠ 逃逸缺陷率。</strong>0.5% 统计的是「被发现并撤回的改动」，
+            不是「漏到线上没被发现的缺陷」。她团队另配了线上错误监控。</li>
+          <li><strong>PR 数受拆分粒度影响。</strong>把一个重构拆成二十个小 PR，数字立刻翻倍，和质量无关。</li>
+          <li><strong>她的方法有前置条件。</strong>充足的 token 预算、能改框架的权限、一个有验证设施可复用的代码库。
+            这三样缺一样，照抄顺序会卡在第三层。</li>
+        </ul>
+        <p class="note">
+          批评性核对见 <code>atlasnote.ai</code> 与 Medium 上对 PR 数字的质疑文（2026-12）；
+          原始口播见演讲录像 <code>youtube.com/watch?v=O_zcc6Xl12g</code>。
+        </p>
       </section>
 
     </div>
@@ -514,7 +907,7 @@ Prove each check fails on a real past mistake.</code></pre></div>
         <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
         这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
       </p>
-      <p class="mono">potato v0.6.0 · 页面与仓库同源，改一处两边都变</p>
+      <p class="mono">potato v0.7.0 · 页面与仓库同源，改一处两边都变</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/Rethymus/potato-skills">GitHub</a>
