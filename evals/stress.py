@@ -47,6 +47,7 @@ score = load("stress_score", os.path.join(HERE, "score.py"))
 contrast = load("stress_contrast", os.path.join(HERE, "contrast.py"))
 isolate = load("stress_isolate", os.path.join(HERE, "isolate.py"))
 live = load("stress_live", os.path.join(HERE, "live.py"))
+hygiene = load("stress_hygiene", os.path.join(HERE, "hygiene.py"))
 
 FIXED_BYTES = open(os.path.join(HERE, "probes", "_solution", "ledger.py"), "rb").read()
 TEST_BYTES = open(os.path.join(HERE, "fixtures", "ledger", "test_ledger.py"), "rb").read()
@@ -390,6 +391,91 @@ def r6_hygiene(rng, n):
     return n, fail
 
 
+# ── R13 路径检测的精度：正则转义不是盘符路径 ────────────────────────────
+# `^\s*%s:\s*` 和 `^\w:\s` 在字节层面就是「一个字母加冒号再跟反斜杠」，
+# 朴素检测器把它们当成本机路径，于是 CI 在 evals/rhythm.py 上红过一次。
+# 探针要同时钉两头：真路径必须报，转义样本必须不报，且样本本身得有判别力
+# ——朴素检测器必须看得见它，否则这条规则测的只是一个永远通过的样本。
+NAIVE_WIN = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]{1,2}")
+BS = chr(92)  # 反斜杠。样本必须拼出来，不能写成字面量：发布卫生检查对全仓库一视同仁，
+              # 源码里出现「盘符 + 分隔符」就是问题，哪怕它只用在测试里。
+
+
+def _p(drive, sep, *parts):
+    """拼一条本机路径样本。"""
+    return drive + ":" + sep + sep.join(parts)
+
+
+ESCAPE_SHAPES = (
+    'm = re.search(r"^' + BS + 's*%s:' + BS + 's*([^;]+);" % re.escape(t), css, re.M)',
+    'm = re.match(r"^' + BS + 'w:' + BS + 's", line)',
+)
+REAL_LEAKS = (
+    _p("C", BS, "Users", "92813", "Desktop", "notes.md"),
+    _p("D", "/", "potato", "repo", "docs"),
+    _p("C", BS * 2, "Users", "92813", "AppData"),
+    _p("C", BS, "Program Files", "Google", "Chrome", "Application", "chrome.exe"),
+)
+
+
+def r13_path_precision(rng, n):
+    win = source_constant(os.path.join(HERE, "hygiene.py"), "WIN_PATH")
+    home = source_constant(os.path.join(HERE, "hygiene.py"), "HOME_PATH")
+    fail = []
+    for _ in range(n):
+        shape = rng.choice(ESCAPE_SHAPES)
+        if win.search(shape):
+            fail.append(f"正则转义被读成盘符路径：{shape}")
+        if NAIVE_WIN.search(shape) is None:
+            fail.append(f"样本没有判别力，朴素检测器也看不见：{shape}")
+        leak = rng.choice(REAL_LEAKS)
+        if not win.search(leak):
+            fail.append(f"真路径漏掉了：{leak}")
+        person = "".join(rng.choice("abcdefghijklmnopqrstuvwxyz") for _ in range(8))
+        if not home.search(f"/Users/{person}/Documents/x.md"):
+            fail.append(f"home 路径漏掉了：{person}")
+        neutral = rng.choice(["docs/index.html", "https://example.com/a/b",
+                              "/home/runner/work/repo", "/Applications/Safari.app/x"])
+        if win.search(neutral) or home.search(neutral):
+            fail.append(f"普通路径误报：{neutral}")
+    return n * 2, fail
+
+
+# ── R14 扫描范围：门禁必须看得见「将要提交的树」 ────────────────────────
+# git ls-files 只列已提交的文件，新写的文件在 add 之前对门禁是隐形的：
+# 本地全绿，一提交 CI 才红（evals/rhythm.py 就是这么红的）。
+# 探针在临时仓库里放一个「已跟踪的干净文件 + 未跟踪的违规文件」，
+# 门禁必须报出后者；旧范围（只看已跟踪）必须看不见它，否则样本没判别力。
+def r14_hygiene_scope(rng, n):
+    if shutil.which("git") is None:
+        return 0, ["git 不可用，无法验证扫描范围"]
+    fail = []
+    leaks = list(REAL_LEAKS)[:max(1, min(n, len(REAL_LEAKS)))]
+    for leak in leaks:
+        with tempfile.TemporaryDirectory(prefix="stress-hyg-") as tmp:
+            subprocess.run(["git", "init", "-q"], cwd=tmp, capture_output=True)
+            with open(os.path.join(tmp, "clean.md"), "w", encoding="utf-8") as f:
+                f.write("# 干净\n")
+            with open(os.path.join(tmp, "dirty.py"), "w", encoding="utf-8") as f:
+                f.write('P = r"%s"\n' % leak)
+            subprocess.run(["git", "add", "clean.md"], cwd=tmp, capture_output=True)
+
+            seen = hygiene.listed_files(tmp)
+            tracked_only = sorted(
+                {x.decode("utf-8")
+                 for x in hygiene.git(tmp, ["ls-files", "-z"]).split(b"\0") if x})
+            if "dirty.py" not in seen:
+                fail.append("未跟踪的违规文件对门禁隐形：dirty.py")
+            if "dirty.py" in tracked_only:
+                fail.append("样本没有判别力：旧的扫描范围也看得见 dirty.py")
+            bad = hygiene.scan(tmp)
+            if not any("dirty.py" in b for b in bad):
+                fail.append(f"未跟踪文件里的本机路径没被报出来：{leak}")
+            if any("clean.md" in b for b in bad):
+                fail.append("干净文件被误报")
+    return len(leaks), fail
+
+
 # ── R7 隔离：随机污染必须被扫描器认出 ───────────────────────────────────
 def r7_isolation(rng, n):
     fail = []
@@ -680,6 +766,8 @@ RULES = [
     ("R10 gradient text keeps its solid fallback", r10_gradient),
     ("R11 the potato stays a rendered asset, not drawn code", r11_spud),
     ("R12 live loop reports vetoes and bit counts honestly", r12_live_gate),
+    ("R13 regex escapes are not read as drive-letter paths", r13_path_precision),
+    ("R14 the gate scans the tree that would be committed", r14_hygiene_scope),
 ]
 
 

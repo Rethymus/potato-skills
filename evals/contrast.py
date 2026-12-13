@@ -76,6 +76,23 @@ STATE_PAIRS = [
     ("covered",       "--bg",    "--ink",      4.5, "被药丸压住的任意一项（JS 打 data-covered）"),
 ]
 
+# 状态矩阵与样式表的绑定。上面的表只是「期望」，下面的清单是「兑现」：
+# 每条状态都必须在 site.css 里找到一处真的这么写的声明。
+# 少了这一步，删掉 CSS 规则这张表照样全绿——上一轮就是这样漏过去的。
+STATE_BINDINGS = [
+    ("default",       ".nav a",                    "--muted"),
+    ("hover",         ".nav a:hover",              "--ink"),
+    ("covered",       '[data-covered="1"]',        "--bg"),
+    ("current",       '[aria-current="page"]',     "--bg"),
+]
+
+# focus-visible 不另写颜色规则：药丸跟着 focus 走，落到 covered 那条上。
+# 所以它绑的是脚本，不是样式——少了这个监听，键盘用户就没有翻色。
+JS_BINDINGS = [
+    ("focus-visible", "药丸必须跟着键盘焦点走（focus → data-covered → 翻色）",
+     'a.addEventListener("focus"'),
+]
+
 
 def blocks():
     css = open(CSS, encoding="utf-8").read()
@@ -228,9 +245,32 @@ def main(argv):
                 fails.append(f"{label}: nav/{state} {fgn} on {bgn} = {r:.2f}:1 "
                              f"< {need}（{use}）")
 
+    # 4. 状态矩阵必须与样式表绑定：上面的数字是「期望」，这里查「兑现」
+    rules = [(re.sub(r"\s+", " ", sel).strip(), decl)
+             for sel, decl in re.findall(r"([^{}]+)\{([^{}]*)\}",
+                                         open(CSS, encoding="utf-8").read())]
+    bound = 0
+    for state, marker, token in STATE_BINDINGS:
+        want = re.compile(r"color\s*:\s*var\(\s*%s\s*\)" % re.escape(token))
+        if any(marker in sel and want.search(decl) for sel, decl in rules):
+            bound += 1
+        else:
+            fails.append(f"状态矩阵与样式表脱钩：{state} 在 `{marker}` 上找不到 "
+                         f"color: var({token})——只删掉那条规则，上面这张表照样全绿")
+
+    appjs = re.sub(r"\s+", " ",
+                   open(os.path.join(ROOT, "docs", "assets", "app.js"),
+                        encoding="utf-8").read())
+    for state, why, needle in JS_BINDINGS:
+        if needle in appjs:
+            bound += 1
+        else:
+            fails.append(f"状态矩阵与脚本脱钩：{state} {why}，找不到 `{needle}`")
+
     print("potato 配色门禁 —— 实算自 docs/assets/site.css 的两套 token")
     print(f"判据：正文 4.5:1 · 边界 3:1 · 半透明前景先压到底色再算")
-    print(f"两层：token 对 {len(rows)} · 状态矩阵 {len(state_rows)}\n")
+    print(f"两层：token 对 {len(rows)} · 状态矩阵 {len(state_rows)} · "
+          f"绑定 {bound}/{len(STATE_BINDINGS) + len(JS_BINDINGS)}\n")
     if verbose:
         print(f"{'主题':<6}{'前景':<12}{'背景':<12}{'实算':>7}{'需':>6}  用途")
         for label, fg, bg, r, need, ok, use in rows:

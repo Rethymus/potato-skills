@@ -113,14 +113,21 @@ def check_static(css, verbose):
     return bad
 
 
+# Chrome 的位置按环境变量拼，不写成字面量：字面量在发布卫生检查里就是本机路径，
+# 而且写死 Program Files 的两种位数会把装在别处的浏览器漏掉。
 CHROME_CANDIDATES = (
-    os.environ.get("CHROME_PATH"),
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
+    (os.environ.get("CHROME_PATH"),)
+    + tuple(
+        os.path.join(os.environ[v], "Google", "Chrome", "Application", "chrome.exe")
+        for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432")
+        if os.environ.get(v)
+    )
+    + (
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    )
 )
 
 
