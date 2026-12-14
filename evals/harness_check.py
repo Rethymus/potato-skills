@@ -26,8 +26,11 @@
  14. 时间流：条目短引 ≤3 行、字段齐全、`mine` 里不许出现转述词；
      页面与 `tracked/entries.md` 逐条对应。本机有快照时再逐字比对——
      两边一起改成编造的句子，只有这一步能拦住。
+ 15. pstack 漂移：基线字段齐全、可用技能与 playbook 全部有分类、原则数对得上；
+     本机有她的 clone 时再对版本、清单与 tree——她那边多一个没分类的东西就红。
+     没有 clone 时 B 段 SKIP 并明说，不把「没检查」写成「通过」。
 
-退出码 0 = 十四条都符合预期，1 = 有一条不符。
+退出码 0 = 十五条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -65,6 +68,8 @@ expect("vertical rhythm: em flow, no zero gaps", ["evals/rhythm.py"], 0,
        cwd=os.path.dirname(HERE))
 expect("tracked entries: verbatim quote, split fields, page in sync",
        ["evals/track.py"], 0, cwd=os.path.dirname(HERE))
+expect("pstack baseline and classifications are in sync", ["evals/drift.py"], 0,
+       cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:

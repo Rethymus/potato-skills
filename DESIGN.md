@@ -198,7 +198,8 @@ python evals/contrast.py --self-test   # 秤准不准：白/黑=21、AA 边界 4
 python evals/contrast.py -v            # 48 对实算（token 36 + 状态 12），两套主题
 python evals/rhythm.py -v             # 每页相邻元素实算，最紧的十对打出来
 python evals/track.py -v              # 时间流：短引逐字、两栏不串味、页面与条目源同条
-python evals/harness_check.py          # 十四项门禁，含站点与源文件同步
+python evals/drift.py                 # pstack 漂移：基线版本/清单/分类完整性（有 clone 才比对它的版本与 tree）
+python evals/harness_check.py          # 十五项门禁，含站点与源文件同步
 ```
 
 **时间流那一页的密度是另一套**：`.tgrid` 两栏（她说的 / 我提炼的）+ 出处行 `.tmeta`，

@@ -26,7 +26,7 @@
 |---|---|---|
 | 技能目录总数 | 60 | `ls skills \| wc -l` |
 | `principle-*` | 24 | 与 `PRINCIPLES.md` 同一批，站点收了 18 条正文（另 6 条拆进场景文件） |
-| 设施类 | 6 | `create-*` / `maintain-*` 验证技能 4 个、`make-bot-ui`、`setup-pstack` |
+| 设施类 | 6 | 验证技能 `create-verification-skill` / `create-formal-verification-skill` / `maintain-verification-skill` / `maintain-formal-verification-skill`，加 `make-bot-ui`、`setup-pstack` |
 | 读者可直接用的技能 | 30 | 本表的行 |
 
 **不要拿 60 当分母做覆盖率。** 它会把「24 个原则的机器版」算成没做的事，得出的数字只用来吓人。
