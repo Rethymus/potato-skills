@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -68,7 +68,7 @@ https://rethymus.github.io/potato-skills/ —— 由 `main` 的 `docs/` 目录�
 
 页面是手写 HTML，会和 Markdown 源漂。第七项结构检查就是拦这个：每个页脚的版本号、每条原则标题、每份场景名、每组提示词、每条站内链接，对不上 CI 就红。
 
-提示词页是全站唯一有左栏的一页：11 组按她自己的六个阶段排（理解、设计、构建、验证、夜间、原则），不按热度。每个条目在悬停或键盘聚焦时展开三行——痛在哪、什么时候用、原话长什么样；触摸设备没有悬停，所以那边常显。配色分两层验：36 对 token 加 12 对交互状态。第二层必须有，因为第一层看不见一个没人声明过的组合：导航的悬停项是 `--ink` 压在 `--ink` 上，两套主题都算出 1.00:1，任何 token 对都抓不到它。
+提示词页是全站唯一有左栏的一页：17 组（15 组按她自己的六个阶段排——理解、设计、构建、验证、夜间、原则——加页尾两组补遗），不按热度。每个条目在悬停或键盘聚焦时展开三行——痛在哪、什么时候用、原话长什么样；触摸设备没有悬停，所以那边常显。配色分两层验：36 对 token 加 12 对交互状态。第二层必须有，因为第一层看不见一个没人声明过的组合：导航的悬停项是 `--ink` 压在 `--ink` 上，两套主题都算出 1.00:1，任何 token 对都抓不到它。
 
 ## 检查这个包
 

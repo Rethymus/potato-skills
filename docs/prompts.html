@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提示词 · potato</title>
-<meta name="description" content="15 组提示词，按六个阶段排。但提示词是最后一层，不是第一层：先看倒金字塔的五层判据，再决定要不要动嘴。">
+<meta name="description" content="17 组提示词：15 组按六个阶段排，另有两组补遗（报数字的七问、换手前重建上下文）。提示词是最后一层，不是第一层。">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="stylesheet" href="./assets/site.css">
 <script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
@@ -203,12 +203,32 @@
           </span></span>
         </a>
       </div>
+
+      <div class="rail-stage">
+        <span class="rail-stage-name">补 · 后加的两组</span>
+        <a class="rail-item" href="#p16" data-spy="p16">
+          <span class="rail-num">16</span><span class="rail-name">报数字之前先过七问</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>报了个快 30%，被人问 limiter 答不上</i>
+            <b>时机</b><i>任何性能数字进 PR 之前</i>
+            <b>原话</b><i>name the limiter</i>
+          </span></span>
+        </a>
+        <a class="rail-item" href="#p17" data-spy="p17">
+          <span class="rail-num">17</span><span class="rail-name">换手之前先重建上下文</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>接着干时，把回滚过的路当成已完成</i>
+            <b>时机</b><i>开工或休假回来</i>
+            <b>原话</b><i>an untagged thread is not done</i>
+          </span></span>
+        </a>
+      </div>
     </aside>
 
     <div class="doc-body">
 
       <section class="pagehead">
-        <span class="pill ok"><span class="dot"></span>15 组 · 六阶段 · 英文原句更稳</span>
+        <span class="pill ok"><span class="dot"></span>17 组 · 六阶段 + 补遗 · 英文原句更稳</span>
         <h1>叫得出名字，<br>才<span class="accent">要</span>得到</h1>
         <p class="lede">
           按你此刻要做的事分组，不是按热度分组。每组一个痛点，配一句能直接说的话。
@@ -650,6 +670,15 @@ and tell me what limits the number.</code></pre></div>
             ② 审泄漏——技能文件在系统提示里 ≠ 被用过；③ 盲评——知道哪份是哪份，就会给熟悉的写法加分。
           </p>
           <p class="note">
+            <strong>盲法卫生</strong>（少一条，三组对照就不成立）：候选看得见的每个路径、文件名、提示词里
+            都不许出现 <code>eval</code> / <code>test</code> / <code>judge</code> / <code>rubric</code> /
+            <code>score</code> / <code>compare</code> / <code>benchmark</code> / <code>candidate</code> /
+            <code>arena</code>；提示词写成真实用户会敲的话，只说目标不说在测什么，也不许让它自报用了哪些技能；
+            目录名用项目形状的名字；不告诉它还有别的候选；判官只按匿名标签看输出，不看模型名；
+            比两版时交换 A/B 顺序、把顺序翻转计为平局，并检查赢家是不是单纯更长。
+            中途退出按 <code>intention-to-treat</code> 报——只算跑完的，等于把跑挂的版本从分母里删掉。
+          </p>
+          <p class="note">
             <strong>失效边界</strong>：1–2 个任务 × 3 次只能筛掉「明显没用」的文本，
             不能证明「这条微弱的正收益」。她的用法是剪枝门槛，不是学术结论。
           </p>
@@ -787,7 +816,7 @@ When you step away, I audit the log, not your summary.</code></pre></div>
         <div class="kicker">阶段六 · 原则</div>
         <h2>一句话纠偏，和一条不会再犯的结构</h2>
         <p class="lede">
-          这一段是整页的收口：前面的十五组用久了，剩下的问题会收敛成两类——
+          这一段是整页的收口：前面的十七组用久了，剩下的问题会收敛成两类——
           它跑偏了（一句话就能纠），或者同一个错反复出现（那就不是话能解决的）。
         </p>
 
@@ -874,6 +903,107 @@ Prove each check fails on a real past mistake.</code></pre></div>
         </article>
       </section>
 
+      <section class="band" id="s6b">
+        <div class="kicker">补 · 后加的两组</div>
+        <h2>数字怎么报，换手怎么接</h2>
+        <p class="lede">
+          这两组是 2026-12-14 复核 pstack <code>v0.15.51</code> 后补的：一组属验证，一组属夜间。
+          <strong>编号不重排</strong>——前十五组的号已被场景文件、<code>CONTENT.md</code> 和追踪条目互相引用，
+          重排会把引用指错，所以放在页尾，在标题里写明阶段。
+        </p>
+
+        <article class="pgroup" id="p16">
+          <div class="pgroup-head">
+            <span class="pgroup-num">16</span>
+            <h3>报数字之前，先过七问</h3>
+          </div>
+          <p class="lede">
+            性能数字是这套方法里最容易被伪造的证据：它看起来客观，实际最容易被缓存、no-op
+            和「根本没发生的工作」骗过去。七问是把一个数字变成证据的最小集合。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Before you report a performance number, answer these with evidence from a run,
+not a guess about the code.
+
+1. Why not double? Name the limiter. Profile in a run you do not report.
+2. Was it tuned? Both sides run the way production runs: release build, production flags,
+   warm caches, same versions and data. If one side runs on defaults, you compared settings.
+3. Did it break limits? Do the arithmetic: bytes/s against bandwidth, ops/s times cost
+   against your cores, time saved against the time the changed piece took.
+4. Did it error? Count failures and non-success responses, and check outputs are correct,
+   not just present. Rejections are fast; timeouts and retries are slow.
+5. Does it reproduce? At least 5 alternating runs per side. Report median and range.
+   A gap smaller than run-to-run variation is no measurable difference.
+6. Does it matter? Measure the end-to-end path next to any micro result,
+   and report the micro result as a share of the whole.
+7. Did it even happen? Confirm the work ran inside the timed region: rows written,
+   bytes read, the code used the result. Lazy code and timeouts produce numbers
+   for work that never happened.
+
+Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
+Give the number with its unit, run count, range, and limiter.</code></pre></div>
+          <p class="lede">
+            中文要点：报任何性能数字前，用<strong>这次 run 里的证据</strong>回答七问——为什么不是两倍（说出
+            limiter）、两边是否都被调过、有没有撞上物理上限、有没有报错、能否复现、对端到端是否重要、
+            工作是否真的发生在计时区间内。结论先说：更快 / 更慢 / 无可测差异 / 不确定。
+          </p>
+          <p class="note">
+            <strong>判据是硬的</strong>：说不出 limiter，就不许给结论；差距落在 run 间波动里，就报「无可测差异」，
+            不许报「小幅提升」。她给的算术题很干脆——<strong>去掉一段只占 10% 的运行，最多也就快 11%</strong>；
+            快过这个数的，量到的是缓存、no-op 或 bug。
+          </p>
+          <p class="note">
+            <strong>三个细节值得抄</strong>：① 改动没推动数字，先解释 limiter，别急着判定「这个改动没用」；
+            ② 单次快测只查第 4、7 问并明说「只有一次」，而<strong>选项对比永远不是快测</strong>；
+            ③ 报告只留一个主数字，run 数、区间、limiter 放进链接的工件。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：样本小只能否证「明显没用」，证不了 1–2% 的真实收益。
+            要证明小收益，得加次数、加机器，或者直接改用端到端指标。
+          </p>
+        </article>
+
+        <article class="pgroup" id="p17">
+          <div class="pgroup-head">
+            <span class="pgroup-num">17</span>
+            <h3>换手之前，先重建上下文</h3>
+          </div>
+          <p class="lede">
+            长任务最贵的不是写代码，是接回来那一下：你以为在做 A，其实 A 上次已经回滚了。
+            这一组把「重建上下文」变成一份有格式的简报，而不是让 agent 从头再读一遍仓库。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Reconstruct my recent working context before we start, then hand back a tight brief.
+
+- Capsule: at most 5 bullets — what this work is and where it stands overall.
+- Threads: one line each, each prefixed with exactly one tag: [merged #N] [open PR #N]
+  [in flight &lt;branch&gt;] [verified, uncommitted] [reverted #N] [planned, not started].
+- Problems: at most 5 recurring ones, including any fix that shipped and was reverted,
+  so the next attempt starts where the last one failed.
+- Next move: the single most useful next action, concrete.
+
+Pin the window (default last 7 days), the topic, and the workspace before searching.
+Read my chat history and the shared record (PRs, tickets, errors) — a long bug tail keeps
+most of its story there, so don't reconstruct it from transcripts alone.
+Cite chat findings by id and record findings by source. An untagged thread is not done — tag it.</code></pre></div>
+          <p class="lede">
+            中文要点：胶囊最多 5 条；线程一行一条、<strong>每条必须带一个状态标签</strong>；问题最多 5 条，
+            要含「上线过又被回滚的修复」；下一步只给一个。搜索前先锁时间窗（默认 7 天）、主题、workspace。
+          </p>
+          <p class="note">
+            <strong>判据只有一条，但它是硬的</strong>：没打标签的线程就是没做完，不许混进简报。
+            胶囊超过 5 条，就是没压缩。
+          </p>
+          <p class="note">
+            <strong>三个细节值得抄</strong>：① 两类记录缺一不可——自己的对话记「做过什么、定了什么」，
+            共享记录（PR、工单、线上错误）记「别人还在报什么、哪次修复又被回滚」；② 范围先锁再搜，
+            「最近」是真实区间，「全部」不许悄悄变成「最近 N」；③ 不跨项目，默认只读当前 workspace 的 transcript。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：只给一个具体会话要「接着上次」时，该走 <code>session-pickup</code>，
+            不是这一组——那要恢复的是一个会话，不是一片工作。纯「我这周干了啥」可以跳过共享记录那一遍。
+          </p>
+        </article>
+      </section>
+
       <section class="band" id="s7">
         <div class="kicker">附 · 这一页没写的</div>
         <h2>数字会漂，边界要自己划线</h2>
@@ -908,7 +1038,7 @@ Prove each check fails on a real past mistake.</code></pre></div>
         <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
         这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
       </p>
-      <p class="mono">potato v0.9.0 · 页面与仓库同源，改一处两边都变</p>
+      <p class="mono">potato v0.9.1 · 页面与仓库同源，改一处两边都变</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/Rethymus/potato-skills">GitHub</a>

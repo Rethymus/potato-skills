@@ -4,9 +4,9 @@
 
 口径（可复查）：
 
-- 一手来源：`_research/cursor-plugins/pstack`，稀疏克隆，对应 pstack v0.15.51，抓取于 2026-12-09。
+- 一手来源：`_research/cursor-plugins/pstack`，稀疏克隆，对应 pstack v0.15.51（2026-12-04 后无新提交，2026-12-14 复核）。
 - 计数：`skills/` 下 60 个目录；其中 `principle-*` 24 个、验证设施 4 个、Bot UI 1 个、安装器 1 个，剩下的才是读者能直接用的技能。
-- 站内对应：`docs/prompts.html`（15 组）、`docs/playbooks.html`（12 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
+- 站内对应：`docs/prompts.html`（17 组：15 + 2 补遗）、`docs/playbooks.html`（12 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
 
 **这张表在第一版只数了一层，这是它最大的缺陷。**她写的东西分三层，第一版只数了最底下那层：
 
@@ -41,57 +41,58 @@
 |---|---|---|---|---|
 | 1 | `architect` | 写码前先定类型、边界与调用方视图 | 已进 · 03 组 | 与 `arena` 合并成一条，因为读者会用同一句话提 |
 | 2 | `arena` | N 个候选同题竞争，选基座再嫁接 | 已进 · 03 组 | 同上 |
-| 3 | `automate-me` | 把一个流程整个交出去 | 已进 · 09 组 + `playbooks/automate.md` | |
-| 4 | `benchmark-checklist` | 数字在报之前要先过的清单 | 未进 | **缺口**，见第四节第 2 条 |
-| 5 | `blast-radius` | 这次改动会波及什么 | 未进 | 缺口，与 `playbooks/refactor.md` 部分重叠 |
-| 6 | `bro` | 把上一句说成人话 | 已进 · 10 组 | 只进了一句用法，没进它的输出契约 |
-| 7 | `correct` | 让下一个 agent 犯不了同样的错 | 已进 · 11 组 | |
-| 8 | `figure-it-out` | 没有现成 playbook 时自己设计一个 | 未进 | **缺口**，见第四节第 3 条 |
+| 3 | `automate-me` | 把一个流程整个交出去 | 已进 · `playbooks/automate.md` | 流程类按场景放，提示词组里没有它 |
+| 4 | `benchmark-checklist` | 数字在报之前要先过的清单 | 已进 · 16 组 | 七问 + limiter + 误差区间 |
+| 5 | `blast-radius` | 这次改动会波及什么 | 部分 · `playbooks/refactor.md` | 场景文件承担，不单独成组 |
+| 6 | `bro` | 把上一句说成人话 | 已进 · 14 组 | 只进了一句用法，没进它的输出契约 |
+| 7 | `correct` | 让下一个 agent 犯不了同样的错 | 已进 · 08 组 | 08 讲「把失败变成不会重演的形状」，15 收口 |
+| 8 | `figure-it-out` | 没有现成 playbook 时自己设计一个 | 部分 · `playbooks/*` | Phase A–E 骨架即场景文件的结构 |
 | 9 | `how` | 讲它现在怎么跑 | 已进 · 02 组 | |
 | 10 | `in-your-own-words` | 复述目标与问题 | 已进 · 01 组 | |
-| 11 | `interrogate` | 对手来破坏，重跑才算数 | 已进 · 08 组 | 三个环节（定意图 / 重跑 / 丢掉）都进了 |
-| 12 | `ketchup` | 变更摘要 + 在等你的决定 | 已进 · 10 组 | 与 `bro` 合并成一行 |
+| 11 | `interrogate` | 对手来破坏，重跑才算数 | 已进 · 11 组 | 三个环节（定意图 / 重跑 / 丢掉）都进了 |
+| 12 | `ketchup` | 变更摘要 + 在等你的决定 | 已进 · 14 组 | 与 `bro` 合并成一行 |
 | 13 | `ketchup-video` | 同上，出视频 | 不进 | 需要录制与剪辑设施 |
-| 14 | `no-comments` | 注释纪律 | 未进 | 与 `playbooks/debt.md` 重叠 |
-| 15 | `no-prose` | 审计写给人看的散文，能变成检查的就变 | 已进 · 11 组 | |
+| 14 | `no-comments` | 注释纪律 | 部分 · 15 组 + `playbooks/debt.md` | 注释是模型的逃生舱，收进 15 |
+| 15 | `no-prose` | 审计写给人看的散文，能变成检查的就变 | 已进 · 10 组 | 10 组讲盲法消融，15 组讲「写进结构」 |
 | 16 | `poteto-help` | 不知用哪个技能时问它 | 不进 | 是她插件的入口，不是提示词 |
 | 17 | `poteto-mode` | 总路由，按目标挑流程 | 部分 · `playbooks/*` | 我们把它拆成了 12 个场景，没保留「一个入口」这个设计 |
-| 18 | `recall` | 重建你最近的工作上下文 | 未进 | **缺口**，见第四节第 1 条 |
-| 19 | `reflect` | 从对话里挖可复用的教训，落到技能修改 | 未进 | **缺口**，这是「同一个错犯三次就改结构」的上游 |
+| 18 | `recall` | 重建你最近的工作上下文 | 已进 · 17 组 | 胶囊 + 线程状态标签 |
+| 19 | `reflect` | 从对话里挖可复用的教训，落到技能修改 | 部分 · 追踪页 `T-2026-02-27-01` | 首条进了时间流；回写等她自己复述过 |
 | 20 | `reframe` | 教你这个领域的词，再用新词重写描述 | 已进 · 05 组 | 补齐了原先漏掉的开头与 `No padding` |
 | 21 | `sharpen` | 更深不加更大，然后重写提示词 | 已进 · 04 组 | 补齐了原先漏掉的最后一段 |
-| 22 | `show-me-your-work` | 一行一个决定的决策账 | 已进 · 09 组 | TSV 四列进了 |
-| 23 | `statechart` | 用状态机建模交互 | 未进 | 前端专项，与本站读者重叠低 |
-| 24 | `swarm` | 按切片或赛道并行 | 未进 | `playbooks/parallel.md` 已覆盖纪律层 |
+| 22 | `show-me-your-work` | 一行一个决定的决策账 | 已进 · 13 组 | TSV 四列进了 |
+| 23 | `statechart` | 用状态机建模交互 | 不进 | 前端专项（含 Lean 4 编译），站点不绑定语言与框架 |
+| 24 | `swarm` | 按切片或赛道并行 | 部分 · `playbooks/parallel.md` | 只收纪律层，不收模型路由 |
 | 25 | `tdd` | 先写测试再写实现 | 部分 · `playbooks/feature.md` | 没单独成组，因为读者很少单独点它 |
 | 26 | `teach` | 讲到人真的懂 | 已进 · 02 组 | `convince me` 那句重点标了 |
-| 27 | `technical-writing` | 一份文档只做一件事 | 未进 | 与 `playbooks/skill-authoring.md` 重叠 |
+| 27 | `technical-writing` | 一份文档只做一件事 | 部分 · `playbooks/skill-authoring.md` | 场景文件承担 |
 | 28 | `typescript-best-practices` | TS 类型纪律 | 不进 | 技术栈特定，站点不绑定语言 |
-| 29 | `unslop` | 去 AI 味 | 已进 · 10 组 + `prompts/deslop.md` | 规则编号保留，用于跨文件引用 |
+| 29 | `unslop` | 去 AI 味 | 已进 · `prompts/deslop.md` | 规则编号保留，用于跨文件引用 |
 | 30 | `why` | 从记录里挖设计动机 | 已进 · 02 组 | 「写不出为什么也是答案」这句进了 |
 
-统计：已进 13、部分 3、未进 10、不进 4。
+统计：已进 18、部分 8、未进 0、不进 4（2026-12-14 复核 pstack v0.15.51）。
+
+**这张表以前会漂。** 上一版把 `no-prose` 写成 11 组，`interrogate` 与 `correct` 的组号互换——
+表看着整齐，指过去是另一条。现在 `invariants.py` 的 I8 逐行验：`已进 · NN 组` 必须指向
+真存在、且正文里真提到这个技能名的那一组；`已进 · 文件` 必须文件存在。
 
 ---
 
 ## 三 按「行为可操作性」重算
 
-按文件数是 13/30。按行为算不一样，因为**部分覆盖的 3 条已被场景文件承担**，而**未进的 10 条里有 5 条也被场景覆盖**：
+按文件数曾只有 13/30。按行为算不同：**部分覆盖的 8 条全部由场景文件或时间流承担**，未进已经归零。
 
-| 未进项 | 是否已被别处覆盖 | 覆盖它的文件 |
-|---|---|---|
-| `no-comments` | 是 | `playbooks/debt.md` |
-| `swarm` | 是 | `playbooks/parallel.md` |
-| `technical-writing` | 是 | `playbooks/skill-authoring.md` |
-| `blast-radius` | 部分 | `playbooks/refactor.md` 第 3 节 |
-| `statechart` | 否 | 无 |
-| `benchmark-checklist` | 否 | 无 |
-| `figure-it-out` | 否 | 无 |
-| `recall` | 否 | 无 |
-| `reflect` | 否 | 无 |
-| `tdd` | 是 | `playbooks/feature.md` |
+| 原先的未进项 | 现在的归宿 |
+|---|---|
+| `benchmark-checklist` | 已进 · 16 组（七问 + limiter + 误差区间） |
+| `recall` | 已进 · 17 组（胶囊 + 线程状态标签） |
+| `reflect` | 部分 · 追踪页 `T-2026-02-27-01`（回写等她自己复述过） |
+| `figure-it-out` | 部分 · `playbooks/*` 的 Phase A–E 骨架 |
+| `statechart` | 不进 · 前端专项（含 Lean 4 编译），站点不绑定语言与框架 |
+| `no-comments` / `swarm` / `technical-writing` / `blast-radius` / `tdd` | 部分 · 各自的场景文件 |
 
-真正的空白是 **5 条**，不是 17 条。这个数字才对得上「更深不加更大」：要补的是这 5 条，不是再加 10 个章节。
+当初算出的「5 条真空白」，这轮补了 3 条，另 2 条按上表结案。**未进归零不等于全覆盖**：
+部分覆盖的 8 条只到「行为可用」，不到「原句可抄」——这是有意的，抄她的话不是目标。
 
 **但第五轮推翻了这个结论的一半。** 空白 5 条是「文件覆盖」口径；按「精髓覆盖」口径，真正缺的是层二与层三——她的判断依据、放弃条件、以及她自己都改过口的地方。这轮补的不是那 5 条，是三件结构性的东西：
 
@@ -117,28 +118,15 @@
 
 ---
 
-## 四 值得进站的五条，按读者能用到它的频率排序
+## 四 这五条的归宿（2026-12-14 结案）
 
-1. **`reflect`：把这次的教训变成下次的检查。**
-   它是 `correct` 的上游：`correct` 管「这个错怎么让它不可能再犯」，`reflect` 管「这次对话里有哪些东西值得变成检查」。
-   它盯的四类东西很具体：用户给的纠正、agent 自己摸索出来的命令与怪癖、用户替你补的上下文、本该跑却没跑的检查。
-   一手：`skills/reflect/SKILL.md`。
-
-2. **`benchmark-checklist`：一个数字在报出来之前要过什么。**
-   所有「提速 552 倍」的传闻都死在这一步。它问的是口径：测了几次、机器是什么、预热了没有、比的是同一件事吗。
-   一手：`skills/benchmark-checklist/SKILL.md`。
-
-3. **`figure-it-out`：没有现成流程时，先设计流程再动手。**
-   交付物在写代码之前就已经存在：一组阶段、一个假设循环、一本能审的账。`recall` 正好是它的前置。
-   一手：`skills/figure-it-out/SKILL.md`。
-
-4. **`recall`：接着上次的工作往下做之前，先重建上下文。**
-   它的价值不在「总结」，在于它读的是你自己的旧对话与共享记录（已报的问题、修过的 bug、还在响的错误），而不是让你重新讲一遍。
-   一手：`skills/recall/SKILL.md`。
-
-5. **`statechart`：交互有状态时，先画状态机再写组件。**
-   只对做前端的人有用，但对他们极其有用：`loading / empty / error / partial` 这四个态漏一个，就会出现「删完了还显示内容」。
-   一手：`skills/statechart/SKILL.md`。
+| # | 技能 | 归宿 | 决定依据 |
+|---|---|---|---|
+| 1 | `reflect` | 追踪页首条，待回写 | 「纠正即写」比「收尾再写」更接近原话；回写要等她自己复述过或第二次独立出现 |
+| 2 | `benchmark-checklist` | 第 16 组 | 数字是这套方法里最容易伪造的证据，七问是可执行的最小集合 |
+| 3 | `figure-it-out` | 场景文件骨架 | Phase A–E 已经就是 `playbooks/*` 的结构，再开一组只重复 |
+| 4 | `recall` | 第 17 组 | 长任务的成本在「接回来」，胶囊 + 状态标签可直接用 |
+| 5 | `statechart` | 不进 | 前端专项，且 Lean 4 编译依赖不在本包能跑的范围内 |
 
 ---
 

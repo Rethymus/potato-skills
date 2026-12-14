@@ -308,7 +308,7 @@ be empirical. run the benchmark, paste the before and after, and tell me what li
 
 ### 10 审计 agent 面向的文本（盲法消融）
 
-一手出处：原帖 `x.com/poteto/status/2128595523787431957`（2026-12-03，24,106 赞）。这是全站最长的一条提示词，也是她把"be empirical"用在自己写的字上的那次。
+一手出处：`/no-prose`（pstack `skills/no-prose/SKILL.md`）与她的原帖 `x.com/poteto/status/2128595523787431957`（2026-12-03，24,106 赞）。这是全站最长的一条提示词，也是她把"be empirical"用在自己写的字上的那次。
 
 ```
 Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
@@ -338,6 +338,24 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 - **预注册**。"除非大集合的中位数比小集合高出 2 分，否则砍掉大的。"先定判据再看结果，防止你事后给自己的文本找理由。
 - **审泄漏**。技能文件在系统提示里 ≠ 被用过。要查 transcript 里到底 `open` 了哪些文件。这一条能戳破大部分"我的技能很有效"的自我感觉。
 - **盲评**。知道哪份是哪份，就会给熟悉的写法加分。
+
+**盲法卫生**（少一条，三组对照就不成立）。她把这套写进了 `poteto-mode/playbooks/eval.md`，五条都是可执行的：
+
+```
+No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`,
+`candidate`, or `arena` in any directory, file, or prompt the candidate sees.
+The candidate prompt looks like an organic user request. State the goal, not the meta.
+Don't ask the candidate to list which skills, principles, or files they applied.
+Sanitize directory and slug names. Use project-shaped names a user might pick.
+Don't tell the candidate other candidates exist.
+The judge sees outputs by sanitized label only, never by model name.
+Comparing two variants: swap A/B order across two passes (count order flips as ties),
+and check whether winners are simply longer.
+```
+
+读法：**候选看得见的每个路径、文件名、提示词里都不许出现 eval / test / judge / rubric / score / compare / benchmark / candidate / arena**；提示词要写成真实用户会敲的话，只说目标不说在测什么；目录名用项目形状的名字；不告诉它还有别的候选；判官只按匿名标签看输出，不看模型名；比两版时交换 A/B 顺序、把顺序翻转计为平局，并检查赢家是不是单纯更长。
+
+还有一条容易漏：**中途退出按 intention-to-treat 报**（按分配到的全部 run 算），不要只算跑完的那些——只算跑完的，等于把「跑挂的版本」从分母里删掉了。
 
 **失效边界**：样本量小（1–2 个任务 × 3 次）只能筛掉"明显没用"的文本，不能证明"这条微弱的正收益"。她的用法是剪枝门槛，不是学术结论。
 
@@ -521,6 +539,116 @@ Prove each check fails on a real past mistake.
 **失效边界**：她说得很清楚——这些约束是"我们项目里的做法"，不是对所有代码库的通用建议。禁用 `useEffect` 成立，是因为他们有自己的框架 Dune 承接；没有那层承接，一刀切只会把问题赶到别处。
 
 ---
+
+## 补遗 后加的两组
+
+这两组是 2026-12-14 复核 pstack `v0.15.51` 后补的。**编号不重排**：前十五组的编号已被
+`CONTENT.md`、场景文件与站点互相引用，重排会把引用指错。所以它们放在页尾，按阶段归位
+写在标题里。
+
+### 16 报数字之前，先过七问（`benchmark-checklist`）
+
+一手出处：pstack `skills/benchmark-checklist/SKILL.md`（v0.15.51）。
+
+```
+Before you report a performance number, answer these with evidence from a run,
+not a guess about the code.
+
+1. Why not double? Name the limiter. Profile in a run you do not report.
+2. Was it tuned? Both sides run the way production runs: release build, production flags,
+   warm caches, same versions and data. If one side runs on defaults, you compared settings.
+3. Did it break limits? Do the arithmetic: bytes/s against bandwidth, ops/s times cost
+   against your cores, time saved against the time the changed piece took.
+4. Did it error? Count failures and non-success responses, and check outputs are correct,
+   not just present. Rejections are fast; timeouts and retries are slow.
+5. Does it reproduce? At least 5 alternating runs per side. Report median and range.
+   A gap smaller than run-to-run variation is no measurable difference.
+6. Does it matter? Measure the end-to-end path next to any micro result,
+   and report the micro result as a share of the whole.
+7. Did it even happen? Confirm the work ran inside the timed region: rows written,
+   bytes read, the code used the result. Lazy code and timeouts produce numbers
+   for work that never happened.
+
+Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
+Give the number with its unit, run count, range, and limiter.
+```
+
+**中文**
+```
+报任何一个性能数字之前，用这次 run 里的证据回答下面七问，不要凭对代码的猜测回答。
+
+1 为什么不是两倍？说出限制项（limiter）。在一次你不对外报的 run 里做 profile。
+2 它被调过了吗？两边都按生产的方式跑：release 构建、生产配置、热缓存、同版本同数据。
+  一边跑在默认值上，你比的是配置，不是实现。
+3 撞上限了吗？做算术：字节/秒 对带宽，操作/秒 × 单次成本 对核数，省下的时间 对 被改那段占总时长的比例。
+4 它报错了吗？数失败与非成功响应，检查输出是对的而不只是存在。拒绝通常很快；超时和重试很慢。
+5 它可复现吗？每边至少 5 次，交替跑。报中位数与区间。差距小于 run 间波动 = 无可测差异。
+6 它重要吗？任何微基准旁边都要量端到端路径，并把微基准报成整条路径的占比。
+7 它到底发生了吗？确认工作发生在计时区间内：行写进去了、字节读到了、结果被用了。
+  没人迭代的 generator、没人 await 的 promise，量到的是没发生的工作。
+
+先说结论：更快 / 更慢 / 无可测差异 / 不确定。
+数字带单位、次数、区间、限制项。
+```
+
+**判据**：说不出 limiter，就不许给结论；差距落在波动里，就报「无可测差异」，不许报「小幅提升」。
+她给的理由很硬——**去掉一段只占 10% 的运行，最多也就快 11%**。快过这个数的，量到的是缓存、no-op 或 bug。
+
+**三个细节值得抄**
+
+- **先找 limiter，再谈优化**。改动没推动数字，先解释 limiter，别急着判定「这个改动没用」。
+- **快测也要守两条**。单次快测只查第 4、7 问，并明说「只有一次」；**选项对比永远不是快测**。
+- **报告只留一个主数字**。PR 正文一个数，run 数、区间、limiter 放进链接的工件。
+
+**失效边界**：样本小只能否证「明显没用」，证不了 1–2% 的真实收益。要证明小收益，需要更多次、更多机器，或直接上端到端指标。
+
+### 17 换手之前，先重建上下文（`recall`）
+
+一手出处：pstack `skills/recall/SKILL.md`（v0.15.51）。
+
+```
+Reconstruct my recent working context before we start, then hand back a tight brief.
+
+- Capsule: at most 5 bullets — what this work is and where it stands overall.
+- Threads: one line each, each prefixed with exactly one tag: [merged #N] [open PR #N]
+  [in flight <branch>] [verified, uncommitted] [reverted #N] [planned, not started].
+- Problems: at most 5 recurring ones, including any fix that shipped and was reverted,
+  so the next attempt starts where the last one failed.
+- Next move: the single most useful next action, concrete.
+
+Pin the window (default last 7 days), the topic, and the workspace before searching.
+Read my chat history and the shared record (PRs, tickets, errors) — a long bug tail keeps
+most of its story there, so don't reconstruct it from transcripts alone.
+Cite chat findings by id and record findings by source. An untagged thread is not done — tag it.
+```
+
+**中文**
+```
+开工或接着干之前，先重建我最近的工作上下文，然后交回一份紧凑的简报。
+
+- 胶囊：最多 5 条——这项工作是什么、整体到哪了。
+- 线程：各一行，每行开头必须正好一个状态标签：[merged #N] [open PR #N] [in flight <分支>]
+  [verified, uncommitted] [reverted #N] [planned, not started]。
+- 问题：最多 5 条反复出现的，包括「上线过又被回滚的修复」，让下一次从上次失败的地方开始。
+- 下一步：一个最有用、具体的动作。
+
+搜索前先锁三样：时间窗（默认最近 7 天）、主题、workspace。
+读我的对话历史**和**共享记录（PR、工单、线上错误）——长 bug 尾巴大部分记在后者，别只靠 transcript 重建。
+对话里的发现按 id 引，记录里的发现按来源引。没打标签的线程就是没做完。
+```
+
+**判据只有一条，但它是硬的**：**每条线程必须带一个状态标签**。没标签 = 没做完，不许混进简报。胶囊超过 5 条就是没压缩。
+
+**三个细节值得抄**
+
+- **两类记录缺一不可**。自己的对话记「做过什么、定了什么」；共享记录记「别人还在报什么、哪次修复又被回滚」。只读前者，你会把一条回滚过的路当成已完成。
+- **范围先锁再搜**。「最近」是真实区间，默认 7 天；**「全部」不许悄悄变成「最近 N」**，反过来也不许。
+- **不跨项目**。默认只读当前 workspace 的 transcript；没有明确要求，不读别的项目。
+
+**失效边界**：只给一个具体会话要「接着上次」时，走 `session-pickup`，不是 recall——那要恢复的是一个会话，不是一片工作。纯「我这周干了啥」的 activity recall 可以跳过共享记录那一遍。
+
+---
+
 
 ## 这一页没写的
 

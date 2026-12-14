@@ -184,6 +184,42 @@ check("I6", "预注册记录偏离", i6)
 check("I7", "站点与源文件同步", i7)
 
 
+# ── I8 覆盖矩阵能验：`已进 · NN 组` 必须指向真存在、且真提到这个技能的那一组
+#     上一版把 no-prose 写成 11 组（实际在 10 组），表看着全绿、指过去是另一条。
+def i8():
+    bad = []
+    c = TEXT.get("CONTENT.md", "")
+    if not c:
+        return ["CONTENT.md 不存在"]
+    lib = open("prompts/library.md", encoding="utf-8").read()
+    secs, cur = {}, None
+    for line in lib.splitlines():
+        m = re.match(r"^#{2,3} (\d+)\s", line)
+        if m:
+            cur = int(m.group(1))
+            secs[cur] = []
+        elif cur is not None:
+            secs[cur].append(line)
+    refs = 0
+    for line in c.splitlines():
+        m = re.match(r"\|\s*\d+\s*\|\s*`([^`]+)`\s*\|.*?\|\s*已进\s*·\s*(\d+)\s*组", line)
+        if not m:
+            continue
+        refs += 1
+        skill, n = m.group(1), int(m.group(2))
+        body = "\n".join(secs.get(n, []))
+        if n not in secs:
+            bad.append(f"CONTENT.md 提到第 {n} 组（{skill}），library.md 没有这一组")
+        elif skill not in body:
+            bad.append(f"CONTENT.md 说 `{skill}` 在第 {n} 组，但那组正文里没有这个名字")
+    if not refs:
+        bad.append("CONTENT.md 里没有一行「已进 · NN 组」——表空了，或者格式变了")
+    return bad
+
+
+check("I8", "覆盖矩阵能验：组号与技能名对得上", i8)
+
+
 
 fails = [r for r in results if not r[2]]
 print("potato 不变量检查 —— 沿加载路径 SKILL.md -> 路由 -> 具体文件")
