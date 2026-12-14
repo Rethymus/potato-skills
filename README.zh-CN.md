@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.11.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.12.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -77,7 +77,7 @@ cd potato-skills
 python evals/harness_check.py
 ```
 
-一条命令，十五项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项盯站点与 Markdown 是否同步；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 36 对 token 加 12 对交互状态实算，全部过 AA；节奏门禁在真浏览器里量出每一对相邻元素的空隙，出现 0 间隙、或非标题对小于 0.6 行就红（没有浏览器时它自己跳过，CI 跑的就是跳过这条路）；定种子的压力规则先让八个旧缺陷逐个复活，再用随机和极端输入撞修复本身与当初漏掉它们的门禁；时间流门禁逐条对本地快照验短引，并在页面与条目源之间对编号；pstack 漂移门禁验基线字段、可用技能与 playbook 的分类完整性，有她的 clone 时再对版本、清单与 tree。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
+一条命令，十六项断言：探针在带缺陷的样本上变红、在参考修复上变绿；8 条判据逐条如此（聚合红了不代表每条都还能咬人）；计分器的 `at_least_2` 聚合与成本换算算得对；隔离扫描器分得清干净目录和混进指令文件的目录；开发环把未改样本判 0/8、参考修复判 8/8；样本单测仍能跑；七项结构不变量全过，其中一项盯站点与 Markdown 是否同步；文件名与路径卫生干净；配色门禁先用两个已知砝码验秤，再拿两套主题的 36 对 token 加 12 对交互状态实算，全部过 AA；节奏门禁在真浏览器里量出每一对相邻元素的空隙，出现 0 间隙、或非标题对小于 0.6 行就红（没有浏览器时它自己跳过，CI 跑的就是跳过这条路）；定种子的压力规则先让八个旧缺陷逐个复活，再用随机和极端输入撞修复本身与当初漏掉它们的门禁；时间流门禁逐条对本地快照验短引，并在页面与条目源之间对编号；pstack 漂移门禁验基线字段、可用技能与 playbook 的分类完整性，有她的 clone 时再对版本、清单与 tree；改包分级门禁验每次改动有没有申报档位、第 2 档有没有证据位、结构变更有没有走草稿。同样的检查在每次推送到 `main` 和每次 PR 时由 CI 跑，见 `.github/workflows/check.yml`。
 
 永远绿的探针分不清修坏了还是修好了。接 CI 的时候它就是这个状态，这条检查就是为了抓这个。
 

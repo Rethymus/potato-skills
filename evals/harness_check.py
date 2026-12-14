@@ -29,8 +29,10 @@
  15. pstack 漂移：基线字段齐全、可用技能与 playbook 全部有分类、原则数对得上；
      本机有她的 clone 时再对版本、清单与 tree——她那边多一个没分类的东西就红。
      没有 clone 时 B 段 SKIP 并明说，不把「没检查」写成「通过」。
+ 16. 改包分级：改动是否申报了档位（1/2/3）、第 2 档有没有证据位、
+     结构变更有没有走第 3 档草稿或人工批准。它不判「改得好不好」，只判「有没有留痕」。
 
-退出码 0 = 十五条都符合预期，1 = 有一条不符。
+退出码 0 = 十六条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -69,6 +71,8 @@ expect("vertical rhythm: em flow, no zero gaps", ["evals/rhythm.py"], 0,
 expect("tracked entries: verbatim quote, split fields, page in sync",
        ["evals/track.py"], 0, cwd=os.path.dirname(HERE))
 expect("pstack baseline and classifications are in sync", ["evals/drift.py"], 0,
+       cwd=os.path.dirname(HERE))
+expect("package changes declare a tier and evidence", ["evals/autopilot.py"], 0,
        cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
