@@ -23,8 +23,11 @@
  13. 垂直节奏：四类间距按 em 声明、五类规则齐全、内容块没有裸 px margin；
      本机有 Chrome 时再实测五页的相邻元素，0 间隙与非标题对低于 0.6 行都算红。
      没有浏览器时这一段 SKIP，不算失败——CI 跑的就是 SKIP 这条路。
+ 14. 时间流：条目短引 ≤3 行、字段齐全、`mine` 里不许出现转述词；
+     页面与 `tracked/entries.md` 逐条对应。本机有快照时再逐字比对——
+     两边一起改成编造的句子，只有这一步能拦住。
 
-退出码 0 = 十三条都符合预期，1 = 有一条不符。
+退出码 0 = 十四条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -60,6 +63,8 @@ expect("both themes pass WCAG AA (36 tokens + 12 states)", ["evals/contrast.py"]
 expect("random stress rules catch historical bugs", ["stress.py", "--iters", "60"], 0)
 expect("vertical rhythm: em flow, no zero gaps", ["evals/rhythm.py"], 0,
        cwd=os.path.dirname(HERE))
+expect("tracked entries: verbatim quote, split fields, page in sync",
+       ["evals/track.py"], 0, cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]
 for name, ok, detail in rows:

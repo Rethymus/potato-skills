@@ -12,12 +12,12 @@ A 静态（任何机器都能跑，CI 用这一段）
   1. 节奏 token 用 em 声明，不是 px。px 不随字号缩放，13px 的注释里 22px 是一行，
      16.5px 的引言里 22px 只有 0.75 行，同一个数在两层意思不同。
   2. 五类规则都在：默认段距、盒子之前、盒子之后、盒子接盒子、标题。
-  3. 这些规则挂在 :is() 的父容器列表上，而不是只挂 .band —— 五页里有两页
+  3. 这些规则挂在 :is() 的父容器列表上，而不是只挂 .band —— 多页在 .band 里
      多一层 .wrap，只认 .band 会漏掉两页。
   4. 内容块不许再用裸 px 的 margin：那等于在 em 节奏里塞一颗定值钉子。
 
 B 实测（本机有 Chrome 才跑；CI 上 SKIP，不算失败）
-  打开五页，遍历每一对相邻元素，用实算的 gap ÷ 实际行高，输出最紧的几对。
+  打开目录里的每一页（随页面增加自动加进来），遍历每一对相邻元素，用实算的 gap ÷ 实际行高，输出最紧的几对。
   判据：
     · 任何一对的间隙为 0 → 失败（除非在表格里、或父元素是 display:contents）
     · 前一个是标题（h1–h4 / .item-title / .pgroup-head / .kicker）→ 只要求 > 0。
@@ -97,7 +97,7 @@ def check_static(css, verbose):
             bad.append(f"缺「{name}」规则（找不到 `{sig}`）")
     if ".band > .wrap" not in norm:
         bad.append(
-            "节奏规则没认 .band > .wrap——五页里有两页多这一层，只挂 .band 会漏"
+            "节奏规则没认 .band > .wrap——多页在 .band 里多一层 .wrap，只挂 .band 会漏"
         )
 
     # 4. 内容块上的裸 px margin

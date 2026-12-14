@@ -610,7 +610,7 @@ h2 + .lede { color: var(--muted); }
 
    容器有两种写法，两种都要认：`section.band` 直接装内容（提示词页），
    `section.band > .wrap` 多一层（其余四页）。写成 :is() 的列表，不靠改 HTML。 */
-:is(.band, .band > .wrap, .pgroup, .item-body) > * + * {
+:is(.band, .band > .wrap, .pgroup, .item-body, .tgrid div) > * + * {
   margin-block-start: var(--flow);
 }
 
@@ -791,6 +791,10 @@ a.card:hover {
 }
 .callout h3 { font-size: 15px; margin-bottom: var(--sp-3); }
 .callout p { font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+/* 正文那一列里有几段时，空隙仍由后一段负责——callout 是两列网格，
+   直接塞多段会把段落摊进两列，窄屏还会把整页撑出视口 */
+.callout > div > * + * { margin-block-start: var(--flow-tight); }
+.callout code, .tgrid code, .tmeta code { overflow-wrap: anywhere; }
 .callout.warn { border-color: color-mix(in srgb, var(--rust) 30%, var(--line-2)); }
 .callout.warn .mark { background: color-mix(in srgb, var(--rust) 12%, transparent); color: var(--rust); }
 .callout.ok { border-color: color-mix(in srgb, var(--jade) 30%, var(--line-2)); }
@@ -1097,6 +1101,35 @@ ul.plain li::before {
 /* 一组提示词：编号 + 标题 + 导语 + 代码。组与组之间靠间距分层，不靠分割线 */
 .pgroup { margin-top: var(--sp-6); max-width: calc(var(--read) + 4ch); }
 .pgroup:first-of-type { margin-top: var(--sp-5); }
+
+/* 时间流：多一层出处行与「她说的 / 我提炼的」两栏。
+   两栏是纪律不是排版——混写就分不清哪句是她的，门禁会拦 mine 里的转述词。 */
+.tmeta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em;
+  font: 500 11.5px/1.7 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+.tmeta a {
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.tmeta a:hover { color: var(--ink); border-color: var(--ink); text-decoration: none; }
+.tgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+.tgrid h4 {
+  font: 600 11px/1.6 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tgrid p { font-size: 14.5px; line-height: 1.78; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .tgrid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+}
 .pgroup-head { display: flex; align-items: baseline; gap: var(--sp-2); }
 .pgroup-num {
   font: 500 11px/1 ui-monospace, "JetBrains Mono", monospace;

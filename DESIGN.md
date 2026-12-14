@@ -196,9 +196,14 @@ foot        页脚：两处出处 + 版本 + 四个内链
 ```sh
 python evals/contrast.py --self-test   # 秤准不准：白/黑=21、AA 边界 4.54、同色=1.00
 python evals/contrast.py -v            # 48 对实算（token 36 + 状态 12），两套主题
-python evals/rhythm.py -v             # 五页相邻元素实算，最紧的十对打出来
-python evals/harness_check.py          # 十三项门禁，含站点与源文件同步
+python evals/rhythm.py -v             # 每页相邻元素实算，最紧的十对打出来
+python evals/track.py -v              # 时间流：短引逐字、两栏不串味、页面与条目源同条
+python evals/harness_check.py          # 十四项门禁，含站点与源文件同步
 ```
+
+**时间流那一页的密度是另一套**：`.tgrid` 两栏（她说的 / 我提炼的）+ 出处行 `.tmeta`，
+比正文紧一档，因为它是一条一条的卡片式记录，不是连续散文。两栏之间用 `--sp-4`，
+不画分割线：混写才是错误，分隔不是。
 
 再加四张截图：1200 浅色、1200 深色、430 宽、左栏展开态。任何一张出现「字压在半透明上」
 「表格横向溢出被裁」「导航被切掉一半」「展开的细节压到正文」，就是这一版没做完。
