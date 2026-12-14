@@ -17,6 +17,8 @@
 - date: 2026-12-09
 - source: x
 - quote: the language you choose is a form of agent harness
+- zh: 你选的编程语言，本身就是 agent 的一种 harness。
+- ctx: 12-07 回复 @johncrickett 时先说的，12-09 单独发帖展开，配一张手绘分层图：语言设计者 / 库作者 / 框架作者 / 产品工程师，右侧写「往上走才有杠杆」。
 - snapshot: tracked/2026-12-09-language-harness.md
 - link: https://x.com/poteto/status/2130810986537885779
 - said: 换了套说法描述软件工程师的工作怎么变：语言、框架、库都是约束并放大 agent 的 harness，她因此在做一门新语言。8,953 赞、566 条回复。
@@ -38,6 +40,8 @@
 - date: 2026-12-08
 - source: reply
 - quote: just automating more slop to be written
+- zh: 那只是把更多垃圾自动化出来。
+- ctx: 回 @yairwein：自动化只是事件或定时，任何 harness 都能配；前提是 agent 的产出本身不垃圾，否则只是把垃圾按计划生产。
 - snapshot: tracked/2026-12-08-automating-slop.md
 - link: https://x.com/poteto/status/2130306877506679129
 - said: 回「自动化怎么做」时说的：它只是自动化（事件或定时），任何 harness 都能配；但如果 agent 本来就在写垃圾，你只是把更多垃圾自动化出来。
@@ -58,6 +62,8 @@
 - date: 2026-12-07
 - source: x
 - quote: a term that has been so semantically diffused to become a meaningless weasel word
+- zh: 这个词已经被语义稀释到没有意义，成了套话。
+- ctx: 她宣布这是最后一次谈 software factory，并附上从 AIE 演讲提炼的七层清单；前一天还发过「中心化工厂本质是计划经济」。
 - snapshot: tracked/2026-12-07-seven-layers.md
 - link: https://x.com/poteto/status/2130046873268334977
 - said: 这是她对「software factory」说的最后一句话：这个词已被语义稀释成没有意义的套话，希望它快点死掉。她把 AIE 演讲里那张清单公开成可逐层落地的技术栈：代码库形态、静态分析、测试、形式化方法、运行时、反馈回路，最后才是规则/技能，且最后一小撮必须过 eval。
@@ -82,6 +88,8 @@
 - date: 2026-12-07
 - source: reply
 - quote: i think of rules and skills as temporary bugfixes for model behavior
+- zh: 我把规则和技能看成模型行为的临时补丁。
+- ctx: 回 @itamar_mar 关于「harness 会不会被模型吸收」：她认为会，所以规则有生命周期，模型升级就该复核甚至删掉。
 - snapshot: tracked/2026-12-07-rules-as-bugfixes.md
 - link: https://x.com/poteto/status/2130075631274623336
 - said: 回「harness 会不会被模型吸收」时补的：模型会吸收越来越多 harness 与工厂，所以规则和技能在某种意义上只是模型行为的临时补丁。
@@ -101,6 +109,8 @@
 - date: 2026-12-03
 - source: x
 - quote: most if not all of the unstructured text you have in your codebase is a liability
+- zh: 仓库里大部分（如果不是全部）非结构化文本，都是负债。
+- ctx: 同晚 21:01 补了那条审计提示词。她补一句：认真做 eval 会发现这些文本可能拉低模型表现，更好的做法是让代码里显而易见。
 - snapshot: tracked/2026-12-03-text-liability.md
 - link: https://x.com/poteto/status/2128593148456898836
 - said: 越来越觉得仓库里面向 agent 的非结构化文本基本全是负债；认真做 eval 会发现它可能**拉低**模型表现。更好的做法是让代码里显而易见，不需要文字。九分钟后补了那条审计提示词（同日的 `/no-prose` 原帖）。
@@ -123,6 +133,8 @@
 - date: 2026-12-02
 - source: x
 - quote: learn new words. you can only ask for what you can imagine
+- zh: 去学新词。你只能要到你想象得到的东西。
+- ctx: 随后列了十二个词，不解释：coyote time、hitstop、impact frame、perceived latency、optimistic UI…从游戏手感一路到线性一致性。
 - snapshot: tracked/2026-12-02-new-words.md
 - link: https://x.com/poteto/status/2128224903812006072
 - said: 一句话带十二个跨领域术语：coyote time、hitstop、impact frame、perceived latency、optimistic UI、graceful degradation、progressive disclosure、information scent、liveness、deadlock freedom、linearizability、vacuously true。没有解释，只有词。
@@ -146,6 +158,8 @@
 - quote: |
     • be empirical
     • prove empirically
+- zh: 往提示词里撒 empirical(ly)，有点像开挂：be empirical / prove empirically。
+- ctx: 紧接 11-28 那条「妄想」帖。两条合起来才是完整判据：目标可以夸张，落地必须实证；跑不动的环境里，这个词会变成编造的实证。
 - snapshot: tracked/2026-11-30-empirical.md
 - link: https://x.com/poteto/status/2127183911050690606
 - said: 往提示词里撒「empirical(ly)」有点像开挂：`be empirical`、`prove empirically`。九千多赞，三百多条回复。
@@ -165,6 +179,8 @@
 - date: 2026-11-28
 - source: x
 - quote: your prompts should feel a little delusional
+- zh: 你的提示词应该带一点妄想。
+- ctx: 四条示例：快 100 倍 / 删一半代码不坏功能 / 每个修过的 bug 变属性测试 / 找出隐式不变量并证明或找反例。次日补了实证作弊码。
 - snapshot: tracked/2026-11-28-delusional.md
 - link: https://x.com/poteto/status/2126754224843473374
 - said: 四句原话：`make this 100x faster`、`delete half the codebase without breaking anything`、`turn every bug we've ever fixed into a property test`、`find all implicit invariants, formally prove them or find counterexamples`。四万多赞、一千一百多条回复。
@@ -184,6 +200,8 @@
 - date: 2026-11-08
 - source: x
 - quote: i lack the vocabulary to describe what i want
+- zh: 我缺描述我想要的东西的词汇。
+- ctx: 给 tibo.dog 做音乐，零经验；先笨拙描述 Game Boy 风与变奏无缝切换，再说这句话，走 /sharpen 与 /in-your-own-words。做讲解视频时同样先要故事板与动态分镜。
 - snapshot: tracked/2026-11-08-music-reframe.md
 - link: https://x.com/poteto/status/2119313621188849806
 - said: 给 tibo.dog 做音乐时零经验，先笨拙描述想要的效果（Game Boy 风、主旋律变奏无缝切换）。说一句「我缺词汇描述我要什么」再走 `/sharpen`，然后靠 `/in-your-own-words` 确认对方听懂了；做讲解视频时同样先让 agent 交故事板与动态分镜，再做成片。
@@ -203,6 +221,8 @@
 - date: 2026-09-29
 - source: x
 - quote: restate in your own words what you think my goals are and what the problem i'm trying to solve is
+- zh: 用你自己的话复述：你理解我的目标是什么，我要解决的问题是什么。
+- ctx: 她说这已成了最近最常用的一句；习惯是先开语音讲十分钟，把碎片全倒出来，最后补这一句，让模型动第一行之前先把嘈杂对话压成一句问题陈述。
 - snapshot: tracked/2026-09-29-restate.md
 - link: https://x.com/poteto/status/2104744961904394699
 - said: 这已经成了她最近用得最多的一条提示词。习惯是先开语音讲十分钟，把脑子里的碎片全倒出来，最后补这一句；模型动第一行之前先把嘈杂对话压成一句问题陈述。一万三千多赞。
@@ -221,6 +241,8 @@
 - date: 2026-02-27
 - source: github
 - quote: Planning only — it won't implement anything.
+- zh: 只做计划，不实现任何东西。
+- ctx: brainmaxxing README 对 /plan 的定义：计划写到 brain/plans/，用于跨多文件、或范围还看不清的中大型任务。
 - snapshot: tracked/2026-02-27-brainmaxxing-readme.md
 - link: https://github.com/poteto/brainmaxxing/blob/main/README.md
 - said: `/plan` 只产出计划，落地不归它；计划写到 `brain/plans/`，用来处理跨多文件、或范围还看不清的中大型任务。
@@ -241,6 +263,8 @@
 - date: 2026-02-27
 - source: github
 - quote: Run this at the end of a session, or after Claude makes a mistake and you correct it.
+- zh: 在会话结束时跑，或者在 Claude 出错、你纠正之后跑。
+- ctx: README 对 /reflect 的两个触发点；她补一句，大脑里大部分内容都来自这个动作，写进去的是值得记住的东西，不是会话摘要。
 - snapshot: tracked/2026-02-27-brainmaxxing-readme.md
 - link: https://github.com/poteto/brainmaxxing/blob/main/README.md
 - said: 她给 `/reflect` 两个触发点：会话结束，以及「Claude 出错、她纠正之后」。写进去的是「值得记住的东西」，不是会话摘要；她补一句，大脑里大部分内容都来自这个动作。

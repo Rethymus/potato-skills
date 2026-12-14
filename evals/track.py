@@ -28,7 +28,7 @@ PAGE = os.path.join(ROOT, "docs", "tracked.html")
 SNAPSHOT_ROOT = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "_research")
 
-FIELDS = ("date", "source", "quote", "snapshot", "link",
+FIELDS = ("date", "source", "quote", "zh", "ctx", "snapshot", "link",
           "said", "mine", "hits", "status", "prompt")
 SOURCES = {"x", "github", "live", "podcast", "reply"}
 STATUSES = {"new", "rewritten", "corrected"}
@@ -52,7 +52,10 @@ def parse(text):
             if val.strip() == "|":
                 # 块标量：缩进四格的续行。不展开的话 quote 会变成字面量 "|"，
                 # 逐字比对就永远比的是竖线。
-                bm = re.search(r"^- %s: \|\n((?:[ \t]{4}.*\n?)+)" % name, chunk, re.M)
+                # 块标量里允许空行：写成 [ \t]{4}.* 会在第一个空行截断，
+                # prompt 只剩第一段，页面上就成了一行代码。
+                bm = re.search(r"^- %s: \|\n((?:(?:[ \t]{4}.*|[ \t]*)\n)+)" % name,
+                               chunk, re.M)
                 if bm:
                     fields[name] = "\n".join(
                         ln[4:] for ln in bm.group(1).rstrip().splitlines())
@@ -80,11 +83,18 @@ def check_structure(entries, verbose):
         if f.get("status") and f["status"] not in STATUSES:
             bad.append(f"{tid}: status={f['status']} 不在 {'/'.join(sorted(STATUSES))}")
         q = f.get("quote", "")
+        for k, cap in (("zh", 140), ("ctx", 220)):
+            v = f.get(k, "")
+            if v and len(v) > cap:
+                bad.append(f"{tid}: {k} {len(v)} 字符，超过 {cap}（短引/短语境）")
         if q:
             if len(q.splitlines()) > 3:
                 bad.append(f"{tid}: quote {len(q.splitlines())} 行，超过 3 行")
             if len(q) > 280:
                 bad.append(f"{tid}: quote {len(q)} 字符，超过 280")
+        if f.get("prompt") and len(f["prompt"].splitlines()) < 2:
+            bad.append(f"{tid}: prompt 只有 {len(f['prompt'].splitlines())} 行——"
+                       "块标量可能被空行截断了")
         if f.get("link") and not f["link"].startswith("https://"):
             bad.append(f"{tid}: link 不是 https")
         snap = f.get("snapshot", "")
@@ -109,6 +119,9 @@ def check_page(entries, verbose):
     for e in entries:
         if e["id"] not in raw:
             bad.append(f"{e['id']}: 页面里没有这个编号（data-tid）")
+        zh = norm(e["fields"].get("zh", ""))
+        if zh and zh not in flat:
+            bad.append(f"{e['id']}: 页面里的中文直译与条目源不一致")
         q = norm(e["fields"].get("quote", ""))
         if q and q not in flat:
             bad.append(f"{e['id']}: 页面里的 quote 与条目源不一致")
