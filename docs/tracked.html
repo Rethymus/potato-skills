@@ -63,7 +63,7 @@
       </div>
 
       <div class="timeline">
-        <details class="tmonth" open>
+        <details class="tmonth" data-newest="1">
           <summary><span class="tmlabel">2026-12</span><span class="tmcount">6 条</span><span class="tmnote">文本债、七层清单、语言即 harness</span></summary>
           <div class="tbody">
             <article class="tcard" data-tid="T-2026-12-09-01">
@@ -418,18 +418,22 @@
 
   <section class="band">
     <div class="wrap">
-      <div class="callout">
-        <span class="mark" aria-hidden="true">↻</span>
-        <div>
-          <p>
-            扫描四源：X 原帖与回复、她的 GitHub、直播与播客回放、评论区里她的回复与高赞质疑。
-            连续四周没有「改变做法」的内容就降到每周，出现即恢复——降频与恢复都记在流水账里。
-          </p>
-          <p><strong>证据</strong>：中文是直译，英文短引逐字来自本地快照，快照不进公开仓库；
-            <strong>纪律</strong>：她删帖或更正时，旧条目标 <code>corrected</code> 并链到新条，不静默删除。</p>
-          <p class="mono">条目源 tracked/entries.md · 门禁 python evals/track.py · 快照 _research/tracked/</p>
+      <details class="tabout" data-about open>
+        <summary>关于这个时间流</summary>
+        <div class="callout">
+          <span class="mark" aria-hidden="true">↻</span>
+          <div>
+            <p>
+              扫描四源：X 原帖与回复、她的 GitHub、直播与播客回放、评论区里她的回复与高赞质疑。
+              连续四周没有「改变做法」的内容就降到每周，出现即恢复——降频与恢复都记在流水账里。
+            </p>
+            <p><strong>证据</strong>：中文是直译，英文短引逐字来自本地快照，快照不进公开仓库；
+              <strong>纪律</strong>：她删帖或更正时，旧条目标 <code>corrected</code> 并链到新条，不静默删除。</p>
+            <p class="mono">条目源 tracked/entries.md · 门禁 python evals/track.py · 快照 _research/tracked/</p>
+          </div>
         </div>
-      </div>
+      </details>
+
       <div class="actions">
         <a class="btn btn-primary" data-magnet href="./prompts.html">17 组提示词 →</a>
         <a class="btn btn-ghost" href="./principles.html">18 条原则</a>
@@ -446,7 +450,7 @@
         <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
         这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
       </p>
-      <p class="mono">potato v0.13.0 · 页面与仓库同源，改一处两边都变</p>
+      <p class="mono">potato v0.13.1 · 页面与仓库同源，改一处两边都变</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/Rethymus/potato-skills">GitHub</a>

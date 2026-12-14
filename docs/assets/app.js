@@ -349,4 +349,19 @@
       hideT = setTimeout(function () { stage.removeAttribute("data-say"); }, 4200);
     });
   })();
+  /* ── 6. 时间流：桌面展开最新月，手机上全部收起 ───────────────────── */
+  (function timeline() {
+    var newest = $("[data-newest]");
+    if (newest && matchMedia("(min-width: 721px)").matches) newest.setAttribute("open", "");
+    // 手机上把「关于这个时间流」收起来：它解释的是机制，不是当天内容
+    var about = $("[data-about]");
+    if (about && matchMedia("(max-width: 720px)").matches) about.removeAttribute("open");
+
+    // 直接带锚点进来时，把目标所在的月份展开，否则链接看起来是死的
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var card = $('[data-tid="' + id + '"]');
+    var month = card && card.closest("details.tmonth");
+    if (month) month.setAttribute("open", "");
+  })();
 })();
