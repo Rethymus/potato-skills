@@ -1130,6 +1130,82 @@ ul.plain li::before {
 @media (max-width: 760px) {
   .tgrid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
 }
+
+/* 时间流：按月折叠 + 每条再折叠。内容多时靠两层折叠压高度，
+   不靠缩字号——压字号会把「她说的」和「我提炼的」压成同一层灰。 */
+.timeline { display: block; }
+.tlbar {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .7em;
+  margin-bottom: var(--sp-3);
+}
+.tlhint { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.tmonth { border-top: 1px solid var(--line); padding: var(--sp-3) 0 var(--sp-2); }
+.tmonth > summary,
+.trow > summary,
+.tcopy > summary { list-style: none; cursor: pointer; }
+.tmonth > summary::-webkit-details-marker,
+.trow > summary::-webkit-details-marker,
+.tcopy > summary::-webkit-details-marker { display: none; }
+.tmonth > summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em;
+}
+.tmonth > summary::before {
+  content: "+";
+  font: 500 13px/1 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--faint);
+  width: 1em;
+}
+.tmonth[open] > summary::before { content: "−"; }
+.tmlabel {
+  font: 600 12px/1.4 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  color: var(--ink);
+}
+.tmcount {
+  font: 500 11px/1.4 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--accent);
+}
+.tmnote { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.tmonth > .tbody { margin-block-start: var(--sp-3); }
+
+.trow { border-top: 1px dashed var(--line-2); padding: var(--sp-3) 0; }
+.trow > summary {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: .18em var(--sp-3);
+}
+.tdate {
+  grid-row: span 2;
+  font: 500 11.5px/1.7 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.ttitle { font-size: 16px; font-weight: 600; letter-spacing: -.012em; color: var(--ink); }
+.tgist { font-size: 13px; line-height: 1.65; color: var(--muted); }
+.trow > summary:hover .ttitle { text-decoration: underline; text-underline-offset: 3px; }
+.trow > .tbody { margin-block-start: var(--sp-3); }
+.trow > .tbody > * + * { margin-block-start: var(--flow-tight); }
+.tquote {
+  margin: 0;
+  padding-left: var(--sp-2);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line-2));
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.tcopy > summary {
+  display: inline-flex; align-items: center; gap: .45em;
+  font: 500 11.5px/1.7 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--muted);
+}
+.tcopy > summary::before { content: "▸"; }
+.tcopy[open] > summary::before { content: "▾"; }
+.tcopy > .codebox { margin-block-start: var(--sp-3); }
+@media (max-width: 640px) {
+  .trow > summary { grid-template-columns: minmax(0, 1fr); gap: .15em; }
+  .tdate { grid-row: auto; }
+}
 .pgroup-head { display: flex; align-items: baseline; gap: var(--sp-2); }
 .pgroup-num {
   font: 500 11px/1 ui-monospace, "JetBrains Mono", monospace;

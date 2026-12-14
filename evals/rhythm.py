@@ -245,7 +245,9 @@ def measure(chrome, verbose):
             gap, lead, pair = float(parts[0]), float(parts[1]), parts[2]
             ratio = gap / lead if lead else 0
             first = pair.split(" > ")[0]
-            heading = bool(re.match(r"h[1-4]\.?", first)) or \
+            # summary 是折叠区的表头：它的正文就该贴住它，只要求 > 0。
+            # 不把它算作标题，月份与条目的折叠头会被要求 0.6 行，折叠反而变松。
+            heading = bool(re.match(r"h[1-4]\.?", first)) or first == "summary" or \
                 any(k in first for k in (".item-title", ".pgroup-head", ".kicker"))
             # 列表项是段落内部的小格子，比段落紧一档是对的；其余各对按 0.6 行。
             need = 0.35 if first.rstrip(".") == "li" else 0.6

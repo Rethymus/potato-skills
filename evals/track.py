@@ -49,11 +49,15 @@ def parse(text):
         tid, title = m.group(1), m.group(2).strip()
         fields = {}
         for name, val in re.findall(r"^- (\w+):[ \t]*(.*)$", chunk, re.M):
+            if val.strip() == "|":
+                # 块标量：缩进四格的续行。不展开的话 quote 会变成字面量 "|"，
+                # 逐字比对就永远比的是竖线。
+                bm = re.search(r"^- %s: \|\n((?:[ \t]{4}.*\n?)+)" % name, chunk, re.M)
+                if bm:
+                    fields[name] = "\n".join(
+                        ln[4:] for ln in bm.group(1).rstrip().splitlines())
+                continue
             fields[name] = val.strip()
-        pm = re.search(r"^- prompt: \|\n((?:[ \t]{4}.*\n?)+)", chunk, re.M)
-        if pm:
-            fields["prompt"] = "\n".join(
-                ln[4:] for ln in pm.group(1).rstrip().splitlines())
         entries.append({"id": tid, "title": title, "fields": fields})
     return entries
 
