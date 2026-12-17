@@ -12,6 +12,25 @@
 
 ---
 
+## T-2026-12-16-01 · 拥抱粗糙稿：先把默认做法全部排除
+
+- date: 2026-12-16
+- source: x
+- quote: Build 5 rough throwaway prototypes as far from those defaults and from each other as possible
+- zh: 做 5 个粗糙的一次性原型，离那些默认做法、也彼此离得尽量远。
+- ctx: 拿速涂（speedpainting）打比方：先往画布上乱刷制造熵，再从涌现的形状里挑有意思的往下细化；原帖附 Design Cinema EP54 视频。
+- snapshot: tracked/2026-12-16-embrace-the-slop.md
+- link: https://x.com/poteto/status/2132991639727849748
+- said: 把速涂搬给 agent：架构、角色设计、UI 布局这类事，先让一组原型和变体一起铺开；想最大化差异就先列 10 种最常见做法并全部避开，做 5 个彼此也拉开距离的一次性原型放进同一个切换器，再从怪的里面挑能长的细化。
+- mine: 原型阶段的目标不是「先做一个好的」，而是先把搜索空间摊开：枚举默认值 → 明确排除 → 要求变体彼此最大距离 → 人只在开关后面挑形状。验收点是变体必须能被一眼区分；区分不出来就没产生新信息。
+- hits: 六阶段 · 设计 / 提示词第 3 组 / playbooks/prototype.md（第 2、4 步）
+- status: new
+- prompt: |
+    列出人们设计 [X] 最常见的 10 种做法，一种都不要用。
+    做 5 个粗糙的一次性原型：离这些默认做法尽量远，彼此也尽量远。
+    全部放在同一个切换器后面，每个带标签，不动生产代码，不写测试。
+    我会从怪的里面挑，再把选中的那个细化成可用版本。
+
 ## T-2026-12-09-01 · 语言本身就是 harness 的一层
 
 - date: 2026-12-09

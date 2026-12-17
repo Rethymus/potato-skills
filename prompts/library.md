@@ -116,6 +116,13 @@ take screenshots or videos for me to compare.
 
 同一条原则她还写了反向的适用边界：机械实现、目标清楚的修 bug、约束已经锁死只剩一条路——这三类不要开原型，那是把成本换成仪式。
 
+**默认做法要先枚举再排除。** 想要新形状时，先让模型列这个领域最常见的 10 种做法，明确全部不用；变体彼此还要拉开距离，不是同一个方案的微调。全放进一个切换器，从最怪的里面挑能长的再细化。粗糙在这里是搜索材料，不是成品。
+
+```
+/poteto-mode embrace the slop: list the 10 most common ways people design [X] and ignore all of them.
+build 5 rough throwaway prototypes, far from those defaults and from each other, behind one switcher.
+```
+
 ### 4 加深而不加量（`/sharpen`）
 
 一手出处：`skills/sharpen/SKILL.md`。
