@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.2-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.15.3-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)

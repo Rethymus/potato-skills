@@ -31,3 +31,4 @@
 | 2026-12-18 | 1 | 提示词页顶部加任务索引（8 条任务直链组号）；I7 增索引形状检查（必在、≤8 条、锚点存在） | gates | git revert 本提交 | pending |
 | 2026-12-18 | 1 | README 双语重写 /potato 一节：扮演法四点对应表 + 三种回声 + 四问，语感贴近《诡秘之主》；未改行为与契约 | gates | git revert 本提交 | pending |
 | 2026-12-18 | 2 | 修 /potato 四处缺陷：SKILL description/路由行改成模式口径；提问上限统一为一个；I9 逐项锁 B/C 回声标签、三深度、四症状、四问、边界并活验 description；补例子四 C 回声 | gates | git revert 本提交 | pending |
+| 2026-12-18 | 2 | /potato 触发条件改成不依赖消息里留没留 /potato 字样（宿主吃掉命令时也能进模式）；空会话只发 /potato 直说在等任务 | gates | git revert 本提交 | pending |
