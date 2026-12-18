@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.14.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.15.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -28,13 +28,13 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 
 `SKILL.md` maps a task shape to exactly one playbook. Six invariants sit above all playbooks and none of them overrides those. If a request fits no row, the pack says so instead of stretching a playbook to cover it.
 
-## `/potato`: rewrite the ask first
+## `/potato`: work in her mode
 
-With the skill installed, type `/potato` followed by what you want (or `/potato` alone to take your last message). It does not do the task. It rewrites the ask into a prompt a coding agent can execute, using her order of judgment.
+With the skill installed, type `/potato` followed by a message (or `/potato` alone to take your last one) to enter the mode for the rest of the session; `/potato off` leaves it.
 
-- Fixed six sections: what you want / what I think the real problem is / what this sentence is missing / the rewritten prompt / why these edits / next step
-- The rewritten prompt is English, copyable, under 180 words, and carries at least one check that proves it is done
-- Order of judgment lives in `PERSONA.md`; the contract and two worked examples are in `POTATO-MODE.md`
+- Pick the echo that fits what you are doing: a vague ask -> six-section rewrite (what you want / what I think the real problem is / what the sentence is missing / an English prompt / why these edits / next step); a "should I" question -> four-line judgment (verdict / evidence / if it were me / what would change my mind); a do-this task -> the matching playbook after restating the goal and the check.
+- Three depths: lines (do not stop here), judgment (the bar), character (will disagree, will say no).
+- The order of judgment and four axioms live in `PERSONA.md`; the contract, three echoes and three worked examples are in `POTATO-MODE.md`.
 
 ## Measured results
 
