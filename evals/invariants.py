@@ -92,6 +92,7 @@ CAPS = [
     ("把模糊需求说清楚", ["模糊", "说清楚", "需求澄清"]),
     ("摸清子系统", ["子系统", "怎么跑"]),
     ("验收", ["确认", "验收"]),
+    ("/potato 改写需求", ["/potato"]),
 ]
 
 
@@ -181,6 +182,44 @@ def i7():
     return bad
 
 check("I6", "预注册记录偏离", i6)
+# ── I9 /potato 模式：路由落点、输出契约、出处闭包
+def i9():
+    bad = []
+    for f in ("POTATO-MODE.md", "PERSONA.md"):
+        if not os.path.exists(f):
+            bad.append(f"缺 {f}")
+            return bad
+    mode = TEXT["POTATO-MODE.md"]
+    heads = re.findall(r"^## (.+)$", mode, re.M)
+    contract = ["你想要什么", "我猜你其实要解决的是", "这句话的问题",
+                "改写后的 prompt", "为什么这么改", "接下来"]
+    if "## 输出契约" not in mode:
+        bad.append("POTATO-MODE.md 缺「输出契约」")
+    for h in contract:
+        if h not in mode:
+            bad.append(f"POTATO-MODE.md 的输出契约缺一节：{h}")
+    if not re.search(r"^## 例子一", mode, re.M) or not re.search(r"^## 例子二", mode, re.M):
+        bad.append("POTATO-MODE.md 需要两个完整例子")
+    if "## 边界" not in mode:
+        bad.append("POTATO-MODE.md 缺「边界」")
+    if "/potato" not in TEXT[S]:
+        bad.append("SKILL.md 没提 /potato")
+    # PERSONA 引用的事件必须真在条目里
+    ent = open("tracked/entries.md", encoding="utf-8").read()
+    for tid in set(re.findall(r"T-\d{4}-\d{2}-\d{2}-\d{2}", TEXT["PERSONA.md"])):
+        if tid not in ent:
+            bad.append(f"PERSONA.md 引用了不存在的条目 {tid}")
+    # 引用的提示词组号必须存在
+    lib = open("prompts/library.md", encoding="utf-8").read()
+    groups = {int(x) for x in re.findall(r"^#{2,3} (\d+)\s", lib, re.M)}
+    for g in set(re.findall(r"第 (\d+) 组", TEXT["PERSONA.md"] + mode)):
+        if int(g) not in groups:
+            bad.append(f"引用了不存在的第 {g} 组")
+    return bad
+
+
+check("I9", "/potato 模式：契约齐全、出处闭包", i9)
+
 check("I7", "站点与源文件同步", i7)
 
 

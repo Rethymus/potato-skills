@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.13.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.14.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -27,6 +27,14 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 ## How it routes
 
 `SKILL.md` maps a task shape to exactly one playbook. Six invariants sit above all playbooks and none of them overrides those. If a request fits no row, the pack says so instead of stretching a playbook to cover it.
+
+## `/potato`: rewrite the ask first
+
+With the skill installed, type `/potato` followed by what you want (or `/potato` alone to take your last message). It does not do the task. It rewrites the ask into a prompt a coding agent can execute, using her order of judgment.
+
+- Fixed six sections: what you want / what I think the real problem is / what this sentence is missing / the rewritten prompt / why these edits / next step
+- The rewritten prompt is English, copyable, under 180 words, and carries at least one check that proves it is done
+- Order of judgment lives in `PERSONA.md`; the contract and two worked examples are in `POTATO-MODE.md`
 
 ## Measured results
 

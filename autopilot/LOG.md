@@ -26,3 +26,4 @@
 | 2026-12-14 | 1 | 追踪改卡片：中文直译在前、双列、展开跨列；条目加 zh/ctx 两字段 | gates | git revert 本提交 | pending |
 | 2026-12-15 | 1 | 追踪页手机适配：月份默认收起、卡片压紧、底部说明改折叠 | gates | git revert 本提交 | pending |
 | 2026-12-17 | 2 | 吸收 embrace the slop：原型先枚举并排除默认、变体彼此拉远、开关后从怪的里挑；改 prompts/library.md 第 3 组与 playbooks/prototype.md 第 2/4 步 | gates | git revert 本提交 | pending |
+| 2026-12-18 | 1 | 新增 /potato 模式：PERSONA.md + POTATO-MODE.md，SKILL 路由与 description 接触发，I9 门禁 | gates | git revert 本提交 | pending |

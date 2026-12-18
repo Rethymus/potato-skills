@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.13.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.14.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -27,6 +27,14 @@
 ## 怎么路由
 
 `SKILL.md` 把一种任务形态映射到唯一一个 playbook。六条不变量在全部 playbook 之上，任何 playbook 都覆盖不了它们。请求装不进任何一行时，包会直说装不下，而不是硬套一个最接近的。
+
+## `/potato`：先替你改写需求
+
+装好之后，在对话里输入 `/potato` 加你想说的话（或单独 `/potato` 指上一条消息）。它不干活，先按她的判断顺序把你的需求改成一段可执行的 prompt：
+
+- 输出固定六节：你想要什么 / 我猜你真正要解决的问题 / 这句话的问题 / 改写后的 prompt / 为什么这么改 / 接下来
+- 改写后的 prompt 是英文、可直接复制、≤180 词，必带至少一条验收
+- 判断顺序读 `PERSONA.md`，执行契约与两个例子在 `POTATO-MODE.md`
 
 ## 实测结果
 
