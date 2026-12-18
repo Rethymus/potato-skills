@@ -557,6 +557,38 @@ html[data-theme="dark"] .spud-tilt img {
 .pagehead .lede { margin-top: var(--sp-4); max-width: 56ch; }
 .pagehead .pill { margin-bottom: var(--sp-3); }
 
+/* 顶部任务索引：组名是概念，读者手里拿的是任务。八条直连，其余看左栏。
+   整块是 grid，节奏门禁不把里面的行当块流去量；与 .lede 的间距由这里给。 */
+.taskindex { display: grid; gap: var(--sp-2); margin-block-start: var(--sp-4); max-width: 720px; }
+.ti-label {
+  font: 500 11.5px/1.6 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.ti-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-1) var(--sp-2);
+}
+.ti-grid a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: .6em;
+  padding: 7px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.ti-grid a:hover,
+.ti-grid a:focus-visible { border-color: var(--accent); color: var(--ink); }
+.ti-grid a b {
+  flex: none;
+  font: 500 11px/1 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--accent);
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -1281,6 +1313,7 @@ ul.plain li::before {
 
 /* 窄屏上「复制」按钮会压住代码第一行的尾巴，给它让出一条 */
 @media (max-width: 640px) {
+  .ti-grid a { padding: 6px 9px; font-size: 12.5px; }
   .codebox pre { padding-right: 58px; }
 }
 

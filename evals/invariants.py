@@ -179,6 +179,21 @@ def i7():
     for g in groups:
         if int(g) not in page:
             bad.append(f"prompts.html 缺第 {g} 组")
+
+    # 顶部任务索引：必须存在、最多 8 条（多了就不是索引而是第二份目录）、
+    # 每条都要指到真存在的组——任务短语对得上对不上仍要人读，这里只锁形状。
+    ti = re.search(r'<nav class="taskindex".*?</nav>', qh, re.S)
+    if not ti:
+        bad.append("prompts.html 缺顶部任务索引 nav.taskindex")
+    else:
+        items = re.findall(r'<a href="#(p\d+)">', ti.group(0))
+        if not items:
+            bad.append("prompts.html 任务索引里没有链接")
+        if len(items) > 8:
+            bad.append(f"prompts.html 任务索引有 {len(items)} 条，超过 8 条")
+        for t in items:
+            if f'id="{t}"' not in qh:
+                bad.append(f"prompts.html 任务索引指向不存在的 #{t}")
     return bad
 
 check("I6", "预注册记录偏离", i6)
