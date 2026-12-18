@@ -212,17 +212,21 @@ def i9():
               "## 失控的四种症状与刹车", "## 你只是在扮", "## 三种回声", "## 边界"):
         if h not in mode:
             bad.append(f"POTATO-MODE.md 缺一节：{h}")
-    for cue in ("/potato off", "例子一", "例子二", "例子三"):
+    for cue in ("/potato off", "例子一", "例子二", "例子三", "例子四"):
         if cue not in mode:
             bad.append(f"POTATO-MODE.md 缺：{cue}")
     if "/potato off" not in TEXT[S]:
         bad.append("SKILL.md 没写 /potato off，进得去出不来")
 
-    # 六节改写契约仍在（A 回声）
-    for h in ("你想要什么", "我猜你其实要解决的是", "这句话的问题",
-              "改写后的 prompt", "为什么这么改", "接下来"):
-        if h not in mode:
-            bad.append(f"POTATO-MODE.md 的 A 回声契约缺一节：{h}")
+    # 六节改写契约只认 A 回声自己的段：标签在例子与别的段里也有，全文件查会被骗过
+    asec = re.search(r"### A .*?\n(.*?)\n### B", mode, re.S)
+    if not asec:
+        bad.append("POTATO-MODE.md 找不到 A 回声段")
+    else:
+        for h in ("## 你想要什么", "## 我猜你其实要解决的是", "## 这句话的问题",
+                  "## 改写后的 prompt", "## 为什么这么改", "## 接下来"):
+            if h not in asec.group(1):
+                bad.append(f"POTATO-MODE.md 的 A 回声契约缺一节：{h}")
 
     # 公理必须可数：四条 + 三步推导
     if "四条公理" not in persona:
@@ -231,6 +235,64 @@ def i9():
         bad.append("PERSONA.md 缺「怎么推一道没见过的题」三步")
     if len(re.findall(r"^\d+\. \*\*", persona, re.M)) < 4:
         bad.append("PERSONA.md 的公理条目不足 4 条")
+
+    # 发现层要与正文一致：description 与路由行都必须说「模式」，不能只说「改写」
+    desc = next((l for l in TEXT[S].splitlines() if l.startswith("description:")), "")
+    if "/potato" not in desc or not any(k in desc for k in ("模式", "回声", "扮")):
+        bad.append("SKILL.md 的 description 还把 /potato 写成需求改写器，没提模式")
+    route_rows = [l for l in TEXT[S].splitlines() if l.startswith("|") and "/potato" in l]
+    if not route_rows or not any(k in route_rows[0] for k in ("模式", "回声")):
+        bad.append("SKILL.md 路由表的 /potato 行还没写成模式")
+
+    # 三个回声的标签逐项锁在自己的段里：全文件查会被下面三个例子骗过
+    b_sec = re.search(r"### B .*?\n(.*?)\n### C", mode, re.S)
+    c_sec = re.search(r"### C .*?\n(.*?)\n---", mode, re.S)
+    if not b_sec:
+        bad.append("POTATO-MODE.md 找不到 B 回声段")
+    else:
+        for label in ("结论：", "依据：", "如果是我：", "什么会让我改主意："):
+            if label not in b_sec.group(1):
+                bad.append(f"B 回声缺一行：{label}")
+    if not c_sec:
+        bad.append("POTATO-MODE.md 找不到 C 回声段")
+    else:
+        for label in ("目标（复述）：", "最小一步：", "验收："):
+            if label not in c_sec.group(1):
+                bad.append(f"C 回声缺一行：{label}")
+
+    # 三个深度与失控四症状，逐项点名
+    for k in ("台词级", "判断级", "人格级"):
+        if k not in mode:
+            bad.append(f"三个深度缺一层：{k}")
+    for k in ("教条化", "装腔", "编造", "揽活"):
+        if k not in mode:
+            bad.append(f"失控症状缺一条：{k}")
+
+    # 四问必须是四条编号
+    qsec = re.search(r"## 回应前的四问\n(.*?)\n## ", mode, re.S)
+    if not qsec:
+        bad.append("POTATO-MODE.md 找不到「回应前的四问」正文")
+    else:
+        n_q = len(re.findall(r"^\d+\. ", qsec.group(1), re.M))
+        if n_q < 4:
+            bad.append(f"回应前的四问只有 {n_q} 条")
+
+    # 边界至少四条
+    boundsec = re.search(r"## 你只是在扮（边界）\n(.*?)\n## ", mode, re.S)
+    if not boundsec:
+        bad.append("POTATO-MODE.md 找不到「你只是在扮（边界）」正文")
+    else:
+        n_b = len(re.findall(r"^- ", boundsec.group(1), re.M))
+        if n_b < 4:
+            bad.append(f"边界只有 {n_b} 条，少于 4 条")
+
+    # 提问上限只能是一个值：A 回声与 PERSONA 必须一致
+    if "最多问一个问题" not in mode:
+        bad.append("A 回声缺「最多问一个问题」")
+    if "最多一个" not in persona:
+        bad.append("PERSONA 的提问上限没对上（应为最多一个）")
+    if "最多两个" in persona or "最多两个" in mode:
+        bad.append("提问上限自相矛盾：出现「最多两个」")
 
     # 出处闭包：引用的条目与组号必须存在
     ent = open("tracked/entries.md", encoding="utf-8").read()

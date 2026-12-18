@@ -1,7 +1,7 @@
 ---
 name: potato
-version: 0.15.1
-description: "poteto（Lauren Tan）工作法。用于写代码、修 bug、调性能、重构、加功能、清理 AGENTS.md 或规则文件、设计提示词、并行多个 Agent、无人值守长跑；也用于把模糊需求说清楚、摸清一个子系统怎么跑、验收一个改动是否真的有效；输入 /potato 时按她的判断顺序把一段需求改写成可执行 prompt。核心是先用确定性约束替代自然语言规则，任何完成声明必须附真实运行证据。"
+version: 0.15.2
+description: "poteto（Lauren Tan）工作法。用于写代码、修 bug、调性能、重构、加功能、清理 AGENTS.md 或规则文件、设计提示词、并行多个 Agent、无人值守长跑；也用于把模糊需求说清楚、摸清一个子系统怎么跑、验收一个改动是否真的有效；输入 /potato 进入她的工作模式：整段会话按她的判断顺序与语气工作，按场景给三种回声，/potato off 退出。核心是先用确定性约束替代自然语言规则，任何完成声明必须附真实运行证据。"
 ---
 
 # potato
@@ -54,7 +54,7 @@ pstack 有 60 个技能、24 条原则、22 个 playbook，跑在 Cursor 里，�
 
 | 任务 | 去哪 |
 |---|---|
-| 输入 `/potato`：把一段模糊需求改写成她会写的那种 prompt | `POTATO-MODE.md`（判断顺序见 `PERSONA.md`） |
+| 输入 `/potato`：进入她的工作模式（模糊需求→六节改写；要不要→判断四行；要动手→先复述目标与验收） | `POTATO-MODE.md`（判断顺序见 `PERSONA.md`） |
 | 想法模糊、说不清要做什么 | `prompts/library.md` 的「先复述目标」一节 |
 | 解释一个子系统、搞清楚"这块怎么跑" | `playbooks/investigate.md` |
 | 修 bug、报错、行为不对 | `playbooks/bug.md` |
