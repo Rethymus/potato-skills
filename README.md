@@ -1,119 +1,160 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.3-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.15.4-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
 
-A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://github.com/poteto)) public notes on agent engineering into workflows an agent can follow, then puts each one through a pre-registered test.
+A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.com/poteto)) public notes on agent engineering into workflows an agent can follow, and puts whatever can be tested through a pre-registered experiment.
 
-> [!IMPORTANT]
-> Reference material only, for learning. Not affiliated with, endorsed by, or reviewed by Lauren Tan. Read `sources.md` before using it: it marks which text is translated from primary sources and which is my own rewrite.
+> Unofficial. Not affiliated with, reviewed by, or endorsed by Lauren Tan. `sources.md` marks line by line what comes from a primary source and what is my rewrite.
 
 ## What's inside
 
 | Path | Content |
 |---|---|
-| `SKILL.md` | Entry point. Six invariants, a routing table, five layers of determinism, output style. |
-| `PRINCIPLES.md` | 18 principles. Each has a trigger, a rule, and a self-check question. |
-| `playbooks/` | 12 task files: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring. |
-| `prompts/` | Verbatim prompt originals, a text-debt audit procedure, a de-slop checklist. |
-| `glossary/` | 12 terms that make requirements precise. |
-| `evals/` | Pre-registered experiment, test fixtures, probes, scorer, invariant checker, colour gate, scorecard, seeded random stress rules for every historical bug class. |
-| `DESIGN.md` | Why the site looks the way it does: the palette and how each step is checked, the card and shadow recipe, the type scale, where the potato comes from and why it is a rendered asset rather than drawn code, the seven effects that survive, and what it refuses to do. |
-| `docs/` | Site source: hand-written HTML, one CSS file, one JS file, no framework, no CDN, no font downloads. |
-
-## How it routes
-
-`SKILL.md` maps a task shape to exactly one playbook. Six invariants sit above all playbooks and none of them overrides those. If a request fits no row, the pack says so instead of stretching a playbook to cover it.
-
-## `/potato`: drink the potion, then learn to act
-
-> A Beyonder acts in line with the logic behind their Sequence's name; that is how the potion is digested. Recite lines and you lose control. Forget "you are only acting", and it consumes you.
-
-With the skill installed, type `/potato` followed by a message (or `/potato` alone to take your last one) to enter the mode for the rest of the session; `/potato off` leaves it. The skill treats her way of working as a potion: the agent does not replay her lines, it thinks in her order, speaks in her voice, and keeps to her prohibitions.
-
-| Acting Method | What it becomes here |
-|---|---|
-| Act from the logic, not the lines | Four axioms -> a three-step derivation; a principle's name is what the result is called, not a label to open with |
-| Digestion | Three depths: lines (forbidden to stop here) -> judgment (the bar) -> character (will disagree, will say no, answers with a prototype first) |
-| Backlash | Four symptoms of losing control, each with a brake: doctrine (piling up principle names), costume (copying tics, calling itself 土豆), fabrication (speaking for her), overreach (sliding into doing the whole job for the user) |
-| "You are only acting" | Does not claim to be Lauren, does not write "she would certainly", does not sign her name, says plainly it is not her when asked |
-
-Once inside, it picks the echo that fits what you are doing:
-
-- **A vague ask** -> a six-section rewrite: what you want / what I think the real problem is / what this sentence is missing / the rewritten prompt / why these edits / next step
-- **B "should I / which one"** -> a four-line judgment: verdict / evidence (marked as ran, read or guessed) / if it were me / what would change my mind
-- **C a do-this task** -> the matching playbook, opening with three lines: restated goal / smallest step / acceptance check
-
-**Four questions before every reply** (ask them before the potion talks back): is this answering the question or the sentence? Which part did you run, read, or guess? Is there a cheaper step? Are you just being agreeable?
-
-The order of judgment and the four axioms live in `PERSONA.md`; the contract, the three depths, the four questions, the symptoms, the three echoes and three worked examples are in `POTATO-MODE.md`.
-
-## Measured results
-
-From `evals/scorecard.md`. All runs used one model family, one 200-line Python module, three known defects.
-
-| Test | Runs | Result |
-|---|---|---|
-| Three-arm ablation: full pack / principles only / 300-word instruction | 9 | All arms scored 3/3. The task was too easy to separate them, so this test proves nothing about the pack. |
-| Trigger accuracy: 40 mixed requests, three rounds | 120 | Precision 1.00, recall 0.90 to 0.95, 0 false positives. |
-| Structural invariants | 1 pass per run | 6/6, exit code 0. |
-
-> [!WARNING]
-> Do not read the ablation row as support. The pack has no measured advantage on the only task tested. The recall gap was real and was fixed in the description, but that says nothing about whether the playbooks improve output.
-
-## What it does not cover
-
-Delivery (pull requests, commits, technical docs), pixel-level UI parity, scheduling several agents at once. Runbooks for load, heap, and trace forensics are absent. The pack states these gaps in the "limits" section of `SKILL.md` instead of implying full coverage.
+| `SKILL.md` | Entry point: when to load it, six invariants, routing table |
+| `PRINCIPLES.md` | 18 principles, each with a trigger, a rule, and a self-check question |
+| `playbooks/` | 12 scenarios: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring |
+| `prompts/` | 17 groups of copyable prompts (English originals with Chinese notes), plus a text-debt procedure and a de-slop checklist |
+| `glossary/` | The 12 terms she listed, plus terms that come up often in engineering |
+| `PERSONA.md` · `POTATO-MODE.md` | `/potato` mode: order of judgment, four axioms, three echoes |
+| `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | Her public updates; where each of the 60 skills and 22 playbooks landed; which pstack version this pack was checked against |
+| `evals/` | 16 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules |
+| `docs/` · `DESIGN.md` | Site source (hand-written HTML / CSS / JS) and design notes |
 
 ## Install
 
-```sh
-git clone https://github.com/Rethymus/potato-skills.git
-cp -r potato-skills ~/.workbuddy/skills/potato
+### Paste this into any agent
+
+An agent that can run commands (Claude Code, Codex, Cursor, WorkBuddy, dsh, OpenClaw, Hermes) will do it. A chat-only AI will hand you back the commands.
+
+```
+Install the agent skill pack from https://github.com/Rethymus/potato-skills so every coding agent on this machine can load it as a skill named potato.
+
+1. Clone the repo once to ~/.agents/skills/potato (Windows: %USERPROFILE%\.agents\skills\potato). If it is already there, run git pull instead. Keep this folder as the only copy.
+2. For each harness below that I have installed, link that folder into its skill directory with a directory symlink (Windows: mklink /J); copy only if links fail. Skip harnesses that are not installed. If a target exists and is not this pack, stop and tell me.
+   - Claude Code: ~/.claude/skills/potato
+   - WorkBuddy:   ~/.workbuddy/skills/potato
+   - OpenClaw:    ~/.openclaw/skills/potato
+   - Hermes:      ~/.hermes/skills/potato
+   Codex, Cursor, dsh, OpenCode and other tools that follow the Agent Skills standard read ~/.agents/skills already. For any other harness that loads SKILL.md from its own folder, find that folder in its docs and link there too.
+3. Verify that SKILL.md exists in the installed folder and its YAML frontmatter has name: potato.
+4. Reply with the paths you created and how to invoke the skill in each harness.
 ```
 
-For a single project, put the folder at `.workbuddy/skills/potato` inside it.
+### Where each tool looks
 
-If you are editing the pack itself, link instead of copy, so a change takes effect without reinstalling:
+| Tool | Per-user | Per-project | How to call it |
+|---|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills/potato/` | `.workbuddy/skills/potato/` | `/potato <task>` in chat |
+| Claude Code | `~/.claude/skills/potato/` | `.claude/skills/potato/` | `/potato <task>` |
+| Codex | `~/.agents/skills/potato/` (also reads `~/.codex/skills/`) | `.agents/skills/potato/` | pick it under `/skills`, or `$potato` |
+| Cursor | `~/.cursor/skills/potato/` (also reads `~/.agents/skills/`) | `.cursor/skills/potato/` | `/potato` or `@potato` |
+| dsh | `~/.dsh/skills/potato/` or `~/.agents/skills/potato/` | `.dsh/skills/potato/` | `/potato <task>` |
+| OpenClaw | `~/.openclaw/skills/potato/` | `<workspace>/skills/potato/` | restart the gateway |
+| Hermes | `~/.hermes/skills/potato/` | — | `/potato` (every installed skill becomes a slash command) |
+
+The repository is itself one skill folder: `SKILL.md` sits at its root. Clone it under the name `potato` instead of nesting it inside a `potato-skills/` folder.
+
+### By hand
 
 ```sh
-ln -s /path/to/potato-skills ~/.workbuddy/skills/potato   # Windows: mklink /J <link> <target>
+git clone https://github.com/Rethymus/potato-skills.git ~/.agents/skills/potato
+ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # add the lines for the tools you use
+# Windows: mklink /J "%USERPROFILE%\.claude\skills\potato" "%USERPROFILE%\.agents\skills\potato"
 ```
 
-A copy drifts the moment you edit the source; a link cannot.
+For one project, put the same folder under the tool's project directory (`.agents/skills/potato`, `.claude/skills/potato` and so on) and commit it.
 
-## Read it as a site
+There is also a community CLI that knows these directories: `npx skills add Rethymus/potato-skills -g`.
 
-https://rethymus.github.io/potato-skills/ — served from `docs/` on `main` (Pages source: *Deploy from a branch*, `main` / `/docs`; no second workflow, by design).
+If you edit the pack yourself, link rather than copy. A copy starts drifting the moment you touch the source.
 
-The site exists to make the book readable, not to be looked at. Light is the primary theme, dark is the same skeleton with different values; one ochre accent, used only for things you can count or click; white cards on a hairline border; and one piece of personality — a potato in the hero that leans a few degrees as you move the pointer. It is a rendered asset, not code faking volume: two earlier attempts drew it on a canvas and both came out looking like crumpled foil, because hand-written flat shading can be neither photoreal nor cel-shaded, only something in between and worse than either. The reasoning, the numbers, and what it refuses to do are in [`DESIGN.md`](DESIGN.md).
+## `/potato`: take the potion, then act
 
-The pages are hand-written HTML, so they can drift from the Markdown. The seventh structural check compares them: the version in every footer, each principle heading, each playbook name, each prompt group, and every internal link. Break one and CI fails.
+> A Beyonder who drinks a potion has to live by the logic of the name it carries. That is how the potion digests.
+> Reciting lines is not acting. Forgetting "you are only acting" is how you lose control.
 
-The prompt page is the one place with a left rail: eleven prompts grouped under her own six stages (understand, design, build, verify, overnight, principles), not by popularity. Each rail item expands three lines — the pain, when to use it, what the original sentence looks like — on hover or keyboard focus, and stays open on touch devices where there is no hover. Colors are checked in two layers: 36 token pairs plus 12 interaction states. The second layer exists because the first cannot see a combination nobody declared: the navigation's hovered item was `--ink` on `--ink`, 1.00:1 in both themes, and no token pair could ever have caught it.
+The pack treats her way of working as that potion. Once installed, send `/potato` in a session, with your request after it, or alone to take your previous message. The session stays in the mode; `/potato off` leaves it. It does not copy her catchphrases or quote her lines. It thinks in her order, writes by her rules, and stays inside the lines she does not cross.
+
+**Rules of the act**
+
+- **Act from the logic, not the lines.** Work down from four axioms; no lookup table for a question you have not seen. A principle's name is what a result gets called afterwards, not a label to open with.
+- **Digestion has three depths.** Changing tone and format is the lines level; stop there and it is cosplay. Every verdict tagged with its evidence level, every design saying what it gave up: that is the passing mark. Disagreeing with you, saying no, spending ten minutes on a prototype before answering: that is digestion.
+- **It bites back.** Losing control takes four shapes: doctrine (piling up principle names), costume (copying tics, calling itself 土豆), fabrication (speaking for her), overreach (sliding from rewriting your ask to doing the whole job). Each has a brake.
+- **You are only acting.** It does not claim to be Lauren, does not write "she would certainly think", does not sign her name. Asked "are you her", it says no: this is a mode that works by her method.
+
+**Three echoes.** What comes back depends on what you hand it:
+
+| You send | It answers |
+|---|---|
+| a vague ask | a six-section rewrite: what you want / what I think the real problem is / what this sentence is missing / the rewritten prompt / why these edits / next step |
+| a "should I / which one" | four lines: verdict / evidence (marked ran, read or guessed) / if it were me / what would change my mind |
+| a do-this task | the matching playbook, opening with three lines: restated goal / smallest step / acceptance check |
+
+Before each reply it runs four questions: is this answering the question or the sentence; which part did you run, read or guess; is there a cheaper step; are you just being agreeable.
+
+The order of judgment and the four axioms are in `PERSONA.md`. The full contract, the three depths, the four questions, the symptoms, the three echoes and four worked examples are in `POTATO-MODE.md`.
+
+## How it routes
+
+`SKILL.md` maps a task shape to exactly one playbook. Six invariants sit above all playbooks and none of them overrides those. A request that fits no row is named as out of scope instead of being stretched onto the nearest playbook.
+
+## Measured results
+
+Numbers come from `evals/scorecard.md`. All runs used one model family, one 200-line Python module, three known defects.
+
+| Test | Runs | Result |
+|---|---|---|
+| Three-arm ablation: full pack / principles only / 300-word instruction | 9 | All three arms scored 3/3. The task was too easy to separate them, so this test says nothing about whether the pack helps. |
+| Trigger accuracy: 40 mixed requests x 3 rounds | 120 | Precision 1.00, recall 0.90 to 0.95, 0 false positives. |
+| Structural invariants | every run | 9 of 9, exit code 0. |
+
+Do not read the ablation row as support. On the only task tested, the pack showed no measurable advantage. The recall gap was real and the description was fixed for it, but that only shows the trigger words got better; it says nothing about whether the playbooks improve output.
+
+## What it does not cover
+
+Delivery (pull requests, commits, technical docs), pixel-level UI parity, scheduling several agents. Runbooks for load, heap and trace forensics are absent too. These gaps are stated in the "limits" section of `SKILL.md` rather than implied away.
+
+## The site
+
+<https://rethymus.github.io/potato-skills/> is the same material as a web page. Pages serves `docs/` from `main`; no second workflow. Hand-written HTML with one CSS file and one JS file. No framework, no CDN, no font downloads.
+
+Hand-written pages drift from the Markdown, so the structural check compares them item by item: version in every footer, every principle heading, every playbook name, every prompt group, every internal link. Break one and CI fails.
+
+On the prompts page a stage index sits on the left. The 17 groups follow the six stages she uses (understand, design, build, verify, overnight, principles), with two more appended at the end. Hover or keyboard-focus an item and three lines unfold: the pain, when to use it, what the original sentence says. Touch screens have no hover, so those lines stay open.
+
+Colour is computed in two layers, 48 foreground/background pairs, all passing WCAG AA: 36 token pairs and 12 interaction states. The second layer exists because the first cannot see a combination nobody declared. The hovered item in the nav was `--ink` on `--ink`, 1.00:1 in both themes.
+
+Why the layout looks the way it does is in [DESIGN.md](DESIGN.md).
 
 ## Check the pack
 
 ```sh
-cd potato-skills
-python evals/harness_check.py
+python evals/harness_check.py   # 16 checks, exit code 0 when all pass
 ```
 
-One command, thirteen assertions: the probe goes red on the buggy fixture and green on the fix; each of the eight criteria individually goes red-then-green, because an aggregate that is red does not prove every probe still bites; the scorer's `at_least_2` aggregation and cost math are right; the isolation scanner tells a clean directory from one with an instruction file in it; the live loop scores the buggy sample 0/8 and the reference fix 8/8; the fixture's unit tests still run; the structural invariants pass — seven of them, including the one that keeps the site in sync with the Markdown; the tree carries no non-ASCII filenames and no local paths; the contrast gate's own arithmetic is checked against two known weights before it is trusted with the real tokens; both themes clear WCAG AA across 36 token pairs plus 12 interaction states; and the vertical rhythm gate measures every adjacent pair of blocks in a real browser and fails on any zero gap or any non-heading pair under 0.6 of a line — it skips itself when no browser is present, which is what CI does; seeded stress rules reintroduce all eight old defects, then throw random and extreme inputs at the fixes and at every gate that let those defects through. The same run happens in CI on every push to `main` and every pull request, see `.github/workflows/check.yml`.
+Needs Python 3. If Chrome is present it also measures real layout; without Chrome that part is skipped and says so.
 
-A probe that stays green cannot tell a broken fix from a good one. That is the failure this check exists to catch, and it is how the harness was broken when CI was first wired.
+What it checks is whether the measuring tools still measure:
 
-## Adapted from pstack
+- **Probes still bite.** Red on the buggy sample, green on the reference fix; every criterion is checked on its own rather than through the aggregate. Scorer, isolation scanner, live loop and the sample's unit tests each have a self-test.
+- **Nine structural invariants.** Site in sync with the Markdown; group numbers in the coverage matrix point at groups that exist and mention the skill; the `/potato` contract is complete; citations resolve to real entries.
+- **Publish hygiene.** ASCII file names, no absolute local paths. The scan covers the tree that would be committed, untracked files included.
+- **48 colour pairs and measured rhythm.** The scale is calibrated before it weighs anything; the rhythm check measures gaps between adjacent blocks in a real browser and fails on a zero gap or a non-heading pair under 0.6 of a line.
+- **14 stress rules from past bugs.** Eight old defects are resurrected one by one, then random and extreme inputs hit the fixes and the gates themselves.
+- **Three later ledgers.** Tracked quotes checked word for word against snapshots; pstack baseline, skill and playbook classifications complete; every change to the pack declares a tier and an evidence field.
 
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed. Changes in this pack:
+The same run happens on every push and pull request in GitHub Actions: `.github/workflows/check.yml`. A probe that stays green cannot tell a broken fix from a good one. That was the state of the harness when CI was first wired, and check 1 exists for it.
 
-- 24 principles kept, 18 stay in the main file, 6 moved into the playbook that uses them.
-- 22 playbooks merged into 12.
-- Cursor-specific machinery removed: worktrees, cloud agent dispatch, control-ui, model slugs, slash-command loops.
+## Where it comes from
+
+Most rules and prompts come from her [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT). This pack keeps 24 principles (18 in the main file, 6 folded into the playbook that uses them), compresses 22 playbooks into 12 scenarios, and drops what only works inside her Cursor setup: worktrees, cloud agent dispatch, control-ui, model slugs, slash-command loops.
+
+Three things not in pstack were added from her public posts, replies and repositories: wishful prompts, vocabulary leverage, and the four elements of automating for non-technical people. Every item cites its source in [sources.md](sources.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Original text copyright Lauren Tan. Rewritten and restructured by Rethymus. Errors in the rewrite are mine.
+MIT, see [LICENSE](LICENSE). Original text copyright Lauren Tan; rewrite and restructuring by Rethymus. Not affiliated with Lauren Tan, not reviewed or endorsed by her; mistakes in the rewrite are mine.

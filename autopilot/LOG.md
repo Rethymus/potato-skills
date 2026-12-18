@@ -32,3 +32,4 @@
 | 2026-12-18 | 1 | README 双语重写 /potato 一节：扮演法四点对应表 + 三种回声 + 四问，语感贴近《诡秘之主》；未改行为与契约 | gates | git revert 本提交 | pending |
 | 2026-12-18 | 2 | 修 /potato 四处缺陷：SKILL description/路由行改成模式口径；提问上限统一为一个；I9 逐项锁 B/C 回声标签、三深度、四症状、四问、边界并活验 description；补例子四 C 回声 | gates | git revert 本提交 | pending |
 | 2026-12-18 | 2 | /potato 触发条件改成不依赖消息里留没留 /potato 字样（宿主吃掉命令时也能进模式）；空会话只发 /potato 直说在等任务 | gates | git revert 本提交 | pending |
+| 2026-12-18 | 1 | 重写中英 README：安装改成一段可交给任意 agent 的 prompt + 各 harness 目录表；站点/门禁/来源/许可全部重写；/potato 一节换成扮演法口吻 | gates | git revert 本提交 | pending |
