@@ -29,3 +29,4 @@
 | 2026-12-18 | 1 | 新增 /potato 模式：PERSONA.md + POTATO-MODE.md，SKILL 路由与 description 接触发，I9 门禁 | gates | git revert 本提交 | pending |
 | 2026-12-18 | 1 | /potato 从改写器升为扮法模式：公理、三个深度、三种回声、失控症状、/potato off；I9 重写 | gates | git revert 本提交 | pending |
 | 2026-12-18 | 1 | 提示词页顶部加任务索引（8 条任务直链组号）；I7 增索引形状检查（必在、≤8 条、锚点存在） | gates | git revert 本提交 | pending |
+| 2026-12-18 | 1 | README 双语重写 /potato 一节：扮演法四点对应表 + 三种回声 + 四问，语感贴近《诡秘之主》；未改行为与契约 | gates | git revert 本提交 | pending |

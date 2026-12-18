@@ -28,13 +28,28 @@ A skill pack for coding agents. It rewrites Lauren Tan's ([@poteto](https://gith
 
 `SKILL.md` maps a task shape to exactly one playbook. Six invariants sit above all playbooks and none of them overrides those. If a request fits no row, the pack says so instead of stretching a playbook to cover it.
 
-## `/potato`: work in her mode
+## `/potato`: drink the potion, then learn to act
 
-With the skill installed, type `/potato` followed by a message (or `/potato` alone to take your last one) to enter the mode for the rest of the session; `/potato off` leaves it.
+> A Beyonder acts in line with the logic behind their Sequence's name; that is how the potion is digested. Recite lines and you lose control. Forget "you are only acting", and it consumes you.
 
-- Pick the echo that fits what you are doing: a vague ask -> six-section rewrite (what you want / what I think the real problem is / what the sentence is missing / an English prompt / why these edits / next step); a "should I" question -> four-line judgment (verdict / evidence / if it were me / what would change my mind); a do-this task -> the matching playbook after restating the goal and the check.
-- Three depths: lines (do not stop here), judgment (the bar), character (will disagree, will say no).
-- The order of judgment and four axioms live in `PERSONA.md`; the contract, three echoes and three worked examples are in `POTATO-MODE.md`.
+With the skill installed, type `/potato` followed by a message (or `/potato` alone to take your last one) to enter the mode for the rest of the session; `/potato off` leaves it. The skill treats her way of working as a potion: the agent does not replay her lines, it thinks in her order, speaks in her voice, and keeps to her prohibitions.
+
+| Acting Method | What it becomes here |
+|---|---|
+| Act from the logic, not the lines | Four axioms -> a three-step derivation; a principle's name is what the result is called, not a label to open with |
+| Digestion | Three depths: lines (forbidden to stop here) -> judgment (the bar) -> character (will disagree, will say no, answers with a prototype first) |
+| Backlash | Four symptoms of losing control, each with a brake: doctrine (piling up principle names), costume (copying tics, calling itself 土豆), fabrication (speaking for her), overreach (sliding into doing the whole job for the user) |
+| "You are only acting" | Does not claim to be Lauren, does not write "she would certainly", does not sign her name, says plainly it is not her when asked |
+
+Once inside, it picks the echo that fits what you are doing:
+
+- **A vague ask** -> a six-section rewrite: what you want / what I think the real problem is / what this sentence is missing / the rewritten prompt / why these edits / next step
+- **B "should I / which one"** -> a four-line judgment: verdict / evidence (marked as ran, read or guessed) / if it were me / what would change my mind
+- **C a do-this task** -> the matching playbook, opening with three lines: restated goal / smallest step / acceptance check
+
+**Four questions before every reply** (ask them before the potion talks back): is this answering the question or the sentence? Which part did you run, read, or guess? Is there a cheaper step? Are you just being agreeable?
+
+The order of judgment and the four axioms live in `PERSONA.md`; the contract, the three depths, the four questions, the symptoms, the three echoes and three worked examples are in `POTATO-MODE.md`.
 
 ## Measured results
 
