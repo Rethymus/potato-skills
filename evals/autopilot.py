@@ -57,14 +57,30 @@ def parse_log():
     return rows
 
 
+def _group_numbers(text):
+    return [int(m.group(1)) for m in re.finditer(r"^### (\d+)\s", text, re.M)]
+
+
 def structural_change():
-    """结构信号：组数、路由行数、原则映射块。变了就必须走第 3 档。"""
+    """结构信号：组号被改/删/重排、路由行数、原则映射块。变了就必须走第 3 档。
+
+    只在末尾追加一组不算：旧编号序列仍是新序列的前缀，已有引用不会指错；
+    组数与编号是否同步由 I7 验。改号、删组、重排仍算结构变更。
+    """
     signals = []
-    rc, lib = git("diff", "HEAD^", "HEAD", "--", "prompts/library.md")
-    if rc == 0:
-        heads = [l for l in lib.splitlines() if l.startswith(("+### ", "-### ")) and l[1:4] == "###"]
-        if heads:
-            signals.append(f"library 组标题变动 {len(heads)} 行")
+    rc_old, old_lib = git("show", "HEAD^:prompts/library.md")
+    rc_new, new_lib = git("show", "HEAD:prompts/library.md")
+    if rc_old == 0 and rc_new == 0:
+        if old_lib != new_lib:
+            old_n, new_n = _group_numbers(old_lib), _group_numbers(new_lib)
+            if old_n != new_n[:len(old_n)]:
+                signals.append("library 组号被改/删/重排")
+    else:
+        rc, lib = git("diff", "HEAD^", "HEAD", "--", "prompts/library.md")
+        if rc == 0:
+            heads = [l for l in lib.splitlines() if l.startswith(("+### ", "-### ")) and l[1:4] == "###"]
+            if heads:
+                signals.append(f"library 组标题变动 {len(heads)} 行")
     rc, skill = git("diff", "HEAD^", "HEAD", "--", "SKILL.md")
     if rc == 0:
         routes = [l for l in skill.splitlines() if l.startswith(("+", "-")) and "playbooks/" in l]
