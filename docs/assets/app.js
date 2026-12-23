@@ -363,5 +363,11 @@
     var card = $('[data-tid="' + id + '"]');
     var month = card && card.closest("details.tmonth");
     if (month) month.setAttribute("open", "");
+    // 演讲页：#S-xx 展开那一场，#N-xx-yy 先展开它所在的场
+    var talk = $('[data-talk="' + id + '"]');
+    if (talk) talk.setAttribute("open", "");
+    var node = $('[data-node="' + id + '"]');
+    var owner = node && node.closest("details.talk");
+    if (owner) owner.setAttribute("open", "");
   })();
 })();

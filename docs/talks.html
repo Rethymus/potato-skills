@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演讲与访谈 · potato</title>
+<meta name="description" content="她的公开演讲、播客与访谈：每场拆成带时间戳的笔记节点，配解读、核心观点与可直接复用的 prompt。">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="stylesheet" href="./assets/site.css">
+<script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+</head>
+<body data-page="talks.html">
+
+<div class="field" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">potato</span>
+        <span class="brand-sub">agent 工程手册</span>
+      </span>
+    </a>
+    <nav class="nav" data-nav aria-label="主导航">
+      <a href="./index.html">首页</a>
+      <a href="./principles.html">原则</a>
+      <a href="./playbooks.html">场景</a>
+      <a href="./prompts.html">提示词</a>
+      <a href="./talks.html" aria-current="page">演讲</a>
+      <a href="./tracked.html">追踪</a>
+      <a href="./evidence.html" data-opt>证据</a>
+      <a href="https://github.com/Rethymus/potato-skills" data-opt>GitHub ↗</a>
+    </nav>
+    <div class="head-tools">
+      <button class="theme-btn" data-theme-btn type="button" aria-pressed="false" aria-label="切到深色">
+        <span class="knob"></span>
+        <span class="ico ico-sun" aria-hidden="true">◐</span>
+        <span class="ico ico-moon" aria-hidden="true">◑</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="pagehead">
+    <div class="wrap">
+      <div>
+        <span class="pill ok"><span class="dot"></span>6 场 · 31 个节点 · 附可复用 prompt</span>
+        <h1>她讲过的，<span class="accent">逐场拆开</span></h1>
+        <p class="lede">
+          演讲、播客、访谈里能直接拿走的部分。每场拆成节点：时间戳指回原片、一段解读、一句核心观点，再加一段可复制走的 prompt。
+          数字与说法以原片为准；解读是整理者写的，标了出处，不替她表态。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="tlbar">
+        <span class="pill ok"><span class="dot"></span>6 场 · 31 节点</span>
+        <span class="tlhint">点开一场看全部节点；每段 prompt 折在「可直接复制」里。时间戳跳转原片对应位置。</span>
+      </div>
+
+      <div class="talklist">
+        <details class="talk" data-talk="S-01" data-newest>
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-11-11</span><span class="tkkind">演讲</span><span class="tkven">AI Engineer Code Summit · 17 分钟</span></span>
+            <span class="tktitle">所有代码都是垃圾，除了我的</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">一个月 3000 个 PR 的背面：把工程约束从文字搬进代码库、静态检查与验证，让 agent 自己证明做完。</p>
+            <p class="tklinks"><a class="tlink" href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：All Code Is Slop (Except Mine)</span></p>
+            <article class="tnode" data-node="N-01-01">
+              <div class="tnode-head">
+                <span class="tkstamp">00:47</span>
+                <h4>3000 个 PR 与 0.5% 回滚</h4>
+              </div>
+              <p class="tknote">她先报自己的数字（单月 3000 个），再报团队的 11000 个与约 0.5% 的回滚率，然后立刻承认：花了六个月才走到这里。数字是结果，不是方法；要抄的是它前面那套信任建设。</p>
+              <p class="tkcore"><b>核心观点</b>产量不是杠杆；先让回滚与缺陷可衡量。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>给我这条 agent 交付流水线算一份信任账，用最近 30 天的真实数据：
+1 合并 PR 总数，其中自动合并的占比
+2 被回滚的 PR 数，以及回滚原因分类
+3 逃逸到线上的缺陷（不要拿回滚率代替）
+4 人工介入次数：平均每个 PR 被改几轮
+
+最后只回答一句：现在最该补的是代码库、静态检查、验证，还是流程本身？
+拿不到数据的格子写「没有数据」，不要估。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-01-02">
+              <div class="tnode-head">
+                <span class="tkstamp">02:03</span>
+                <h4>倒金字塔：把时间花在最底层</h4>
+              </div>
+              <p class="tknote">她画的信任倒金字塔：最上、最宽的是代码库与 API 形态，往下是 lint 与类型、运行时与形式化验证，最尖最薄的是 prose（AGENTS.md、skills 与提示词）。不是文字没用，而是能往下搬的就不该留在文字里。</p>
+              <p class="tkcore"><b>核心观点</b>约束能写进代码就别写进提示词。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>按倒金字塔给我的仓库做一次审计。五层是：代码库/API 形态、静态分析（类型/lint/CI）、
+自动化验证（测试/运行时/形式化）、文字规则（skills/AGENTS.md/注释）、人工审查。
+
+每层写：现有机制（贴文件或命令）、最近一次真正加过的东西、
+还挂在文字层但可以往下搬的规则（最多 5 条，按收益排序）。
+
+把排第一的那条写成能跑的检查方案，不要只写建议。
+验收：给一张对照表，写清迁之前靠什么拦、迁之后靠什么拦。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-01-03">
+              <div class="tnode-head">
+                <span class="tkstamp">05:00</span>
+                <h4>别让陷阱长在 API 上：禁掉 useEffect</h4>
+              </div>
+              <p class="tknote">需要拿捏才能用好的 API 最容易产出垃圾，useEffect 是例子：Grok Bot 产品代码直接禁用，只在框架内部少数处放行。目录名也是约束：electron-main / electron-renderer 加依赖图检查，跨线程 import 写不出来。</p>
+              <p class="tkcore"><b>核心观点</b>好用的 API 让正确写法默认，陷阱 API 直接禁。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>列出这个仓库里最近 6 个月出过 3 次以上同类 bug 的 API 或模式。对每一个回答：
+- 能不能直接禁掉或换掉（像禁 useEffect 那样）？改什么、迁移成本多大？
+- 不能禁就加什么 lint、类型或目录约束，让错误写法根本表达不出来？
+- 现有注释或文档里哪一句在教 agent 用错写法，删掉还是改掉？
+
+按改造成本从低到高排，先做第一个；验收是给出一个会触发它的反例，修完后该反例被检查拦住。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-01-04">
+              <div class="tnode-head">
+                <span class="tkstamp">06:56</span>
+                <h4>注释 → lint：每次纠正都变成检查</h4>
+              </div>
+              <p class="tknote">注释挡不住 agent，还会被下一个 agent 当成「项目本来就这样」照抄。她每次看到失败模式就去加一条 lint 规则或重构 API；错误信息直接说根因，不只是「禁止」。删掉 99% 注释，是这一层的极端版本。</p>
+              <p class="tkcore"><b>核心观点</b>每纠正一次，就把它变成一条确定性检查。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>把最近 10 条 code review 评论读一遍，逐条分类：
+A 能变成 lint / 类型 / 测试（写清规则与报错文案，文案要点出根因）
+B 只能变成目录或 API 改动
+C 只能靠人判断（说明为什么）
+
+只实现 A 里最值钱的 1 条。
+验收：喂一个会触发它的反例，检查必须红；再跑现有测试，必须全部绿。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-01-05">
+              <div class="tnode-head">
+                <span class="tkstamp">09:40</span>
+                <h4>运行时验证与 feature map</h4>
+              </div>
+              <p class="tknote">每次发版，他们让 agent 自己把应用跑起来，像用户一样点，抓证据；新版 review 交付物从「看代码」变成「看截图、录像与 trace」。但她强调：agent 不知道功能在哪就会乱撞，所以配一张 feature map，写清每个功能从哪个入口走到。</p>
+              <p class="tkcore"><b>核心观点</b>给 agent 手和眼：能跑、能点、能抓证据。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>为这个应用写一个最小 verification skill。先做一张 feature map：
+列出可见功能、每项怎么从启动走到（点击路径、页面或路由、关键状态），以及对应的文件路径。
+
+再写验证步骤：启动命令、什么信号算就绪、3 条核心路径怎么走、
+采集什么证据（截图/录屏/trace/heap）、每条路径的通过标准。
+
+验收：让一个没读过这个仓库的会话只靠这份 skill，把应用跑起来并交回 3 张截图与 1 份 trace。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-01-06">
+              <div class="tnode-head">
+                <span class="tkstamp">15:11</span>
+                <h4>先打地基，再盖软件工厂</h4>
+              </div>
+              <p class="tknote">「软件工厂」这个词她不太爱用，更愿意把问题收成一个词：信任。先改善代码库、加约束与验证，再谈自动化与并行。顺序反了，自动化只会把垃圾按计划生产出来。</p>
+              <p class="tkcore"><b>核心观点</b>先修循环，再加触发器。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>我想给 [流程] 加一个自动触发器（定时、webhook 或告警）。先别接线，回答五问；
+每问答「是」要给证据，答不上就写 NO：
+
+1 agent 能自己运行并验证这条流程的产出吗？
+2 最近 10 次产出有几次需要人工返工？原因里有几条已经变成检查？
+3 坏了能回滚吗？靠什么触发回滚？
+4 上线后谁抽样看、抽多少、看什么？
+5 成功指标是哪一个数，基线是多少？
+
+五问里有 NO，就先修循环，不接触发器。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+        <details class="talk" data-talk="S-02">
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-12-16</span><span class="tkkind">播客</span><span class="tkven">Syntax #1064 · 约 60 分钟</span></span>
+            <span class="tktitle">别再给你的 AI 写 Markdown 了</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">注释与 Markdown 是会跨会话传染的负债：把约束抬到文件名、lint、类型与形式化验证里。</p>
+            <p class="tklinks"><a class="tlink" href="https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：Stop writing markdown for your AI</span></p>
+            <article class="tnode" data-node="N-02-01">
+              <div class="tnode-head">
+                <span class="tkstamp">07:02</span>
+                <h4>注释是 agent 的逃生舱</h4>
+              </div>
+              <p class="tknote">写着「这里这样写有原因」的注释，会被 agent 当成绕过正确做法的许可；为旧模型写的规则和 skills 还在污染新模型。她的做法很硬：代码注释只留带 URL 的，其余删掉；能用断言就别用注释。</p>
+              <p class="tkcore"><b>核心观点</b>注释与 Markdown 会跨会话传染，能删就删。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>审计这个仓库里 agent 写的代码注释。分三类：解释「做了什么」的（删）、
+解释 why 但已经过时的（删或改写为断言）、带链接的（留）。
+
+给一条 lint 规则：除 URL、许可证或生成标记外，禁止注释。
+先在一个目录试跑，贴出删前与删后的摘要；再跑测试确认行为不变。
+验收：规则能拦住一条新加的「解释型」注释。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-02-02">
+              <div class="tnode-head">
+                <span class="tkstamp">09:32</span>
+                <h4>那些写给旧模型的规则还在吗</h4>
+              </div>
+              <p class="tknote">很多 rules 与 skills 是给三代以前的模型写的，现在只会让模型更困惑；但结构化注释好禁，非结构化文字难查，所以他们用 evals 来盯住 skills 有没有越写越偏。</p>
+              <p class="tkcore"><b>核心观点</b>文字规则要像代码一样有定期清理与 eval。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>检查 AGENTS.md、skills、rules 里写给模型看的文字，逐条标注：
+它写给哪一代模型、现在还需要吗、能否换成检查。
+
+规则：能用 lint、类型、测试或目录约定接住的，从文字里删掉并给出对应检查；
+不能接住的留下来，删掉「尽量、最好」这类模糊限定。
+
+输出「删 / 迁 / 留」三栏表。每条「迁」必须有可跑的检查；每条「删」要说明理由。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-02-03">
+              <div class="tnode-head">
+                <span class="tkstamp">12:20</span>
+                <h4>把上下文放进文件名和目录</h4>
+              </div>
+              <p class="tknote">在 Electron 应用里，渲染线程怕长任务；与其在文档里嘱咐，他们把约束写进目录与文件名（electron-main / electron-renderer），agent 读路径就知道边界，lint 还能直接按路径拦。</p>
+              <p class="tkcore"><b>核心观点</b>路径是上下文，也是可被检查的约束。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>找出 3 个最容易被写错的边界（线程、环境、权限、数据归属），给每个改目录或文件名，
+让路径本身说明约束。再加一条 lint 或依赖图检查，禁止跨边界 import。
+
+验收：贴出改名前后各一条真实路径；故意写一个越界 import，
+检查必须报错并指出正确的目录。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-02-04">
+              <div class="tnode-head">
+                <span class="tkstamp">10:42</span>
+                <h4>形式化验证：难点是规格对不对</h4>
+              </div>
+              <p class="tknote">他们用 TLA+ 与 Lean 给跨设备同步、虚拟列表之类的东西写规格。她的提醒：规格和源码是两门语言，真正的风险是规格本身写得对不对；别把证明当成无需思考的正确答案。</p>
+              <p class="tkcore"><b>核心观点</b>真正难的不是证明，是规格。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>挑一个状态最多、最容易出并发问题的流程（跨设备同步、队列、重试、权限）。
+先别上工具，写一页规格：
+- 必须永远成立的不变量（最多 3 条）
+- 状态与状态转移
+- 规格语言与实现语言的差异：哪条性质阅读源码看不出来
+
+把其中一条不变量写成可运行的属性测试，或写成 TLA+ / Lean 模型。
+验收：给出一个能违反它的反例；说明检查覆盖到哪里、哪里没覆盖。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-02-05">
+              <div class="tnode-head">
+                <span class="tkstamp">25:41</span>
+                <h4>不在 token 富裕的环境里也应该这样做</h4>
+              </div>
+              <p class="tknote">她承认自己实验室 token 很多，但找工作的空档期她也曾要精打细算。正因如此才一直说「把东西搬进确定性」：lint、编译、脚本不耗 token、每次必执行；别把预算花在反复叮嘱上。</p>
+              <p class="tkcore"><b>核心观点</b>把重复的叮嘱搬进确定性，少烧 token。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>假设我的 token 预算只有你的十分之一。列出每次会话都会注入的规则、技能与上下文条目，
+估算各项占比；给出前三项「搬到确定性层」的改法（lint / 脚本 / CI / 目录）。
+
+每项写清：迁走之后删掉哪段文字、用什么命令替代。
+验收：迁移后抽同一类任务跑一次，行为不倒退，注入字符数给出前后对比。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+        <details class="talk" data-talk="S-03">
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-10-03</span><span class="tkkind">访谈</span><span class="tkven">Matt Pocock 直播 · 约 65 分钟</span></span>
+            <span class="tktitle">每月上千个 PR：信任阶梯、验证与米其林厨房</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">从「人肉代理」到黑灯合入：验证、确定性 CLI、环境即工作、抽样评审与单向门边界。</p>
+            <p class="tklinks"><a class="tlink" href="https://www.youtube.com/watch?v=MN9dGgmLyso" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：LIVE: Poteto on shipping 1,000&#x27;s of PRs a month at SpaceX</span></p>
+            <article class="tnode" data-node="N-03-01">
+              <div class="tnode-head">
+                <span class="tkstamp">16:23</span>
+                <h4>验证是你工具箱里最重要的技能</h4>
+              </div>
+              <p class="tknote">她反复说：不用 pstack 也行，工具箱里最该有的那个技能是验证。定义很朴素：让 agent 能真的把代码跑起来、像用户一样操作、抓 trace 与堆快照。没有它，loop 不成立，人也无法并行。</p>
+              <p class="tkcore"><b>核心观点</b>没有自验能力就没有 loop，你只是人肉代理。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>我想开始用 agent 做这条任务：[任务]。先不写功能代码，只做一件事：给它装上眼睛。
+
+列出它需要能做的事情：启动/构建、操作界面、抓日志、抓 trace 或内存快照、读数据库、对结果做断言。
+按「确定性脚本」与「agent 判断」分栏；先把确定性那几步写成一个命令，
+一条命令跑完并输出 PASS/FAIL 与证据路径。
+
+验收：同一命令连续跑 3 次结果稳定；故意改坏一处输入，它必须 FAIL。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-03-02">
+              <div class="tnode-head">
+                <span class="tkstamp">19:40</span>
+                <h4>确定性交给 CLI，判断力留给模型</h4>
+              </div>
+              <p class="tknote">技能是一条从纯判断到纯机械的光谱。能固定的步骤（AST 改写、调 Playwright、抓 CDP 数据）就固化成 CLI 塞进技能，别让每个 agent 每次重新造轮子；模型只花时间在真正需要判断的地方。</p>
+              <p class="tkcore"><b>核心观点</b>技能里越机械的部分，越该是脚本或 CLI。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>检查这个技能里的步骤，把每次都要重新想一遍的部分圈出来。
+对每步回答：输入输出固定吗？中间的判断真需要模型吗？
+
+对固定的那些：给出一个脚本或 CLI 的名字、用法与退出码约定，并从技能正文删掉手写步骤。
+验收：技能正文不超过原来的 60%，且 agent 只调用 CLI 就能完成同一任务。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-03-03">
+              <div class="tnode-head">
+                <span class="tkstamp">26:07</span>
+                <h4>工程师的新工作是经营环境</h4>
+              </div>
+              <p class="tknote">最初几个 Grok Bot 版本是 8 个上万行的上帝文件。他们把它拆成每个 feature 一个目录，用注册表发现，再叠上极严的 lint，让「只有一种正确写法」。每次看到 agent 犯错，都问：能不能让它根本写不出来？</p>
+              <p class="tkcore"><b>核心观点</b>工程师的新工作，是让坏代码写不出来。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>我的代码库里有没有上帝文件（超过 500 行、什么都往里放）？列出来，并说明 agent 为什么爱往里堆。
+
+对最大的那个给拆分方案：按 feature 建目录，每目录一个入口，用注册表发现；
+列出要加的 lint 规则（禁止跨层 import、文件行数上限等）。
+
+验收：先拆第一个 feature 并跑通现有测试；贴出拆分前后的文件行数表。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-03-04">
+              <div class="tnode-head">
+                <span class="tkstamp">34:16</span>
+                <h4>内环与外环：别再当信息搬运工</h4>
+              </div>
+              <p class="tknote">内环是 agent 在代码里干过；外环是 bug 反馈、用户消息、Linear 工单进来的那一路。过去她把 Slack、X、邮件里的上下文手工搬给 agent；现在外环交给 bot 与自动化订阅，再把一批相关问题交给协调者 agent。</p>
+              <p class="tkcore"><b>核心观点</b>把外部反馈自动接进内环，去掉手工搬运。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>画出我现在的两个回路：
+内环：谁写代码、谁验证、失败后谁修。
+外环：用户反馈、告警或工单从哪来、经过谁分拣、怎么进入内环。
+
+标出我在哪里当搬运工（哪些上下文是我手工复制粘贴的），每条给出一个去掉我的办法：
+订阅、webhook、bot、队列。
+
+选本周能做的最小一条，写出接入前后的触发路径，并说明怎么验证真的少了一步人工。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-03-05">
+              <div class="tnode-head">
+                <span class="tkstamp">49:28</span>
+                <h4>抽样，而不是每道菜都尝</h4>
+              </div>
+              <p class="tknote">上规模后不可能逐条读 PR。她的做法是每天抽一批严格看，找低效与坏模式：偶发就不管，反复出现就改环境、改 skill、改 lint，而不是骂一个 agent。她还区分单向门：难以回滚、难以验证的领域，别自动合。</p>
+              <p class="tkcore"><b>核心观点</b>抽样看模式，改环境不改单个 agent。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>给我一套抽样评审流程，别让我逐条读 PR。规则：
+- 每天从自动合入的 PR 里按风险抽 N 条（N=3 或按总量 5%）
+- 每条只看三件事：有没有验证证据、有没有改到公共契约、有没有绕过某个检查
+- 同一个错在多个 PR 重复出现，不改单个 PR，改 skill、lint 或类型
+- 严重问题：给出回滚与补门禁的方案
+
+输出模板，外加一周汇总表：抽了几条、共性问题、加了几条检查。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+        <details class="talk" data-talk="S-04">
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-11-14</span><span class="tkkind">访谈</span><span class="tkven">The Light Cone (Y Combinator) · 约 60 分钟</span></span>
+            <span class="tktitle">AI 同事的崛起</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">Grok Bot 团队谈最小循环、Slack 里的 4000 个 PR、把护栏写进代码库，以及执行变便宜后人的价值。</p>
+            <p class="tklinks"><a class="tlink" href="https://www.youtube.com/watch?v=y1-9yeYLJUo" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：The Rise of AI Coworkers</span></p>
+            <article class="tnode" data-node="N-04-01">
+              <div class="tnode-head">
+                <span class="tkstamp">00:00</span>
+                <h4>把 bot 当同事：三条设计决定</h4>
+              </div>
+              <p class="tknote">Grok Bot 从第一行代码到上线七周。三条设计决定：工作围绕一个个 bot 组织、而不是聊天或文件；bot 能用和人一样的工具与电脑；bot 一直在线，会主动带着发现来找你。</p>
+              <p class="tkcore"><b>核心观点</b>bot 要有身份、工具、自己的电脑，并且常驻。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>设计一个「AI 同事」式的工作入口，而不是一个聊天框。先写三条设计决定：
+1 组织单位是什么（bot、会话还是文件）？
+2 它能不能用和我一样的工具、看同一份上下文、有一台自己的电脑？
+3 它在线多久、什么事会主动找我、权限从哪一级开始？
+
+再用一个真实任务走一遍：谁触发、它先做什么、在哪里给我看中间产物、什么条件下升级给我。
+验收：不打开 IDE 就能看到它给的证据；权限最小且可收回。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-04-02">
+              <div class="tnode-head">
+                <span class="tkstamp">23:18</span>
+                <h4>4000 个 PR：一个 Slack thread 做完一个功能</h4>
+              </div>
+              <p class="tknote">她在 Slack 里丢给 bot Potato 一段 X 视频，问「要支持这功能得做什么」。它起一个云端编码 agent，在虚拟机里跑起应用、做原型，贴回截图与视频；她、同事与 PM 在约 200 条消息的 thread 里做完，没打开 Cursor 也没读 PR，只看产物。</p>
+              <p class="tkcore"><b>核心观点</b>把任务搬进公开 thread，让 agent 交产物而不是交代码。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>把一件真实任务搬进一个公开 thread 里跑完。步骤：
+1 我在 thread 里只给目标和一条证据（链接或截图）
+2 agent 在自己的机器上跑起应用、做原型，把截图与视频贴回 thread
+3 同事和我在 thread 里直接提意见，agent 改完再贴证据
+4 结束时给出：最终产物、改了哪些地方、没做哪些
+
+验收：全过程不依赖我本地截图或复制日志；只看 thread 能复盘。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-04-03">
+              <div class="tnode-head">
+                <span class="tkstamp">章节</span>
+                <h4>最小循环：让 agent 自己跑代码</h4>
+              </div>
+              <p class="tknote">回想一下你的日常：agent 写完代码，跑的人是「你」，报错截图是你复制过去的。这不算 loop。最小循环只补一件事：教会 agent 自己运行程序、取 CPU trace 与指标、像用户那样操作，它才能自己看见结果、自己改。</p>
+              <p class="tkcore"><b>核心观点</b>最小循环只补一块：让 agent 自己运行和检查。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>画出并实现我的最小循环。先写清：
+- 谁写代码（agent）
+- 谁运行（agent 自己，还是我在跑？）
+- 怎么验证结果（命令、指标、截图）
+
+如果「运行」这一步是我在做，先只修这一步：给 agent 一个能在自己机器上跑应用、
+取指标、读 trace 的命令。
+
+验收：让 agent 连续做 3 轮「改代码 → 自己跑 → 自己判断 → 再改」，我只在最后看结果。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-04-04">
+              <div class="tnode-head">
+                <span class="tkstamp">48:24</span>
+                <h4>一条 CI 依赖检查保住 60 帧</h4>
+              </div>
+              <p class="tknote">他们从做 Cursor 学到教训：渲染线程怕长任务。于是直接禁止主线程与渲染线程代码互相 import，用 CI 的依赖检查硬拦下来。她不介意鬼都讨厌「永不在渲染线程做重活」这句话，反正机器会拦。</p>
+              <p class="tkcore"><b>核心观点</b>一句提醒会被忘，一条 CI 检查不会。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>找一个性能或正确性问题，它其实是「两类代码互相 import」造成的。把禁止写进检查：
+1 列出禁止的 import 方向与原因（一句话）
+2 写 lint 或依赖图检查，报错信息直接写「为什么不行 + 该放哪」
+3 在 CI 里跑，并故意加一条违规 import 证明它会红
+4 删掉对应的口头提醒与文档段落
+
+验收：贴出违规样例的报错输出；现有测试与构建通过。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-04-05">
+              <div class="tnode-head">
+                <span class="tkstamp">51:31</span>
+                <h4>工厂只修 bug，新功能留给人</h4>
+              </div>
+              <p class="tknote">团队速度很快，但不会把每个想得出的功能都发出去。她对自动化的用法是「维护那一侧」：修用户报的 bug、性能回归、体验吐槽；新功能与核心体验改动留给人和产品判断。执行变便宜后，稀缺的是意图与品味。</p>
+              <p class="tkcore"><b>核心观点</b>自动修 bug，新功能与品味留给人。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>给我一条规则：哪些任务交给自动化，哪些留在人手上。列两张表：
+- 自动修：有明确对错、可回滚、用户已报的 bug、性能回归、依赖升级、文案小修
+- 人来定：新功能、核心体验改动、任何不可逆变更
+
+对第一类写清自动执行的门禁（测试、验证、回滚、抽样）；对第二类写清为什么不能交。
+再把我最近 10 个任务分一遍类，告诉我自动化比例现在是多少。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+        <details class="talk" data-talk="S-05">
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-12-10</span><span class="tkkind">播客</span><span class="tkven">Matt Palmer 直播 · 约 92 分钟</span></span>
+            <span class="tktitle">软件工厂、工程的未来与心态</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">工厂只是触发器加循环；先修好循环、把散文层与人工审查的成本往下搬，没用户之前别谈工厂。</p>
+            <p class="tklinks"><a class="tlink" href="https://www.youtube.com/watch?v=7_kbBlaCQ9k" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：Software factories, the future of engineering, and mindset</span></p>
+            <article class="tnode" data-node="N-05-01">
+              <div class="tnode-head">
+                <span class="tkstamp">18:53</span>
+                <h4>工厂 = 触发器 + 循环，别自动化坏循环</h4>
+              </div>
+              <p class="tknote">拆掉 buzzword：软件工厂只有两个部件，一个触发器（邮件、webhook、崩溃、定时）和一个循环（写、验证、修）。多数团队卡在第一档：循环还在产出需要人返工的代码，就接上触发器，结果是批量产出垃圾、烧掉 token。</p>
+              <p class="tkcore"><b>核心观点</b>工厂 = 触发器 + 循环；先修循环。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>把「我要建一个软件工厂」改写成两个问题：
+1 我的循环：agent 写 → 验证 → 修，哪一段现在不可靠？给证据。
+2 我的触发器：什么事件该启动它？在没有可靠循环时启动，会产出什么？
+
+先只做 1：给一个 7 天内能验证的改进（加一条 lint、一个验证脚本或一条测试），写清验收数字。
+不做的事：接 cron、接 webhook、买工具，直到 1 的返工率明显下降。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-05-02">
+              <div class="tnode-head">
+                <span class="tkstamp">32:24</span>
+                <h4>发布前让 agent 把生产构建点一遍</h4>
+              </div>
+              <p class="tknote">Grok Bot 发客户端前会起一个生产构建，让 agent 像用户一样点遍新功能，再叠上属性测试（Bombadil）随机点击、输入、按快捷键，把边界翻出来。人工 QA 与人工 review 一样，是塔尖的奢侈品。</p>
+              <p class="tkcore"><b>核心观点</b>发布前，让机器把生产构建当成用户用一遍。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>我们有发布前的验证吗？没有就补一个最小版：
+- 用生产构建启动应用
+- 让 agent 像真实用户一样走 3 到 5 条核心路径，同时随机输入、点按、快捷键 5 分钟
+- 收集崩溃、console error、异常响应
+- 每次失败自动保存：复现步骤、截图或视频、日志
+- 修复后再跑，直到干净
+
+验收：它能无人值守跑完并给出 PASS/FAIL；把最有价值的失败样例贴回来。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-05-03">
+              <div class="tnode-head">
+                <span class="tkstamp">39:25</span>
+                <h4>散文层的 token 税：1000 个技能吃掉多少上下文</h4>
+              </div>
+              <p class="tknote">每条 rule、每个 skill 都会在每次对话里被塞进系统提示：技能堆到一千个，启动就先占掉约 10% 的上下文，全团队每次互动都在交这笔税。它还难验证：换模型要重跑 eval，维护成本在塔尖。所以能搬去 lint、编译、CI 的，就搬。</p>
+              <p class="tkcore"><b>核心观点</b>文字规则按次收费，检查一次性付费。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>算一笔账：我所有的 skills、rules、AGENTS.md 每次会话注入多少字符、占上下文窗口多少？
+
+列一张表，每条规则写：现在拦住什么问题、能否改写成 lint / 类型 / 测试 / 脚本、迁移成本。
+把最贵的三条文字搬下去；每搬一条，删掉对应文字并验证检查仍能拦住。
+
+验收：注入字符数给出前后对比；同一模型抽 3 个任务，行为不倒退。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-05-04">
+              <div class="tnode-head">
+                <span class="tkstamp">53:54</span>
+                <h4>缩短反馈回路：别只升级装备</h4>
+              </div>
+              <p class="tknote">一切是开发者体验：给 agent 一样的日志与工具，让「改」到「知道对不对」的距离变短。她还说，品味是犯错犯出来的；买五千块的球拍、装一周边工具，都是「假装在工作」。</p>
+              <p class="tkcore"><b>核心观点</b>反馈越短，学得越快；装备不等于手艺。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>找出从「改一行代码」到「知道对不对」之间最长的等待。写出整条路径：
+命令、构建、刷新、手动点击。
+
+挑最长的一段，给一个缩短它的改动（热重载、单测、截图脚本、日志、缓存）。
+验收：同一任务从改完到看见结果的时间前后对比，计时两次取中位数；不要凭感觉说快了。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-05-05">
+              <div class="tnode-head">
+                <span class="tkstamp">1:13:03</span>
+                <h4>85% 就发；没用户之前把「软件工厂」静音</h4>
+              </div>
+              <p class="tknote">她给大多数团队的建议：产品还没有用户时，你已经有工厂了，就是你自己。此时该做的是把手动回路转快：多发布、多要反馈、多修一个用户的问题；而不是先接 webhook。做到 85% 就可以拿出去，如果第一次发布你不觉得尴尬，说明等太久了。</p>
+              <p class="tkcore"><b>核心观点</b>没用户就别建工厂；85% 就发，先把手动回路转快。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>检查我是不是在「还没用户就先搭工厂」。回答三问：
+1 我最近一次把东西给真实用户是什么时候？
+2 最近 10 小时我是在改产品，还是在搭工作流、配工具？
+3 用户最常抱怨的一个问题是什么？修了吗？
+
+如果是「搭多于改」：这周只做一件事，手动完成 5 次修 bug 或发布，记下每次的人工步骤。
+等这些步骤重复到烦，再谈自动化。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+        <details class="talk" data-talk="S-06">
+          <summary>
+            <span class="tkline"><span class="tkdate">2026-08-24</span><span class="tkkind">播客</span><span class="tkven">Toby&#x27;s Guide / Codez · 约 60 分钟</span></span>
+            <span class="tktitle">我如何用 agent 一个月合入 1000 个 PR</span>
+          </summary>
+          <div class="talk-body">
+            <p class="tksum">更早的一期：信任曲线、验证、feature map、把失败变成技能、像单测一样测技能，以及 Benny 云 agent。</p>
+            <p class="tklinks"><a class="tlink" href="https://tobysguide.com/episodes/2026-08-24-lauren-tan-1000-prs-with-agents" target="_blank" rel="noopener">看原片 ↗</a><span class="tksrc">原题：How I Merged 1000 PRs in a Month with Agents</span></p>
+            <article class="tnode" data-node="N-06-01">
+              <div class="tnode-head">
+                <span class="tkstamp">7:35</span>
+                <h4>验证只保证「对」，不保证「好」</h4>
+              </div>
+              <p class="tknote">她第一次说清验证的位置：让 agent 能真的跑代码、抓 CPU trace 与堆快照、开 iOS 模拟器。它不保证 agent 写出好代码，但至少保证写对；没有它，你永远是串联的 verifier，无法并行。</p>
+              <p class="tkcore"><b>核心观点</b>先求对，再求好；没有验证就没有并行。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>别先教 agent 写更好的代码，先给它验证能力。选我当前的应用，列出「用户能看见的结果」怎么检验：
+命令是什么、看什么输出、什么算失败。
+
+如果现在只有我能运行它，先写一个 agent 可调的验证脚本；
+如果已经有测试，指出测试没覆盖到的「正确但不等于好」的部分。
+
+验收：同一改动，agent 在提交前自己跑一次并贴出证据，我能据此判断要不要合。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-06-02">
+              <div class="tnode-head">
+                <span class="tkstamp">9:09</span>
+                <h4>Control Glass 与 feature map</h4>
+              </div>
+              <p class="tknote">她加入 Cursor 第一周：agent 改完窗口卡顿，她自己翻火焰图，截图丢给 agent，agent 自信地猜错。后来她做了 Control Glass 与 feature map：不只教 agent 怎么跑应用，还教它每个功能在界面的哪里、怎么走到。</p>
+              <p class="tkcore"><b>核心观点</b>feature map 让 agent 知道功能在哪，验证才不是乱撞。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>写一份 feature map。对每个功能写：名称、用户入口（点哪里、什么路由）、关键文件、
+一个典型操作路径、怎么判断它是否正常。
+
+从代码里推，不要猜；标出确认过的与没确认的。
+验收：给一个没看过仓库的新会话，只靠这份 map 能走到 3 个不同功能并各截一张图。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-06-03">
+              <div class="tnode-head">
+                <span class="tkstamp">15:39</span>
+                <h4>pstack：失败变成技能</h4>
+              </div>
+              <p class="tknote">pstack 是长出来的：她抓到 agent 不读代码就自信猜测、乱改、装懂，每次都把这种失败模式写成一个技能——先看代码、别猜、用子 agent。技能不是大纲，是她自己踩过的坑的清单。</p>
+              <p class="tkcore"><b>核心观点</b>技能来自你亲自纠正过的失败，不是想象。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>翻最近 50 条对话，找我必须亲自纠正 agent 的时刻。按下面格式整理，最多留 8 条：
+- 我纠正的原话 / 当时 agent 的做法 / 正确做法（祈使句）
+- 这个错误出现几次
+- 能不能变成技能、lint、检查或工具
+
+出现 2 次以上的写成技能草稿或检查；只出现 1 次的先不写。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-06-04">
+              <div class="tnode-head">
+                <span class="tkstamp">19:58</span>
+                <h4>像测代码一样测技能</h4>
+              </div>
+              <p class="tknote">她的 eval playbook：协调者写 rubric，子代理跑在名字看不出在被评的目录里，跨模型裁判打分，再让循环爬山到满分。另一条细节是盲法卫生：目录名与提示里不能出现 eval、test、judge 这些词。</p>
+              <p class="tkcore"><b>核心观点</b>技能也要有对照实验，不能靠感觉。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>别凭感觉说这个技能有用，测它。给一个技能做一次 A/B：
+A 带技能，B 不带；同一批 5 个真实任务、每个 2 次，盲评。
+
+先写死判据：什么算成功、怎么打分、谁来打分（尽量不靠你自己）。
+目录名与任务名里不要出现 eval、test、judge，别让执行者知道自己在被评。
+
+结果写成表：任务、A/B、分数、失败原因。如果 A 没赢，删掉或重写这个技能。</code></pre></div>
+              </details>
+            </article>
+            <article class="tnode" data-node="N-06-05">
+              <div class="tnode-head">
+                <span class="tkstamp">26:25</span>
+                <h4>从本地到云端：Benny 自动复现 bug</h4>
+              </div>
+              <p class="tknote">早期她在本地跑；后来让云端 agent 接班：一个叫 Benny 的云 agent 专门复现每一份进来的 bug 报告。先有稳定的复现证据，才谈自动修复。</p>
+              <p class="tkcore"><b>核心观点</b>先让 bug 报告自动变成可复现的证据。</p>
+              <details class="tcopy">
+                <summary>可直接复制</summary>
+                <div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>让 bug 报告自动变成可复现的证据。设计一条链：
+1 入口：bug 从哪来（截图、日志、用户报告）
+2 自动跑起应用、按报告步骤操作、抓证据（截图、trace、console）
+3 能复现就定位候选文件并给出修复 PR；不能复现就写清还缺哪条信息
+4 每个修复 PR 带「复现失败/成功」的前后对照
+
+先手动跑通 1 个真实 bug，再谈接更多入口。</code></pre></div>
+              </details>
+            </article>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="callout">
+        <span class="mark" aria-hidden="true">↻</span>
+        <div>
+          <p>每一场都来自她的公开对谈：AI Engineer 的演讲、Syntax 播客、Matt Pocock 直播、YC Light Cone、Matt Palmer 直播、Toby's Guide。她本人更新后，新场次与新节点进这里。</p>
+          <p><strong>证据</strong>：节点里的时间戳指回原视频或原页；数字是她自报的，口径随月份变（1,000 到 11,000 都出现过），当方向参考，不当基准线。<strong>纪律</strong>：解读与核心观点是整理者写的，与她的原话分开；原话请点「看原片」核对。</p>
+          <p class="mono">条目源 talks/entries.md · 门禁 python evals/talks.py</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" data-magnet href="./prompts.html">18 组提示词 →</a>
+        <a class="btn btn-ghost" href="./tracked.html">她的近期原话</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>
+        方法来自 Lauren Tan（<a href="https://x.com/poteto">@poteto</a>）的公开笔记与
+        <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
+        这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
+      </p>
+      <p class="mono">potato v0.16.0 · 页面与仓库同源，改一处两边都变</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Rethymus/potato-skills">GitHub</a>
+      <a href="./principles.html">原则</a>
+      <a href="./playbooks.html">场景</a>
+      <a href="./prompts.html">提示词</a>
+      <a href="./talks.html">演讲</a>
+      <a href="./tracked.html">追踪</a>
+      <a href="./evidence.html">证据</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

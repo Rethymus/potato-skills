@@ -32,7 +32,10 @@
  16. 改包分级：改动是否申报了档位（1/2/3）、第 2 档有没有证据位、
      结构变更有没有走第 3 档草稿或人工批准。它不判「改得好不好」，只判「有没有留痕」。
 
-退出码 0 = 十六条都符合预期，1 = 有一条不符。
+ 17. 演讲与访谈：每场字段齐全、节点数与声明一致、prompt 至少两行；
+     页面逐场逐节点出现，场数节点数两边一致。
+
+退出码 0 = 十七条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -73,6 +76,8 @@ expect("tracked entries: verbatim quote, split fields, page in sync",
 expect("pstack baseline and classifications are in sync", ["evals/drift.py"], 0,
        cwd=os.path.dirname(HERE))
 expect("package changes declare a tier and evidence", ["evals/autopilot.py"], 0,
+       cwd=os.path.dirname(HERE))
+expect("talks and interviews: schema, page in sync", ["evals/talks.py"], 0,
        cwd=os.path.dirname(HERE))
 
 fails = [r for r in rows if not r[1]]

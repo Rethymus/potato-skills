@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提示词 · potato</title>
-<meta name="description" content="17 组提示词：15 组按六个阶段排，另有两组补遗（报数字的七问、换手前重建上下文）。提示词是最后一层，不是第一层。">
+<meta name="description" content="18 组提示词：15 组按六个阶段排，另有三组补遗（报数字的七问、换手前重建上下文、别急着盖工厂）。提示词是最后一层，不是第一层。">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="stylesheet" href="./assets/site.css">
 <script>try{var t=localStorage.getItem("potato:theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
@@ -28,6 +28,7 @@
       <a href="./principles.html" >原则</a>
       <a href="./playbooks.html" >场景</a>
       <a href="./prompts.html" aria-current="page">提示词</a>
+      <a href="./talks.html" >演讲</a>
       <a href="./tracked.html" >追踪</a>
       <a href="./evidence.html" data-opt >证据</a>
       <a href="https://github.com/Rethymus/potato-skills" data-opt>GitHub ↗</a>
@@ -205,7 +206,7 @@
       </div>
 
       <div class="rail-stage">
-        <span class="rail-stage-name">补 · 后加的两组</span>
+        <span class="rail-stage-name">补 · 后加的三组</span>
         <a class="rail-item" href="#p16" data-spy="p16">
           <span class="rail-num">16</span><span class="rail-name">报数字之前先过七问</span>
           <span class="rail-detail"><span>
@@ -222,13 +223,21 @@
             <b>原话</b><i>an untagged thread is not done</i>
           </span></span>
         </a>
+        <a class="rail-item" href="#p18" data-spy="p18">
+          <span class="rail-num">18</span><span class="rail-name">先修循环，再盖工厂</span>
+          <span class="rail-detail"><span>
+            <b>痛</b><i>循环还漏，就接了定时器和自动合入</i>
+            <b>时机</b><i>想加 cron / webhook / 自动合并之前</i>
+            <b>原话</b><i>don't automate a loop that produces slop</i>
+          </span></span>
+        </a>
       </div>
     </aside>
 
     <div class="doc-body">
 
       <section class="pagehead">
-        <span class="pill ok"><span class="dot"></span>17 组 · 六阶段 + 补遗 · 英文原句更稳</span>
+        <span class="pill ok"><span class="dot"></span>18 组 · 六阶段 + 补遗 · 英文原句更稳</span>
         <h1>叫得出名字，<br>才<span class="accent">要</span>得到</h1>
         <p class="lede">
           按你此刻要做的事分组，不是按热度分组。每组一个痛点，配一句能直接说的话。
@@ -924,10 +933,11 @@ Prove each check fails on a real past mistake.</code></pre></div>
       </section>
 
       <section class="band" id="s6b">
-        <div class="kicker">补 · 后加的两组</div>
-        <h2>数字怎么报，换手怎么接</h2>
+        <div class="kicker">补 · 后加的三组</div>
+        <h2>数字怎么报，换手怎么接，工厂怎么盖</h2>
         <p class="lede">
-          这两组是 2026-12-14 复核 pstack <code>v0.15.51</code> 后补的：一组属验证，一组属夜间。
+          前两组是 2026-12-14 复核 pstack <code>v0.15.51</code> 后补的（一组验证、一组夜间）；
+          第 18 组来自 2026-11 到 12 的演讲与播客（见 <a href="./talks.html">演讲</a> 页）。
           <strong>编号不重排</strong>——前十五组的号已被场景文件、<code>CONTENT.md</code> 和追踪条目互相引用，
           重排会把引用指错，所以放在页尾，在标题里写明阶段。
         </p>
@@ -1022,6 +1032,45 @@ Cite chat findings by id and record findings by source. An untagged thread is no
             不是这一组——那要恢复的是一个会话，不是一片工作。纯「我这周干了啥」可以跳过共享记录那一遍。
           </p>
         </article>
+
+        <article class="pgroup" id="p18">
+          <div class="pgroup-head">
+            <span class="pgroup-num">18</span>
+            <h3>别急着盖工厂：先修循环，再加触发器</h3>
+          </div>
+          <p class="lede">
+            「软件工厂」被讲成一个要买的东西。拆开看只有两个零件：触发器（cron、webhook、告警）和循环（写、验证、修）。
+            循环还在产出需要人返工的代码，就接上触发器，只是把垃圾按计划生产出来。
+            这一组把 2026 年 11 到 12 月三场对谈里的同一句话做成一张检查表。
+          </p>
+<div class="codebox"><button class="copy" data-copy type="button">复制</button><pre><code>Before you automate this flow, answer with evidence, not opinion:
+1. Loop: who writes, who verifies, who fixes? From the last 10 runs,
+   how many needed a human rework?
+2. Trigger: what event starts it? What does one bad run produce?
+3. Cost of prose: which rules, skills or AGENTS.md lines would you delete
+   once a lint, type or script enforces them?
+4. Sampling: after auto-merge, who samples how many PRs, looking for what?
+5. Rollback: what fires it, and which single metric says stop?
+
+If 1 fails, fix the loop first. Do not wire the trigger.</code></pre></div>
+          <p class="lede">
+            中文要点：五问答不上第 1 条就只修循环；触发器要写清启动事件与坏一轮的代价；
+            有检查能接住的文字规则就该删；自动合入必须配抽样与回滚；回滚要有一个数字说停。
+          </p>
+          <p class="note">
+            <strong>判据</strong>：<strong>先修循环，再接触发器</strong>。工厂 = 触发器 + 循环，没有别的神秘部件。
+            循环＝谁写、谁验证、谁修；最近 10 次里几次返工。
+          </p>
+          <p class="note">
+            <strong>三个细节值得抄</strong>：① 散文按次收费、检查一次性付费——每条规则与 skill 每次会话都注入，
+            堆到一千个 skill 约吃掉 10% 上下文，换模型还要重跑 eval；② 找「瓶颈在我」的步骤：哪一步是手工复制上下文，
+            哪一步就该交给订阅、webhook、bot 或队列；③ 先发 85% 再谈自动化——没有用户时你已经有工厂，就是你自己。
+          </p>
+          <p class="note">
+            <strong>失效边界</strong>：自动化不等于放弃判断。不可逆变更（数据迁移、部署、对外发布）仍要人点；
+            没有可靠验证或回滚手段的领域，不自动合。出处见 <a href="./talks.html">演讲页</a> S-01 / S-03 / S-05。
+          </p>
+        </article>
       </section>
 
       <section class="band" id="s7">
@@ -1058,13 +1107,14 @@ Cite chat findings by id and record findings by source. An untagged thread is no
         <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>，MIT 许可。
         这一版整理成可执行的流程与量具，取舍与判断由整理者负责。
       </p>
-      <p class="mono">potato v0.15.4 · 页面与仓库同源，改一处两边都变</p>
+      <p class="mono">potato v0.16.0 · 页面与仓库同源，改一处两边都变</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/Rethymus/potato-skills">GitHub</a>
       <a href="./principles.html">原则</a>
       <a href="./playbooks.html">场景</a>
       <a href="./prompts.html">提示词</a>
+      <a href="./talks.html">演讲</a>
       <a href="./tracked.html">追踪</a>
       <a href="./evidence.html">证据</a>
     </div>

@@ -679,6 +679,48 @@ Cite chat findings by id and record findings by source. An untagged thread is no
 ---
 
 
+### 18 别急着盖工厂：工厂 = 触发器 + 循环（`factory`）
+
+一手出处：她 2026-11/12 的三场对谈——AI Engineer Code Summit 演讲（`docs/talks.html` S-01）、
+Matt Pocock 直播（S-03）、Matt Palmer 直播（S-05）。提示词按她的判据整理，不是她的原句。
+
+```
+Before you automate this flow, answer with evidence, not opinion:
+1. Loop: who writes, who verifies, who fixes? From the last 10 runs,
+   how many needed a human rework?
+2. Trigger: what event starts it? What does one bad run produce?
+3. Cost of prose: which rules, skills or AGENTS.md lines would you delete
+   once a lint, type or script enforces them?
+4. Sampling: after auto-merge, who samples how many PRs, looking for what?
+5. Rollback: what fires it, and which single metric says stop?
+
+If 1 fails, fix the loop first. Do not wire the trigger.
+```
+
+**中文**
+```
+给这个流程加自动触发之前，拿证据回答，别凭感觉：
+1 循环：谁写、谁验证、谁修？拿最近 10 次产出说：几次需要人返工？
+2 触发器：什么事件启动它？坏的一轮会产出什么？
+3 散文的成本：哪些规则、skill 或 AGENTS.md 一旦有 lint、类型或脚本能拦住，就该删掉？
+4 抽样：自动合入之后，谁抽多少条，看什么？
+5 回滚：靠什么触发，哪一个指标说停？
+第 1 条答不上来，先修循环，别接触发器。
+```
+
+**判据**：**先修循环，再接触发器。** 工厂只有两个零件：触发器（邮件、webhook、告警、cron）和循环（写 → 验证 → 修）。循环还产不出可信的货，接上触发器只会批量制造返工。
+
+**三个细节值得抄**
+
+- **散文按次收费，检查一次性付费。** 每条规则、每个 skill 每次会话都会注入；堆到一千个 skill 约吃掉 10% 上下文，换模型还要重跑 eval。能搬去 lint、类型、CI 的，就搬。
+- **追问「瓶颈在我」的每一步。** 哪一步是你手工复制粘贴上下文？那就是外环，该交给订阅、webhook、bot 或队列。
+- **先发 85%，再谈自动化。** 没有用户时你已经有工厂：就是你自己。手动修 5 次 bug 比接一条 webhook 更值钱。
+
+**失效边界**：自动化不等于放弃判断；不可逆变更（数据迁移、部署、对外发布）仍要人点。没有可靠验证或回滚手段的领域，别自动合。
+
+---
+
+
 ## 这一页没写的
 
 - **她的数字口径会漂**。同一件事她报过 1,000 / 800 / 2,000 / 2,500 / 4,000（不同月份、不同场合），且都是自报、未经外部审计。用这些数字说明"这条路走得通"可以，用它定 KPI 不行。

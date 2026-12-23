@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.4-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.16.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -17,11 +17,12 @@
 | `SKILL.md` | 入口：何时加载、六条不变量、路由表 |
 | `PRINCIPLES.md` | 18 条原则，每条带触发时机、规则、一个自检问题 |
 | `playbooks/` | 12 个场景：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能 |
-| `prompts/` | 17 组可复制的提示词（英文原句 + 中文说明），另有文本清债流程与去 AI 味清单 |
+| `prompts/` | 18 组可复制的提示词（英文原句 + 中文说明），另有文本清债流程与去 AI 味清单 |
 | `glossary/` | 她列过的 12 个词，外加工程里的高频词 |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` 模式：判断顺序、四条公理、三种回声 |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | 追踪她的公开更新；60 个技能、22 条 playbook 各自落在哪；对账到 pstack 哪一版 |
-| `evals/` | 16 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则 |
+| `talks/` · `docs/talks.html` | 六场公开演讲、播客与访谈：逐场拆成带时间戳的节点，配解读、核心观点与可复用 prompt |
+| `evals/` | 17 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则、演讲页同步 |
 | `docs/` · `DESIGN.md` | 站点源码（手写 HTML / CSS / JS）与设计说明 |
 
 ## 安装
@@ -124,7 +125,7 @@ ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑�
 
 手写页面容易和 Markdown 文稿走散，所以结构不变量逐项对：页脚版本号、每条原则标题、每个场景名、每组提示词、每条站内链接。对不上 CI 就红。
 
-提示词页左边有一列阶段索引：17 组按她排的六个阶段分组（理解、设计、构建、验证、夜间、原则），页尾另补两组。鼠标悬停或键盘聚焦某一项会展开三行：痛在哪、什么时候用、原话长什么样；触屏没有悬停，三行常显。
+提示词页左边有一列阶段索引：18 组按她排的六个阶段分组（理解、设计、构建、验证、夜间、原则），页尾另补三组。鼠标悬停或键盘聚焦某一项会展开三行：痛在哪、什么时候用、原话长什么样；触屏没有悬停，三行常显。
 
 配色分两层实算，48 对前景/背景全过 WCAG AA：36 对色板 token，12 对交互状态。第二层是后加的，因为第一层看不见没人声明过的组合。导航悬停项曾是 `--ink` 压 `--ink`，两种主题都只有 1.00:1。
 
@@ -133,7 +134,7 @@ ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑�
 ## 检查这个包
 
 ```sh
-python evals/harness_check.py   # 16 项，全过退出码 0
+python evals/harness_check.py   # 17 项，全过退出码 0
 ```
 
 需要 Python 3。装了 Chrome 会多跑一段真实浏览器测量；没有就跳过并注明。

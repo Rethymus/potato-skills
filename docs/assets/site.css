@@ -1279,6 +1279,84 @@ ul.plain li::before {
 .tabout[open] > summary::before { content: "▾"; }
 .tabout > .callout { margin-block-start: var(--sp-3); }
 
+/* ── 演讲与访谈页 ─────────────────────────────────────────────────────
+   一场一个 details，节点是场内的 article；prompt 再折一层。
+   容器用 grid 排，节奏门禁只量块流，不会把卡片里的 gap 当 0。 */
+.talklist { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-4); }
+.talk {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-1);
+  padding: var(--sp-3) var(--sp-4);
+}
+.talk > summary {
+  position: relative;
+  display: grid;
+  gap: .3em;
+  padding-left: 1.15em;
+  list-style: none;
+  cursor: pointer;
+}
+.talk > summary::-webkit-details-marker { display: none; }
+.talk > summary::before {
+  content: "+";
+  position: absolute;
+  left: 0; top: 0;
+  font: 500 15px/1.4 ui-monospace, "JetBrains Mono", monospace;
+  color: var(--faint);
+}
+.talk[open] > summary::before { content: "−"; }
+.talk > summary:hover .tktitle { text-decoration: underline; text-underline-offset: 3px; }
+.tkline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .9em; }
+.tkdate {
+  font: 500 11.5px/1.6 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+.tkkind {
+  font: 500 11px/1 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.tkven { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.tktitle { font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; color: var(--ink); }
+.talk-body { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-3); }
+.tksum { font-size: 14.5px; line-height: 1.75; color: var(--ink-2); max-width: 68ch; }
+.tklinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4em 1em; }
+.tklinks .tlink { font-size: 12.5px; }
+.tksrc { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.tnode {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--line-2);
+}
+.tnode-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4em var(--sp-2); }
+.tkstamp {
+  flex: none;
+  font: 500 11.5px/1.6 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+.tnode-head h4 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.tknote { font-size: 14px; line-height: 1.75; color: var(--ink-2); max-width: 68ch; }
+.tkcore { font-size: 13.5px; line-height: 1.65; color: var(--ink); max-width: 68ch; }
+.tkcore b {
+  margin-right: .65em;
+  font: 500 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+@media (max-width: 720px) {
+  .talk { padding: var(--sp-2) var(--sp-3); }
+  .tktitle { font-size: 17px; }
+  .talk-body { gap: var(--sp-2); margin-block-start: var(--sp-2); }
+  .tnode { padding-top: var(--sp-2); }
+  .tnode-head h4 { font-size: 15px; }
+  .tknote, .tksum { font-size: 13.5px; }
+}
+
 /* 手机端：月份默认不自动展开（app.js 只在 ≥721px 时展开最新月）。
    卡片再压一档，两枚折叠的行高收紧——目标是首屏只有四个月份行。 */
 @media (max-width: 720px) {

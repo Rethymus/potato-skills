@@ -6,7 +6,7 @@
 
 - 一手来源：`_research/cursor-plugins/pstack`，稀疏克隆，对应 pstack v0.15.51（2026-12-04 后无新提交，2026-12-14 复核）。
 - 计数：`skills/` 下 60 个目录；其中 `principle-*` 24 个、验证设施 4 个、Bot UI 1 个、安装器 1 个，剩下的才是读者能直接用的技能。
-- 站内对应：`docs/prompts.html`（17 组：15 + 2 补遗）、`docs/playbooks.html`（12 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
+- 站内对应：`docs/prompts.html`（18 组：15 + 3 补遗）、`docs/playbooks.html`（12 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
 
 **这张表在第一版只数了一层，这是它最大的缺陷。**她写的东西分三层，第一版只数了最底下那层：
 

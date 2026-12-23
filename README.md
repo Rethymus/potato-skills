@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.4-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.16.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -17,11 +17,12 @@ A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.
 | `SKILL.md` | Entry point: when to load it, six invariants, routing table |
 | `PRINCIPLES.md` | 18 principles, each with a trigger, a rule, and a self-check question |
 | `playbooks/` | 12 scenarios: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring |
-| `prompts/` | 17 groups of copyable prompts (English originals with Chinese notes), plus a text-debt procedure and a de-slop checklist |
+| `prompts/` | 18 groups of copyable prompts (English originals with Chinese notes), plus a text-debt procedure and a de-slop checklist |
 | `glossary/` | The 12 terms she listed, plus terms that come up often in engineering |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` mode: order of judgment, four axioms, three echoes |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | Her public updates; where each of the 60 skills and 22 playbooks landed; which pstack version this pack was checked against |
-| `evals/` | 16 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules |
+| `talks/` · `docs/talks.html` | Six public talks, podcasts and interviews: timestamped note nodes with a core view and a copyable prompt each |
+| `evals/` | 17 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules, talks page sync |
 | `docs/` · `DESIGN.md` | Site source (hand-written HTML / CSS / JS) and design notes |
 
 ## Install
@@ -124,7 +125,7 @@ Delivery (pull requests, commits, technical docs), pixel-level UI parity, schedu
 
 Hand-written pages drift from the Markdown, so the structural check compares them item by item: version in every footer, every principle heading, every playbook name, every prompt group, every internal link. Break one and CI fails.
 
-On the prompts page a stage index sits on the left. The 17 groups follow the six stages she uses (understand, design, build, verify, overnight, principles), with two more appended at the end. Hover or keyboard-focus an item and three lines unfold: the pain, when to use it, what the original sentence says. Touch screens have no hover, so those lines stay open.
+On the prompts page a stage index sits on the left. The 18 groups follow the six stages she uses (understand, design, build, verify, overnight, principles), with three more appended at the end. Hover or keyboard-focus an item and three lines unfold: the pain, when to use it, what the original sentence says. Touch screens have no hover, so those lines stay open.
 
 Colour is computed in two layers, 48 foreground/background pairs, all passing WCAG AA: 36 token pairs and 12 interaction states. The second layer exists because the first cannot see a combination nobody declared. The hovered item in the nav was `--ink` on `--ink`, 1.00:1 in both themes.
 
@@ -133,7 +134,7 @@ Why the layout looks the way it does is in [DESIGN.md](DESIGN.md).
 ## Check the pack
 
 ```sh
-python evals/harness_check.py   # 16 checks, exit code 0 when all pass
+python evals/harness_check.py   # 17 checks, exit code 0 when all pass
 ```
 
 Needs Python 3. If Chrome is present it also measures real layout; without Chrome that part is skipped and says so.
