@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.16.1-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -105,7 +105,7 @@ The order of judgment and the four axioms are in `PERSONA.md`. The full contract
 
 ## Measured results
 
-Numbers come from `evals/scorecard.md`. All runs used one model family, one 200-line Python module, three known defects.
+Numbers come from `evals/scorecard.md` and were run on the 2026-12-09 first version (20 files / 90KB). Not re-run since: read them as history, not as current evidence. All runs used one model family, one 200-line Python module, three known defects.
 
 | Test | Runs | Result |
 |---|---|---|

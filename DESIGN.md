@@ -203,6 +203,10 @@ python evals/autopilot.py             # 改包分级：申报、证据位、结�
 python evals/harness_check.py          # 十七项门禁，含站点与源文件同步
 ```
 
+快照与她的克隆不进公开仓库，默认按包外三层的 `_research/` 找。仓库装在 `~/.agents/skills/potato`
+这类不在 workspace 里的位置时，用 `POTATO_RESEARCH_DIR` 指向 workspace 的 `_research`：
+不设的话 `track.py` 的逐字段与 `drift.py` 的 B 段会 SKIP 并写明没检查。
+
 **时间流那一页用卡片，不用长文**：每条一张 `.tcard`——中文直译在顶上（17.5px），
 日期与「查看原帖」同一行两端对齐，下面两枚折叠：`原文与语境`（英文短引 + 语境 + 她说的 / 我提炼的）、
 `可直接复制`（弱化成文字链接，不再做第二枚药丸）。桌面双列、窄屏单列；

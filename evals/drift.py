@@ -32,8 +32,9 @@ PLAYBOOKS = os.path.join(ROOT, "PLAYBOOKS.md")
 PRINCIPLES = os.path.join(ROOT, "PRINCIPLES.md")
 # 她的 clone 在包外三层（workspace 的 _research/cursor-plugins）。
 # PSTACK_CLONE 只给反向验证用：临时克隆一份、塞一个假技能，证明门禁会红。
-CLONE = os.environ.get("PSTACK_CLONE") or os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "_research", "cursor-plugins")
+RESEARCH = os.environ.get("POTATO_RESEARCH_DIR") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "_research")
+CLONE = os.environ.get("PSTACK_CLONE") or os.path.join(RESEARCH, "cursor-plugins")
 PS = os.path.join(CLONE, "pstack")
 
 FACILITY = ("create-", "maintain-", "make-", "setup-")

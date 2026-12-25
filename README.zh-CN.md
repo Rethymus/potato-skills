@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.16.1-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -105,7 +105,7 @@ ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑�
 
 ## 实测结果
 
-数字来自 `evals/scorecard.md`。全部只用一个模型家族、一个 200 行的 Python 模块、三个已知缺陷。
+数字来自 `evals/scorecard.md`，跑在 2026-12-09 的初版（20 文件 / 90KB）上；之后没重跑，当历史记录看，不是现行指标。全部只用一个模型家族、一个 200 行的 Python 模块、三个已知缺陷。
 
 | 测试 | 次数 | 结果 |
 |---|---|---|

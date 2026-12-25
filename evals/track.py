@@ -8,6 +8,11 @@
     3. quote ≤3 行、≤280 字符（短引不是搬运）
     4. `mine` 不许出现「她说 / 她认为 / 她主张 / 她指出」——那是 said 的活，混写就分不清哪句是她的
     5. 页面 `docs/tracked.html` 必须逐条出现编号与 quote 原文：改一处两边都得改
+  C 新鲜度（公开可见）
+    7. tracked/status.json 必须有 last_scanned / entries / newest_entry；entries 等于条目数、
+       newest_entry 等于最新 date；last_scanned 距今天超过 7 天算红（流水线停了要露出来）
+    8. docs/tracked.html 必须带 data-lastscan="YYYY-MM-DD" 且与 status.json 一致——
+       读者能一眼分出「她没更新」还是「扫描停了」
   B 逐字（本机有快照时）
     6. quote 去空白后必须是快照文本的子串；快照缺文件算红
     本地没有 `_research/` 时这一段 SKIP（CI 就是这样），并在输出里说明——
@@ -15,7 +20,9 @@
 
 退出码 0 = 符合，1 = 有一条不符。
 """
+import datetime
 import html
+import json
 import os
 import re
 import sys
@@ -24,8 +31,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "tracked", "entries.md")
 PAGE = os.path.join(ROOT, "docs", "tracked.html")
-# 快照不进公开仓库：目录在包外三层（workspace 的 _research/tracked）
-SNAPSHOT_ROOT = os.path.join(
+# 快照不进公开仓库：目录在 workspace 的 _research/tracked。
+# 默认取包外三层的 _research；仓库装在别处（如 ~/.agents/skills/potato）时用
+# 环境变量 POTATO_RESEARCH_DIR 指到 workspace 的 _research（见 DESIGN.md）。
+SNAPSHOT_ROOT = os.environ.get("POTATO_RESEARCH_DIR") or os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "_research")
 
 FIELDS = ("date", "source", "quote", "zh", "ctx", "snapshot", "link",
@@ -133,6 +142,56 @@ def check_page(entries, verbose):
     return bad
 
 
+STALE_DAYS = 7
+STATUS = os.path.join(ROOT, "tracked", "status.json")
+
+
+def check_status(entries, verbose):
+    """C 新鲜度：状态文件 + 页面上的最近扫描日期。"""
+    bad = []
+    if not os.path.exists(STATUS):
+        return ["缺 tracked/status.json——读者分不出「没更新」还是「扫描停了」"]
+    try:
+        st = json.load(open(STATUS, encoding="utf-8"))
+    except Exception as e:
+        return [f"tracked/status.json 不是合法 JSON：{e}"]
+    for k in ("last_scanned", "entries", "newest_entry"):
+        if k not in st:
+            bad.append(f"status.json 缺字段 {k}")
+    if bad:
+        return bad
+    for k in ("last_scanned", "newest_entry"):
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(st[k])):
+            bad.append(f"status.json 的 {k}={st[k]!r} 不是 YYYY-MM-DD")
+    if str(st.get("entries")) != str(len(entries)):
+        bad.append(f"status.json entries={st.get('entries')}，条目源有 {len(entries)} 条")
+    newest = max((e["fields"].get("date", "") for e in entries), default="")
+    if st.get("newest_entry") != newest:
+        bad.append(f"status.json newest_entry={st.get('newest_entry')}，条目源最新是 {newest}")
+    try:
+        last = datetime.date.fromisoformat(str(st["last_scanned"]))
+        age = (datetime.date.today() - last).days
+        if age < 0:
+            bad.append(f"status.json last_scanned={last} 在未来")
+        elif age > STALE_DAYS:
+            bad.append(f"status.json last_scanned={last}，距今 {age} 天（>{STALE_DAYS}）——扫描流水线可能停了")
+    except ValueError:
+        bad.append(f"status.json last_scanned 不是日期：{st.get('last_scanned')!r}")
+    # 页面必须把最近扫描日期露出来
+    if os.path.exists(PAGE):
+        raw = open(PAGE, encoding="utf-8").read()
+        m = re.search(r'data-lastscan="(\d{4}-\d{2}-\d{2})"', raw)
+        if not m:
+            bad.append("docs/tracked.html 缺 data-lastscan（读者看不到最近扫描时间）")
+        elif m.group(1) != st["last_scanned"]:
+            bad.append(f"页面 data-lastscan={m.group(1)} 与 status.json 的 {st['last_scanned']} 不一致")
+        if st["last_scanned"] not in raw:
+            bad.append(f"页面没有显示最近扫描日期 {st['last_scanned']}")
+    if verbose:
+        print(f"  C 新鲜度：last_scanned={st['last_scanned']} · entries={st['entries']} · newest={st['newest_entry']}")
+    return bad
+
+
 def check_verbatim(entries, verbose):
     if not os.path.isdir(SNAPSHOT_ROOT):
         print("\nB 逐字：SKIP（本机没有 _research/ 快照目录）。CI 走这条，"
@@ -166,6 +225,7 @@ def main(argv):
     print(f"A 结构：{len(entries)} 条")
     bad = check_structure(entries, verbose)
     bad += check_page(entries, verbose)
+    bad += check_status(entries, verbose)
     for b in bad:
         print(f"  - {b}")
 

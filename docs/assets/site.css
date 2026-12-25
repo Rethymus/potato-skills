@@ -1171,6 +1171,11 @@ ul.plain li::before {
   margin-bottom: var(--sp-3);
 }
 .tlhint { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.tlstamp {
+  font: 500 11.5px/1.7 ui-monospace, "JetBrains Mono", monospace;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
 .tmonth { border-top: 1px solid var(--line); padding: var(--sp-3) 0 var(--sp-2); }
 .tmonth > summary,
 .tsrc > summary,

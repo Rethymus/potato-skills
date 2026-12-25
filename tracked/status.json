@@ -1,0 +1,8 @@
+{
+  "last_scanned": "2026-12-25",
+  "cadence": "daily",
+  "entries": 13,
+  "newest_entry": "2026-12-16",
+  "sources": ["x", "github", "pstack"],
+  "note": "每天 09:10 扫描；连续 4 周没有改变做法的内容自动降为每周一。每次扫描同步本文件、docs/tracked.html 与页脚版本。"
+}

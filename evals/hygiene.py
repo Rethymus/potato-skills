@@ -50,6 +50,11 @@ def listed_files(root):
 def scan(root):
     """返回问题清单。root 由调用方传入而不是 chdir，探针才能在临时仓库里复用它。"""
     bad = []
+    # 工作区的 .workbuddy/ 是运维内部状态（每日扫描记忆、流水账引用），不进公开仓库。
+    # 2026-12-26 发现过两份被 tracked：automation memory 与一份每日日志。
+    for f in sorted(git_names(root, ["ls-files", "-z"])):
+        if f == ".workbuddy" or f.startswith(".workbuddy/"):
+            bad.append(f"private workspace state is tracked: {f}")
     for f in listed_files(root):
         if any(ord(c) > 127 for c in f):
             bad.append(f"non-ASCII filename: {f}")
