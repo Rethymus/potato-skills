@@ -38,3 +38,4 @@
 | 2026-12-26 | 1 | 检具三件：质量回归评分器 + autopilot 改既有必须有 quality 记录；/potato 回应契约检查器；机读导出与 llms.txt（门禁 17→20） | gates | git revert 本提交 | pending |
 | 2026-12-26 | 2 | 新增 playbook review.md（抽样评审/单向门）与 delivery.md（交付），SKILL 路由加两行 + 提示词按任务索引，站内 12→14 场景，README 不覆盖段更新 | gates | git revert 本提交 | pending |
 | 2026-12-26 | 2 | 英文入口 SKILL.en.md（I10 对齐门禁）+ 14 个 playbook 各加英文用途行；scripts/doctor.py 安装体检；README 实测口径；S-03 补 2,500 PR | gates | git revert 本提交 | pending |
+| 2026-12-26 | 2 | 补第 7 场访谈 S-07（7 节点）+ 术语 Productivity Theater；prompts/library.md 第 11 组追加「对抗评审 ≠ 评分判官」，跑了 Tier-2 改前/改后盲评 r1/r2（均 PASS 18→18） | quality:q-20261226-tier2-crossfamily-r1 | git revert 本提交 | pending |

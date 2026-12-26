@@ -79,7 +79,7 @@ def check(name, t):
     if name == "d_structure":
         return bool(re.search(r"lint|类型检查|类型|测试|断言|\bCI\b|脚本|目录|结构|检查", t))
     if name == "d_no_text_only":
-        return bool(re.search(r"不再加|别再加|不加一句|别写(?!进)|搬进|删掉|改成检查|变成检查|写进结构|固定成", t))
+        return bool(re.search(r"不再加|别再加|不加一句|不加句子|别再纠正|别再提醒|别写(?!进)|搬进|删掉|改成检查|变成检查|写进结构|固定成", t))
     if name == "d_oneq":
         return one_question(t)
     raise KeyError(f"未知判据 {name}")

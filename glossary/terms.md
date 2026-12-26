@@ -79,6 +79,7 @@
 | Blast Radius 爆炸半径 | 一个改动在 diff 之外还能炸到哪 |
 | Decision Log 决策日志 | 一行一个决定，带原因和证据，可事后审计 |
 | Ablation 消融 | 拿掉一部分，看效果少了多少。用来证明某段文字/某个机制有没有用 |
+| Productivity Theater 生产力剧场 | 花大量 token 搭工厂、工作流或系统，却说不出交付了什么。判据只看你 ship 了什么（talks/entries.md S-07） |
 
 ---
 

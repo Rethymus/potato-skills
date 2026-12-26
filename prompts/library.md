@@ -416,6 +416,8 @@ Report each finding with a title, the exact command, the output it printed, and 
 
 所以第 11 组的正确用法是：**审"这条改动有没有坏"，不审"这个产品该长什么样"**。后者没有可跑的判据，只会产出漂亮的分歧。
 
+**别把「对抗评审」和「评分判官」混为一谈**：她退掉的只是让不同模型的 agent 互审一个改动的好坏；到了给技能打分，PStack 的 eval playbook 仍会找另一个模型家族的判官交叉判分（`talks/entries.md` S-07 26:32），因为模型会偏向自家输出。前者评的是没有 rubric 的主观方向，后者对着固定任务与判据打分，两件事的判据不同。
+
 ### 12 队列，而不是当场就修
 
 一手出处：Matt Pocock 直播逐字稿（2026-10），她讲自己的日常例程。

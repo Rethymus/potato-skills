@@ -1,9 +1,17 @@
 {
-  "last_scanned": "2026-12-25",
+  "last_scanned": "2026-12-26",
   "cadence": "daily",
   "entries": 13,
   "newest_entry": "2026-12-16",
-  "sources": ["x", "github", "pstack"],
-  "source_status": {"x": "ok", "github": "ok", "pstack": "ok"},
+  "sources": [
+    "x",
+    "github",
+    "pstack"
+  ],
+  "source_status": {
+    "x": "ok",
+    "github": "ok",
+    "pstack": "ok"
+  },
   "note": "每天 09:10 扫描；每个源单独记 ok/fail，抓取失败不再和「这周没新内容」混在一起；连续 4 周没有改变做法的内容自动降为每周一。每次扫描同步本文件、docs/tracked.html 与页脚版本。"
 }
