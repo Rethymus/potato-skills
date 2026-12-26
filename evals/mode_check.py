@@ -101,7 +101,7 @@ def check_b(t):
         if label_pair(t, lab) is None:
             fail.append(f"b_four: 缺标签「{lab}：」")
     ev = label_pair(t, "依据") or ""
-    if ev and not re.search(r"跑过|跑了|读过|读了|猜|未跑|未读|没跑|没读|实测", ev):
+    if ev and not re.search(r"跑过|跑了|读过|读了|推断|推测|猜|未跑|未读|没跑|没读|实测", ev):
         fail.append("b_evidence: 「依据」没标证据级别（跑了/读了/猜的）")
     q = n_questions(t)
     if q > 1:

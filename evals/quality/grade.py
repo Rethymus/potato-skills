@@ -69,7 +69,7 @@ def check(name, t):
     if name == "b_evidence":
         m = re.search(r"依据\s*[：:]\s*(.+)", t)
         line = m.group(1) if m else ""
-        return bool(re.search(r"跑了|跑过|读了|读过|猜|未跑|未读|没跑|没读|实测", line))
+        return bool(re.search(r"跑了|跑过|读了|读过|推断|推测|猜|未跑|未读|没跑|没读|实测", line))
     if name == "b_oneq":
         return one_question(t)
     if name == "c_three":
