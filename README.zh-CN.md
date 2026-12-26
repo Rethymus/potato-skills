@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.17.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -16,13 +16,13 @@
 |---|---|
 | `SKILL.md` | 入口：何时加载、六条不变量、路由表 |
 | `PRINCIPLES.md` | 18 条原则，每条带触发时机、规则、一个自检问题 |
-| `playbooks/` | 12 个场景：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能 |
+| `playbooks/` | 14 个场景：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能、抽样评审、交付（PR/commit/文档） |
 | `prompts/` | 18 组可复制的提示词（英文原句 + 中文说明），另有文本清债流程与去 AI 味清单 |
 | `glossary/` | 她列过的 12 个词，外加工程里的高频词 |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` 模式：判断顺序、四条公理、三种回声 |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | 追踪她的公开更新；60 个技能、22 条 playbook 各自落在哪；对账到 pstack 哪一版 |
 | `talks/` · `docs/talks.html` | 六场公开演讲、播客与访谈：逐场拆成带时间戳的节点，配解读、核心观点与可复用 prompt |
-| `evals/` | 17 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则、演讲页同步 |
+| `evals/` | 20 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则、演讲页同步、质量回归与 `/potato` 契约自检、机读导出 |
 | `docs/` · `DESIGN.md` | 站点源码（手写 HTML / CSS / JS）与设计说明 |
 
 ## 安装
@@ -117,7 +117,7 @@ ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑�
 
 ## 不覆盖什么
 
-交付环节（PR、commit、技术文档）、前端像素级还原、多个 agent 的排班。负载、堆、调用链取证的流程也没有。这些缺口写在 `SKILL.md` 的「失效条件」里，不靠暗示全都能干。
+前端像素级还原、多个 agent 的排班没有完整流程；`review.md` 与 `delivery.md` 只给抽样评审与交付的流程，不含回滚脚本与 PR 模板。负载、堆、调用链取证的流程也没有。这些缺口写在 `SKILL.md` 的「失效条件」里，不靠暗示全都能干。
 
 ## 站点
 
@@ -134,7 +134,7 @@ ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑�
 ## 检查这个包
 
 ```sh
-python evals/harness_check.py   # 17 项，全过退出码 0
+python evals/harness_check.py   # 20 项，全过退出码 0
 ```
 
 需要 Python 3。装了 Chrome 会多跑一段真实浏览器测量；没有就跳过并注明。
@@ -147,12 +147,15 @@ python evals/harness_check.py   # 17 项，全过退出码 0
 - **配色 48 对、间距实测。** 秤先称准再去量；节奏检查在真浏览器里量相邻元素的空隙，出现 0 间隙、或非标题对不足 0.6 行就红。
 - **14 条历史压力规则。** 先让 8 个旧 bug 逐个复活，再拿随机与极端输入撞修复和门禁本身。
 - **三份后加的账。** 追踪条目的短引逐字对快照；pstack 基线、技能与 playbook 分类是否完整；每次改包有没有申报档位与证据位。
+- **改包的质量回归。** 第 2 档改既有受保护内容（删/改非空行）时，必须附 `quality:<run-id>` 盲评记录且 verdict=pass；只写 `gates` 会红。评分器自检好样本全过、坏样本降分。
+- **`/potato` 回应契约。** 读一份真实回应判它是 A/B/C 哪种回声并验契约：六节、英文 prompt 12–180 词且含 Acceptance、B 四标签带证据级别、C 三行、整段 ≤1 问号。只锁说明书文本的那种检查不再算数。
+- **机读导出。** `docs/data/{prompts,talks,tracked}.json` 与 `docs/llms.txt` 必须与三份源一致；每个提示词/节点/条目有稳定 id，改源不重新导出就红。
 
 同样的检查在每次 push 和每次 PR 时由 GitHub Actions 跑，见 `.github/workflows/check.yml`。永远绿的探针分不清修好还是修坏；CI 第一次接通时就是这个状态，第 1 项为它而设。
 
 ## 来源与改编
 
-规则和大部分提示词来自她的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)（MIT）。这一版保留 24 条原则（18 条放主文件，6 条并进用到它的 playbook），把 22 条 playbook 压成 12 个场景，去掉只在她那套 Cursor 设施里成立的东西：worktree、云端 agent 调度、control-ui、模型 slug、斜杠命令循环。
+规则和大部分提示词来自她的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)（MIT）。这一版保留 24 条原则（18 条放主文件，6 条并进用到它的 playbook），把 22 条 playbook 压成 14 个场景（12 个承自她，2 个从演讲页补的评审与交付），去掉只在她那套 Cursor 设施里成立的东西：worktree、云端 agent 调度、control-ui、模型 slug、斜杠命令循环。
 
 pstack 之外还从她公开的帖子、回复和仓库里补了三样：许愿式提示词、用词杠杆、非技术人的自动化四要素。每一条的出处都在 [sources.md](sources.md)。
 

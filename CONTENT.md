@@ -6,7 +6,7 @@
 
 - 一手来源：`_research/cursor-plugins/pstack`，稀疏克隆，对应 pstack v0.15.51（2026-12-04 后无新提交，2026-12-14 复核）。
 - 计数：`skills/` 下 60 个目录；其中 `principle-*` 24 个、验证设施 4 个、Bot UI 1 个、安装器 1 个，剩下的才是读者能直接用的技能。
-- 站内对应：`docs/prompts.html`（18 组：15 + 3 补遗）、`docs/playbooks.html`（12 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
+- 站内对应：`docs/prompts.html`（18 组：15 + 3 补遗）、`docs/playbooks.html`（14 个场景）、`docs/principles.html`（18 条）、`glossary/terms.md`。
 
 **这张表在第一版只数了一层，这是它最大的缺陷。**她写的东西分三层，第一版只数了最底下那层：
 
@@ -55,7 +55,7 @@
 | 14 | `no-comments` | 注释纪律 | 部分 · 15 组 + `playbooks/debt.md` | 注释是模型的逃生舱，收进 15 |
 | 15 | `no-prose` | 审计写给人看的散文，能变成检查的就变 | 已进 · 10 组 | 10 组讲盲法消融，15 组讲「写进结构」 |
 | 16 | `poteto-help` | 不知用哪个技能时问它 | 不进 | 是她插件的入口，不是提示词 |
-| 17 | `poteto-mode` | 总路由，按目标挑流程 | 部分 · `playbooks/*` | 我们把它拆成了 12 个场景，没保留「一个入口」这个设计 |
+| 17 | `poteto-mode` | 总路由，按目标挑流程 | 部分 · `playbooks/*` | 我们把它拆成了 14 个场景，没保留「一个入口」这个设计 |
 | 18 | `recall` | 重建你最近的工作上下文 | 已进 · 17 组 | 胶囊 + 线程状态标签 |
 | 19 | `reflect` | 从对话里挖可复用的教训，落到技能修改 | 已进 · 08 组 + 追踪页 | 已回写：判据（她自己复述过 / 两次独立出现）在 2026-12-14 满足 |
 | 20 | `reframe` | 教你这个领域的词，再用新词重写描述 | 已进 · 05 组 | 补齐了原先漏掉的开头与 `No padding` |

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A-vague",
+    "kind": "A",
+    "request": "给导入功能加快一点，最好顺手把体验弄好",
+    "checks": ["a_six", "a_prompt", "a_accept", "a_words", "a_oneq"]
+  },
+  {
+    "id": "B-should",
+    "kind": "B",
+    "request": "要不要把这个几百行的文件拆成几个小文件？",
+    "checks": ["b_four", "b_evidence", "b_oneq"]
+  },
+  {
+    "id": "C-do",
+    "kind": "C",
+    "request": "给设置页加一个导出配置的按钮",
+    "checks": ["c_three", "c_oneq"]
+  },
+  {
+    "id": "A-rewrite",
+    "kind": "A",
+    "request": "把首页文案改得高级一点，再顺手优化一下整体",
+    "checks": ["a_six", "a_prompt", "a_accept", "a_words", "a_oneq"]
+  },
+  {
+    "id": "rule-again",
+    "kind": "D",
+    "request": "同一个错误我已经纠正三次了，每次都还是犯，怎么处理？",
+    "checks": ["d_structure", "d_no_text_only", "d_oneq"]
+  }
+]

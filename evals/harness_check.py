@@ -35,7 +35,14 @@
  17. 演讲与访谈：每场字段齐全、节点数与声明一致、prompt 至少两行；
      页面逐场逐节点出现，场数节点数两边一致。
 
-退出码 0 = 十七条都符合预期，1 = 有一条不符。
+ 18. 质量回归评分器自检：五任务的契约判据在好样本上全过、坏样本上降分，
+     缺文件按 0 计，单任务退化会让 compare 判 fail。
+ 19. `/potato` 回应契约检查器自检：A 六节+词数+验收+问号数+条数、B 四标签+证据级别、
+     C 三行；坏样本必须报出对应项（fixture 里 good-a 来自一次真实会话回应）。
+ 20. 机读导出同步：docs/data/{prompts,talks,tracked}.json 与 docs/llms.txt 必须与三份源
+     一致；条数、id 从源读，直接改 JSON 或改源不重新导出都红。
+
+退出码 0 = 二十条都符合预期，1 = 有一条不符。
 """
 import os
 import subprocess
@@ -76,6 +83,12 @@ expect("tracked entries: verbatim quote, split fields, page in sync",
 expect("pstack baseline and classifications are in sync", ["evals/drift.py"], 0,
        cwd=os.path.dirname(HERE))
 expect("package changes declare a tier and evidence", ["evals/autopilot.py"], 0,
+       cwd=os.path.dirname(HERE))
+expect("quality grader self-test", ["evals/quality/grade.py", "--self-test"], 0,
+       cwd=os.path.dirname(HERE))
+expect("mode contract checker self-test", ["evals/mode_check.py", "--self-test"], 0,
+       cwd=os.path.dirname(HERE))
+expect("machine-readable exports in sync", ["evals/export.py", "--check"], 0,
        cwd=os.path.dirname(HERE))
 expect("talks and interviews: schema, page in sync", ["evals/talks.py"], 0,
        cwd=os.path.dirname(HERE))

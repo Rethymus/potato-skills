@@ -1,12 +1,12 @@
-# playbook 覆盖矩阵：她 22 条流程，我们 12 个场景
+# playbook 覆盖矩阵：她 22 条流程，我们 14 个场景
 
 这张表补的是技能矩阵（`CONTENT.md`）缺的那一层。**技能回答「单个动作怎么做」，playbook 回答「一类任务按什么顺序做」**——后者才是读者真正会点开的东西。
 
 口径（可复查）：
 
 - 一手来源：`_research/cursor-plugins/pstack/skills/poteto-mode/playbooks/`，pstack `v0.15.51`，基线见 `pstack.lock.json`。
-- 计数：22 个 `.md`；本站对应 `playbooks/` 下 12 个场景文件。
-- **12 不是 22 的压缩版，是有意的改写版。** 她的 playbook 里绑着具体设施——Bot 的 PR 漏斗、多 worktree 调度、`gh` 两套 forge、模拟器与像素基线。这些在本包跑不起来，搬进来只会让 agent 去调不存在的东西（同 `sources.md` 第 74 行的删减口径）。
+- 计数：22 个 `.md`；本站 `playbooks/` 下 14 个场景文件：12 个承自这张表 + 2 个从演讲页补的（`review.md` 抽样评审、`delivery.md` 交付）。
+- **这 12 个不是 22 的压缩版，是有意的改写版；另 2 个不在 pstack 里，来自演讲页（S-03 / S-05）。** 她的 playbook 里绑着具体设施——Bot 的 PR 漏斗、多 worktree 调度、`gh` 两套 forge、模拟器与像素基线。这些在本包跑不起来，搬进来只会让 agent 去调不存在的东西（同 `sources.md` 第 74 行的删减口径）。
 
 | # | 她的 playbook | 一句话 | 本站落点 | 状态 |
 |---|---|---|---|---|

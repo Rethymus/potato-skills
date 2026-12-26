@@ -12,7 +12,7 @@
 
 ## 1. 这是什么，不是什么
 
-**是**一本手册的阅读界面：18 条原则、12 个场景、9 组提示词、一份证据。读者来是为了读完、
+**是**一本手册的阅读界面：18 条原则、14 个场景、18 组提示词、一份证据。读者来是为了读完、
 查得到、抄得走。
 
 **不是**前端作品集。所以：没有材质实验台、没有动效台账页、没有固定角落里的小角色、
@@ -200,7 +200,10 @@ python evals/rhythm.py -v             # 每页相邻元素实算，最紧的十�
 python evals/track.py -v              # 时间流：短引逐字、两栏不串味、页面与条目源同条
 python evals/drift.py                 # pstack 漂移
 python evals/autopilot.py             # 改包分级：申报、证据位、结构变更只走草稿：基线版本/清单/分类完整性（有 clone 才比对它的版本与 tree）
-python evals/harness_check.py          # 十七项门禁，含站点与源文件同步
+python evals/quality/grade.py --self-test   # 质量回归评分器自检（五任务 A/B 契约）
+python evals/mode_check.py --self-test      # /potato 回应契约检查器自检
+python evals/export.py --check              # 机读导出与三份源同步
+python evals/harness_check.py          # 二十项门禁，含站点与源文件同步
 ```
 
 快照与她的克隆不进公开仓库，默认按包外三层的 `_research/` 找。仓库装在 `~/.agents/skills/potato`

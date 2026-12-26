@@ -1,0 +1,366 @@
+{
+ "source": "prompts/library.md",
+ "groups": 18,
+ "prompt_count": 36,
+ "items": [
+  {
+   "id": "G-01",
+   "group": 1,
+   "stage": "阶段一 理解",
+   "title": "复述对齐",
+   "prompts": [
+    {
+     "id": "P-01-01",
+     "index": 1,
+     "lang": "en",
+     "text": "restate in your own words what you think my goals are and what the problem i'm trying to solve is"
+    }
+   ]
+  },
+  {
+   "id": "G-02",
+   "group": 2,
+   "stage": "阶段一 理解",
+   "title": "理解三件套：`/how` `/why` `/teach`",
+   "prompts": [
+    {
+     "id": "P-02-01",
+     "index": 1,
+     "lang": "en",
+     "text": "/how do we dedupe notifications? is there an n+1 when we look up subscribers?\n\n/why was the retry limit set to five? does the reason still hold?\n\n/teach me how this PR changes retries. convince me it fixes the cause and not the symptom."
+    }
+   ]
+  },
+  {
+   "id": "G-03",
+   "group": 3,
+   "stage": "阶段二 设计",
+   "title": "别拿第一个设计开工（`/architect` `/arena` 原型）",
+   "prompts": [
+    {
+     "id": "P-03-01",
+     "index": 1,
+     "lang": "en",
+     "text": "/architect design the import pipeline before writing any code.\ni care most about how callers use it.\n\n/arena take my prompt to the arena verbatim.\ni want to compare their proposals with yours.\n\n/poteto-mode prototype a few options for the new dropdown menu.\ntake screenshots or videos for me to compare."
+    },
+    {
+     "id": "P-03-02",
+     "index": 2,
+     "lang": "en",
+     "text": "/arena this, 5 candidates. the cache key format is expensive to change later."
+    },
+    {
+     "id": "P-03-03",
+     "index": 3,
+     "lang": "en",
+     "text": "/poteto-mode embrace the slop: list the 10 most common ways people design [X] and ignore all of them.\nbuild 5 rough throwaway prototypes, far from those defaults and from each other, behind one switcher."
+    }
+   ]
+  },
+  {
+   "id": "G-04",
+   "group": 4,
+   "stage": "阶段二 设计",
+   "title": "加深而不加量（`/sharpen`）",
+   "prompts": [
+    {
+     "id": "P-04-01",
+     "index": 1,
+     "lang": "en",
+     "text": "I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:\n\n1. Say what a top professional in this field would do here that I'm not asking for.\n2. Name the rawest material they would start from instead of what has already been digested for me.\n3. Name the specific methods and tools they would use.\n4. Say what, other than you or me, would show the result is right.\n\nThen rewrite my prompt to ask for exactly that.\n\nHave the rewritten prompt ask the agent to prototype any choice an experiment\ncan settle and recommend an option based on what it observed. Leave product or\npreference choices that no experiment can settle for me to make."
+    },
+    {
+     "id": "P-04-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "我要的是这个任务更深，不是更大。改写之前先做四件事：\n1. 这个领域顶尖的人在这里会做什么，而我没要求？\n2. 他会从什么最原始的材料开始，而不是从已经嚼过的二手材料？\n3. 他会用哪些具体方法和工具？\n4. 除了你和我，还有什么能证明结果是对的？\n\n然后按这些把我的提示词重写一遍。\n\n重写后的提示词，要要求执行方把「靠一次实验能分出胜负」的选择做成原型，\n按观察到的结果推荐一个；把「实验分不出、只能靠偏好」的选择留给我拍板。"
+    }
+   ]
+  },
+  {
+   "id": "G-05",
+   "group": 5,
+   "stage": "阶段二 设计",
+   "title": "换词（`/reframe`）",
+   "prompts": [
+    {
+     "id": "P-05-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Teach me the expert words for what I'm building. Start from my own files and description, not a summary.\n\nIf my description could name more than one problem, first list the two or three\nproblems it could be, each with the one term that names it and the sign that\nwould tell it apart from the others. Then teach the words for the most likely one\nand say why you picked it.\n\n1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each: the word, its meaning in one plain sentence, which part of my description it names, one real project or paper that uses it that way (with a link), and what it lets me ask an agent for.\n2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.\n3. Name what I didn't mention but should care about.\n4. Rewrite my description with the new words.\n\nOpen every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding."
+    }
+   ]
+  },
+  {
+   "id": "G-06",
+   "group": 6,
+   "stage": "阶段三 构建",
+   "title": "许愿式：四条「妄想」指令",
+   "prompts": [
+    {
+     "id": "P-06-01",
+     "index": 1,
+     "lang": "en",
+     "text": "your prompts should feel a little delusional\n• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples"
+    },
+    {
+     "id": "P-06-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "你的提示词应该显得有点妄想。\n• 把这段代码提速 100 倍\n• 在不破坏任何功能的前提下删掉一半代码\n• 把我们修过的每个 bug 都变成属性测试\n• 找出所有隐含不变量，形式化证明或给出反例"
+    }
+   ]
+  },
+  {
+   "id": "G-07",
+   "group": 7,
+   "stage": "阶段三 构建",
+   "title": "先让机器能看见，再谈改",
+   "prompts": [
+    {
+     "id": "P-07-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Before you change anything: tell me how you will prove this worked.\nBuild that check first, then make the change.\n\nRun the app. Exercise this path the way a real user would: type into it,\nclick through it, switch away and back. Paste the trace, the screenshot,\nor the video you got — not a description of what you expect to see.\n\nUse `pnpm verify:<area>`. Do not write a new driver script."
+    },
+    {
+     "id": "P-07-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "改之前先说清楚：你打算怎么证明这次改动生效。\n先把这条检查建起来，再动代码。\n\n把应用跑起来，像真实用户那样走这条路径：输入、点击、切走再切回。\n把你拿到的 trace、截图或视频贴上来——不要描述你预期会看到什么。\n\n用 `pnpm verify:<area>`，不要新写一套驱动脚本。"
+    }
+   ]
+  },
+  {
+   "id": "G-08",
+   "group": 8,
+   "stage": "阶段三 构建",
+   "title": "让失败无处可躲：把 bug 变成不会重演的形状",
+   "prompts": [
+    {
+     "id": "P-08-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Take every bug we've fixed in the last six months and turn each one into a test\nthat would have caught it. For any that can't be tested, say why.\n\nThen tell me which of these tests would still pass if we deleted the fix."
+    },
+    {
+     "id": "P-08-02",
+     "index": 2,
+     "lang": "en",
+     "text": "Run this at the end of a session, or after Claude makes a mistake and you correct it."
+    },
+    {
+     "id": "P-08-03",
+     "index": 3,
+     "lang": "zh",
+     "text": "1) 我说的原话（错在哪）\n2) 你当时的做法\n3) 正确做法，一句话，祈使句\n4) 什么情况下这条不适用"
+    }
+   ]
+  },
+  {
+   "id": "G-09",
+   "group": 9,
+   "stage": "阶段四 验证",
+   "title": "实证作弊码",
+   "prompts": [
+    {
+     "id": "P-09-01",
+     "index": 1,
+     "lang": "en",
+     "text": "it's kind of a cheat code to sprinkle in \"empirical(ly)\" into your prompts\n• be empirical\n• prove empirically"
+    },
+    {
+     "id": "P-09-02",
+     "index": 2,
+     "lang": "en",
+     "text": "be empirical. run the benchmark, paste the before and after, and tell me what limits the number."
+    },
+    {
+     "id": "P-09-03",
+     "index": 3,
+     "lang": "zh",
+     "text": "用实证。跑基准，贴前后数字，并说明是什么限制了这个数字。"
+    }
+   ]
+  },
+  {
+   "id": "G-10",
+   "group": 10,
+   "stage": "阶段四 验证",
+   "title": "审计 agent 面向的文本（盲法消融）",
+   "prompts": [
+    {
+     "id": "P-10-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded."
+    },
+    {
+     "id": "P-10-02",
+     "index": 2,
+     "lang": "en",
+     "text": "No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`,\n`candidate`, or `arena` in any directory, file, or prompt the candidate sees.\nThe candidate prompt looks like an organic user request. State the goal, not the meta.\nDon't ask the candidate to list which skills, principles, or files they applied.\nSanitize directory and slug names. Use project-shaped names a user might pick.\nDon't tell the candidate other candidates exist.\nThe judge sees outputs by sanitized label only, never by model name.\nComparing two variants: swap A/B order across two passes (count order flips as ties),\nand check whether winners are simply longer."
+    }
+   ]
+  },
+  {
+   "id": "G-11",
+   "group": 11,
+   "stage": "阶段四 验证",
+   "title": "对抗审查（`/interrogate`）",
+   "prompts": [
+    {
+     "id": "P-11-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Break this change. Prove each finding with a run against the real code: a failing test, a repro script, or command output that shows the wrong behavior. Keep repros in your own worktree.\n\nReport each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. No findings is a valid result."
+    },
+    {
+     "id": "P-11-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "来破坏这个改动。每个发现都要用真实代码跑出来证明：失败的测试、复现脚本、或者显示错误行为的命令输出。\n每条发现给：标题、确切命令、它打印的输出、按意图应该有的输出。你没跑过的东西不要写。零发现是合法结果。"
+    }
+   ]
+  },
+  {
+   "id": "G-12",
+   "group": 12,
+   "stage": "阶段四 验证",
+   "title": "队列，而不是当场就修",
+   "prompts": [
+    {
+     "id": "P-12-01",
+     "index": 1,
+     "lang": "en",
+     "text": "You're going to find banned patterns. Do not fix them.\n\nAppend each finding to `docs/pattern-scan.md` with: the pattern, where it appears,\nand one line on what it looks like the agent was trying to do.\nEvery few days I'll read the file and decide what becomes a rule."
+    },
+    {
+     "id": "P-12-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "你会找到被禁的模式。先不要修。\n\n把每条发现追加到 `docs/pattern-scan.md`：模式是什么、出现在哪、\n一行说明 agent 当时想干什么。\n过几天我来读这份文件，决定哪些值得变成一条规则。"
+    }
+   ]
+  },
+  {
+   "id": "G-13",
+   "group": 13,
+   "stage": "阶段五 夜间",
+   "title": "把流程交出去：语音脑暴 + 决策账",
+   "prompts": [
+    {
+     "id": "P-13-01",
+     "index": 1,
+     "lang": "zh",
+     "text": "Potato, this is how I usually do this goal myself: <流程倒出来>\n\nI want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first."
+    },
+    {
+     "id": "P-13-02",
+     "index": 2,
+     "lang": "en",
+     "text": "Help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this."
+    },
+    {
+     "id": "P-13-03",
+     "index": 3,
+     "lang": "en",
+     "text": "Keep one decision log: one TSV row per decision.\nColumns: what, why, evidence, result.\n\nA row is only valid if the evidence column points at something rerunnable.\nWhen you step away, I audit the log, not your summary."
+    }
+   ]
+  },
+  {
+   "id": "G-14",
+   "group": 14,
+   "stage": "阶段六 原则",
+   "title": "纠偏短句（含 `/bro` `/ketchup`）",
+   "prompts": []
+  },
+  {
+   "id": "G-15",
+   "group": 15,
+   "stage": "阶段六 原则",
+   "title": "写进项目根的不是规则，是判据与强制手段",
+   "prompts": [
+    {
+     "id": "P-15-01",
+     "index": 1,
+     "lang": "zh",
+     "text": "请编写高质量代码，注重可读性和可维护性，遵循最佳实践，注意边界情况。"
+    },
+    {
+     "id": "P-15-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "新增代码必须通过 `pnpm typecheck` 和 `pnpm test:unit`。\n禁止在 `src/features/**` 里直接调用 `fetch`，用 `src/lib/http.ts` 的 `request()`。这条由 eslint 规则 `no-raw-fetch` 强制。"
+    },
+    {
+     "id": "P-15-03",
+     "index": 3,
+     "lang": "en",
+     "text": "Assume every contributor is an agent that sees only the files it opened,\ncopies the nearest example, and takes the shortest path that compiles.\n\nMake this mistake impossible for the next agent. Try, in order:\narchitecture, then types, then a lint whose error names the fix,\nthen a test. Write docs last.\n\nProve each check fails on a real past mistake."
+    }
+   ]
+  },
+  {
+   "id": "G-16",
+   "group": 16,
+   "stage": "补遗 后加的两组",
+   "title": "报数字之前，先过七问（`benchmark-checklist`）",
+   "prompts": [
+    {
+     "id": "P-16-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Before you report a performance number, answer these with evidence from a run,\nnot a guess about the code.\n\n1. Why not double? Name the limiter. Profile in a run you do not report.\n2. Was it tuned? Both sides run the way production runs: release build, production flags,\n   warm caches, same versions and data. If one side runs on defaults, you compared settings.\n3. Did it break limits? Do the arithmetic: bytes/s against bandwidth, ops/s times cost\n   against your cores, time saved against the time the changed piece took.\n4. Did it error? Count failures and non-success responses, and check outputs are correct,\n   not just present. Rejections are fast; timeouts and retries are slow.\n5. Does it reproduce? At least 5 alternating runs per side. Report median and range.\n   A gap smaller than run-to-run variation is no measurable difference.\n6. Does it matter? Measure the end-to-end path next to any micro result,\n   and report the micro result as a share of the whole.\n7. Did it even happen? Confirm the work ran inside the timed region: rows written,\n   bytes read, the code used the result. Lazy code and timeouts produce numbers\n   for work that never happened.\n\nLead with the verdict: faster, slower, no measurable difference, or inconclusive.\nGive the number with its unit, run count, range, and limiter."
+    },
+    {
+     "id": "P-16-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "报任何一个性能数字之前，用这次 run 里的证据回答下面七问，不要凭对代码的猜测回答。\n\n1 为什么不是两倍？说出限制项（limiter）。在一次你不对外报的 run 里做 profile。\n2 它被调过了吗？两边都按生产的方式跑：release 构建、生产配置、热缓存、同版本同数据。\n  一边跑在默认值上，你比的是配置，不是实现。\n3 撞上限了吗？做算术：字节/秒 对带宽，操作/秒 × 单次成本 对核数，省下的时间 对 被改那段占总时长的比例。\n4 它报错了吗？数失败与非成功响应，检查输出是对的而不只是存在。拒绝通常很快；超时和重试很慢。\n5 它可复现吗？每边至少 5 次，交替跑。报中位数与区间。差距小于 run 间波动 = 无可测差异。\n6 它重要吗？任何微基准旁边都要量端到端路径，并把微基准报成整条路径的占比。\n7 它到底发生了吗？确认工作发生在计时区间内：行写进去了、字节读到了、结果被用了。\n  没人迭代的 generator、没人 await 的 promise，量到的是没发生的工作。\n\n先说结论：更快 / 更慢 / 无可测差异 / 不确定。\n数字带单位、次数、区间、限制项。"
+    }
+   ]
+  },
+  {
+   "id": "G-17",
+   "group": 17,
+   "stage": "补遗 后加的两组",
+   "title": "换手之前，先重建上下文（`recall`）",
+   "prompts": [
+    {
+     "id": "P-17-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Reconstruct my recent working context before we start, then hand back a tight brief.\n\n- Capsule: at most 5 bullets — what this work is and where it stands overall.\n- Threads: one line each, each prefixed with exactly one tag: [merged #N] [open PR #N]\n  [in flight <branch>] [verified, uncommitted] [reverted #N] [planned, not started].\n- Problems: at most 5 recurring ones, including any fix that shipped and was reverted,\n  so the next attempt starts where the last one failed.\n- Next move: the single most useful next action, concrete.\n\nPin the window (default last 7 days), the topic, and the workspace before searching.\nRead my chat history and the shared record (PRs, tickets, errors) — a long bug tail keeps\nmost of its story there, so don't reconstruct it from transcripts alone.\nCite chat findings by id and record findings by source. An untagged thread is not done — tag it."
+    },
+    {
+     "id": "P-17-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "开工或接着干之前，先重建我最近的工作上下文，然后交回一份紧凑的简报。\n\n- 胶囊：最多 5 条——这项工作是什么、整体到哪了。\n- 线程：各一行，每行开头必须正好一个状态标签：[merged #N] [open PR #N] [in flight <分支>]\n  [verified, uncommitted] [reverted #N] [planned, not started]。\n- 问题：最多 5 条反复出现的，包括「上线过又被回滚的修复」，让下一次从上次失败的地方开始。\n- 下一步：一个最有用、具体的动作。\n\n搜索前先锁三样：时间窗（默认最近 7 天）、主题、workspace。\n读我的对话历史**和**共享记录（PR、工单、线上错误）——长 bug 尾巴大部分记在后者，别只靠 transcript 重建。\n对话里的发现按 id 引，记录里的发现按来源引。没打标签的线程就是没做完。"
+    }
+   ]
+  },
+  {
+   "id": "G-18",
+   "group": 18,
+   "stage": "补遗 后加的两组",
+   "title": "别急着盖工厂：工厂 = 触发器 + 循环（`factory`）",
+   "prompts": [
+    {
+     "id": "P-18-01",
+     "index": 1,
+     "lang": "en",
+     "text": "Before you automate this flow, answer with evidence, not opinion:\n1. Loop: who writes, who verifies, who fixes? From the last 10 runs,\n   how many needed a human rework?\n2. Trigger: what event starts it? What does one bad run produce?\n3. Cost of prose: which rules, skills or AGENTS.md lines would you delete\n   once a lint, type or script enforces them?\n4. Sampling: after auto-merge, who samples how many PRs, looking for what?\n5. Rollback: what fires it, and which single metric says stop?\n\nIf 1 fails, fix the loop first. Do not wire the trigger."
+    },
+    {
+     "id": "P-18-02",
+     "index": 2,
+     "lang": "zh",
+     "text": "给这个流程加自动触发之前，拿证据回答，别凭感觉：\n1 循环：谁写、谁验证、谁修？拿最近 10 次产出说：几次需要人返工？\n2 触发器：什么事件启动它？坏的一轮会产出什么？\n3 散文的成本：哪些规则、skill 或 AGENTS.md 一旦有 lint、类型或脚本能拦住，就该删掉？\n4 抽样：自动合入之后，谁抽多少条，看什么？\n5 回滚：靠什么触发，哪一个指标说停？\n第 1 条答不上来，先修循环，别接触发器。"
+    }
+   ]
+  }
+ ]
+}

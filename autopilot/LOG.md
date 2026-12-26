@@ -35,3 +35,5 @@
 | 2026-12-18 | 1 | 重写中英 README：安装改成一段可交给任意 agent 的 prompt + 各 harness 目录表；站点/门禁/来源/许可全部重写；/potato 一节换成扮演法口吻 | gates | git revert 本提交 | pending |
 | 2026-12-24 | 2 | 新增演讲与访谈页（6 场 31 节点，talks/entries.md + docs/talks.html + 第 17 项门禁）；提示词库加第 18 组「先修循环，再接触发器」；导航与计数同步 | gates | git revert 本提交 | pending |
 | 2026-12-26 | 1 | 信誉三修：.workbuddy 移出公开仓库（gitignore + 门禁）；公开 last_scanned 状态与 7 天新鲜度门禁；旧实验加时效标注 | gates | git revert 本提交 | pending |
+| 2026-12-26 | 1 | 检具三件：质量回归评分器 + autopilot 改既有必须有 quality 记录；/potato 回应契约检查器；机读导出与 llms.txt（门禁 17→20） | gates | git revert 本提交 | pending |
+| 2026-12-26 | 2 | 新增 playbook review.md（抽样评审/单向门）与 delivery.md（交付），SKILL 路由加两行 + 提示词按任务索引，站内 12→14 场景，README 不覆盖段更新 | gates | git revert 本提交 | pending |

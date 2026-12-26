@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.1-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.17.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -16,13 +16,13 @@ A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.
 |---|---|
 | `SKILL.md` | Entry point: when to load it, six invariants, routing table |
 | `PRINCIPLES.md` | 18 principles, each with a trigger, a rule, and a self-check question |
-| `playbooks/` | 12 scenarios: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring |
+| `playbooks/` | 14 scenarios: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring, sampled review, delivery (PR/commit/docs) |
 | `prompts/` | 18 groups of copyable prompts (English originals with Chinese notes), plus a text-debt procedure and a de-slop checklist |
 | `glossary/` | The 12 terms she listed, plus terms that come up often in engineering |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` mode: order of judgment, four axioms, three echoes |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | Her public updates; where each of the 60 skills and 22 playbooks landed; which pstack version this pack was checked against |
 | `talks/` · `docs/talks.html` | Six public talks, podcasts and interviews: timestamped note nodes with a core view and a copyable prompt each |
-| `evals/` | 17 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules, talks page sync |
+| `evals/` | 20 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules, talks page sync, quality regression and `/potato` contract self-tests, machine-readable exports |
 | `docs/` · `DESIGN.md` | Site source (hand-written HTML / CSS / JS) and design notes |
 
 ## Install
@@ -117,7 +117,7 @@ Do not read the ablation row as support. On the only task tested, the pack showe
 
 ## What it does not cover
 
-Delivery (pull requests, commits, technical docs), pixel-level UI parity, scheduling several agents. Runbooks for load, heap and trace forensics are absent too. These gaps are stated in the "limits" section of `SKILL.md` rather than implied away.
+Pixel-level UI parity and scheduling several agents have no full workflow; `review.md` and `delivery.md` give the sampled-review and delivery flows only, with no rollback scripts or PR templates. Runbooks for load, heap and trace forensics are absent too. These gaps are stated in the "limits" section of `SKILL.md` rather than implied away.
 
 ## The site
 
@@ -134,7 +134,7 @@ Why the layout looks the way it does is in [DESIGN.md](DESIGN.md).
 ## Check the pack
 
 ```sh
-python evals/harness_check.py   # 17 checks, exit code 0 when all pass
+python evals/harness_check.py   # 20 checks, exit code 0 when all pass
 ```
 
 Needs Python 3. If Chrome is present it also measures real layout; without Chrome that part is skipped and says so.
@@ -147,12 +147,15 @@ What it checks is whether the measuring tools still measure:
 - **48 colour pairs and measured rhythm.** The scale is calibrated before it weighs anything; the rhythm check measures gaps between adjacent blocks in a real browser and fails on a zero gap or a non-heading pair under 0.6 of a line.
 - **14 stress rules from past bugs.** Eight old defects are resurrected one by one, then random and extreme inputs hit the fixes and the gates themselves.
 - **Three later ledgers.** Tracked quotes checked word for word against snapshots; pstack baseline, skill and playbook classifications complete; every change to the pack declares a tier and an evidence field.
+- **Quality regression for edits.** A tier-2 change that removes or rewrites non-empty lines in a protected content file must carry a `quality:<run-id>` blind A/B record with verdict=pass; plain `gates` now fails. The grader self-test passes good outputs and drops bad ones.
+- **`/potato` reply contract.** Reads a real reply, detects whether it is the A, B or C echo, and checks the contract: six sections, a 12-180 word English prompt with Acceptance, B four labels with an evidence level, C three lines, at most one question mark. Locking the spec text alone no longer counts.
+- **Machine-readable exports.** `docs/data/{prompts,talks,tracked}.json` and `docs/llms.txt` must match the three sources; every prompt, node and entry has a stable id, and editing a source without re-exporting fails.
 
 The same run happens on every push and pull request in GitHub Actions: `.github/workflows/check.yml`. A probe that stays green cannot tell a broken fix from a good one. That was the state of the harness when CI was first wired, and check 1 exists for it.
 
 ## Where it comes from
 
-Most rules and prompts come from her [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT). This pack keeps 24 principles (18 in the main file, 6 folded into the playbook that uses them), compresses 22 playbooks into 12 scenarios, and drops what only works inside her Cursor setup: worktrees, cloud agent dispatch, control-ui, model slugs, slash-command loops.
+Most rules and prompts come from her [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT). This pack keeps 24 principles (18 in the main file, 6 folded into the playbook that uses them), compresses 22 playbooks into 14 scenarios (12 from her, 2 from the talks page: sampled review and delivery), and drops what only works inside her Cursor setup: worktrees, cloud agent dispatch, control-ui, model slugs, slash-command loops.
 
 Three things not in pstack were added from her public posts, replies and repositories: wishful prompts, vocabulary leverage, and the four elements of automating for non-technical people. Every item cites its source in [sources.md](sources.md).
 

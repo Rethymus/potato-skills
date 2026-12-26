@@ -3,3 +3,4 @@ evals/live-log.tsv
 __pycache__/
 *.pyc
 .workbuddy/
+sessions/
