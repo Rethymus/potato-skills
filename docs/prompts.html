@@ -742,6 +742,12 @@ Report each finding with a title, the exact command, the output it printed, and 
             但两个月后我们打算把这个东西废弃」。所以这一组的正确用法是：
             <strong>审「这条改动有没有坏」，不审「这个产品该长什么样」</strong>。后者没有可跑的判据。
           </p>
+          <p class="note">
+            <strong>别把「对抗评审」和「评分判官」混为一谈</strong>：她退掉的只是让不同模型的 agent
+            互审一个改动的好坏；给技能打分时，PStack 的 eval playbook 仍会找另一个模型家族的判官交叉判分
+            （见 talks/entries.md S-07 26:32），因为模型会偏向自家输出。前者评的是没有 rubric 的主观方向，
+            后者对着固定任务与判据打分。
+          </p>
         </article>
 
         <article class="pgroup" id="p12">
