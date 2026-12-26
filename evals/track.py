@@ -168,6 +168,21 @@ def check_status(entries, verbose):
     newest = max((e["fields"].get("date", "") for e in entries), default="")
     if st.get("newest_entry") != newest:
         bad.append(f"status.json newest_entry={st.get('newest_entry')}，条目源最新是 {newest}")
+    srcs = st.get("sources")
+    if not isinstance(srcs, list) or not srcs or not all(isinstance(x, str) and x for x in srcs):
+        bad.append("status.json sources 必须是非空字符串数组")
+        srcs = []
+    ss = st.get("source_status")
+    if not isinstance(ss, dict):
+        bad.append("status.json 缺 source_status——抓取失败与「没新内容」会混在一起")
+        ss = {}
+    elif srcs:
+        if set(ss) != set(srcs):
+            bad.append(f"status.json source_status 键 {sorted(ss)} 与 sources {sorted(srcs)} 不一致")
+        for name in srcs:
+            v = ss.get(name)
+            if v not in ("ok", "fail"):
+                bad.append(f"status.json source_status[{name}]={v!r} 只能是 ok/fail")
     try:
         last = datetime.date.fromisoformat(str(st["last_scanned"]))
         age = (datetime.date.today() - last).days
@@ -187,8 +202,22 @@ def check_status(entries, verbose):
             bad.append(f"页面 data-lastscan={m.group(1)} 与 status.json 的 {st['last_scanned']} 不一致")
         if st["last_scanned"] not in raw:
             bad.append(f"页面没有显示最近扫描日期 {st['last_scanned']}")
+        if srcs:
+            expect = ",".join(f"{n}:{ss.get(n, '?')}" for n in srcs)
+            ms = re.search(r'data-sources="([^"]+)"', raw)
+            if not ms:
+                bad.append("docs/tracked.html 缺 data-sources（读者看不出各源成败）")
+            elif ms.group(1) != expect:
+                bad.append(f"页面 data-sources={ms.group(1)} 与 status.json 的 {expect} 不一致")
+            failed = [n for n in srcs if ss.get(n) == "fail"]
+            if failed:
+                label = f"{len(failed)}/{len(srcs)} 源失败"
+            else:
+                label = f"{len(srcs)}/{len(srcs)} 源正常"
+            if label not in raw:
+                bad.append(f"页面没有显示源状态「{label}」")
     if verbose:
-        print(f"  C 新鲜度：last_scanned={st['last_scanned']} · entries={st['entries']} · newest={st['newest_entry']}")
+        print(f"  C 新鲜度：last_scanned={st['last_scanned']} · entries={st['entries']} · newest={st['newest_entry']} · source_status={ss}")
     return bad
 
 

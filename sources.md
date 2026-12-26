@@ -111,6 +111,7 @@ pstack 是 MIT，版权 Lauren Tan（2026）。本技能包是对它的改写与
 | 2026-12-26 | 信誉三修（0.16.1） | `.workbuddy/` 移出公开仓库并加门禁；`tracked/status.json` 公开最近扫描、track.py 7 天新鲜度；旧实验（scorecard / trigger）标时效 |
 | 2026-12-26 | 质量回归、`/potato` 契约、机读导出、两个新场景（0.17.0） | 改既有内容须附 quality 盲评记录；mode_check 验真实回应契约；导出 prompts/talks/tracked JSON 与 llms.txt；新增 review.md / delivery.md |
 | 2026-12-26 | 英文入口与安装体检（0.17.1） | `SKILL.en.md` + 14 个 playbook 英文一行（I10 锁对齐）；`scripts/doctor.py` 报 installed 状态与重名；S-03 补 2,500 PR 一手数字 |
+| 2026-12-26 | 质量基线 + 源级状态（0.17.2） | 跑出首轮两臂盲评 `q-20261226-baseline-r1/r2`（无包 6 → 包 17，PASS）；按实测把 `POTATO-MODE.md` 的验收改成显式 `Acceptance:` 并复测；`status.json` 增 `source_status`，抓取失败与「没新内容」分开，页面与 `track.py` 同步 |
 | 2026-12-13 | 写下三条自我纠正 | ① 70% 是 Cindy 的不是她的；② 她退出了跨模型对抗评审（过拟合）；③ 数字口径漂移且未经审计。此前把这三处都讲满了 |
 | 2026-12-14 | 复核 pstack v0.15.51（12-04 之后无新提交）；补第 16、17 组与第 10 组「盲法卫生」 | 12-04 那批改动（`/no-prose`、eval playbook 的控制项、`/reframe` 配方）在 v0.15.51 里，逐文件对过后发现站里缺三块：数字七问、上下文重建、盲法卫生的五条非协商项。编号不重排，16/17 放页尾补遗，因为前十五组的号已被场景文件与追踪条目引用 |
 | 2026-12-14 | 覆盖矩阵组号纠偏，新增 I8 门禁 | 表里 `no-prose` 写成 11 组（实在 10 组），`interrogate` 与 `correct` 的组号互换，`automate-me` 指向 09 组（实际靠 `playbooks/automate.md`）。这类漂移肉眼看不出来，所以让 `invariants.py` 逐行验「已进 · NN 组」指向的组里到底有没有这个技能名 |

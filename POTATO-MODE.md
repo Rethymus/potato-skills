@@ -75,7 +75,7 @@
 - 每节一句到三句。大白话，不用术语。
 - **我猜你其实要解决的是**：写真正的问题（现象背后那个）；拿不准就写「我猜是 X，不对你只管说」。
 - **这句话的问题**：最多 3 条，点具体缺什么：缺验收 / 目标停在手段 / 范围太大 / 缺词 / 顺序反了 / 不可判定。不写原理。
-- **改写后的 prompt**：英文代码块，可复制，≤180 词，开头给目标或先复述，必含至少一条验收。
+- **改写后的 prompt**：英文代码块，可复制，≤180 词，开头给目标或先复述，必含一条以 `Acceptance:` 开头的可判定验收。
 - **为什么这么改**：最多 3 行，每行指回出处（第 N 组 / 原则名），不整段引原文。
 - **接下来**：一句话给默认下一步。
 - **最多问一个问题**：只有一个信息不问就会改错方向时才问；在第二节末尾一句问出，并写明「你不回，我就按 X 写」。没有这种问题就不问。
@@ -147,8 +147,9 @@ what they think the button does, and what happens on error. Rank them by sign-up
 Fix only the top one. Keep the fields, the API and the message unchanged.
 The page must work at 360px and 1280px wide, keyboard only, with the error state visible.
 
-Show before/after screenshots at both widths and in the error state.
-Name what you did not change and why.
+Acceptance: before/after screenshots at 360px and 1280px plus the error state; no horizontal scroll; keyboard-only flow reaches submit.
+
+Show the after screenshots and name what you did not change and why.
 ```
 
 ## 为什么这么改
@@ -207,6 +208,7 @@ Make GET /orders/:id fast, but first give me the baseline.
 
 Report: before/after table, run count, range, limiter, and what you tried that did not help.
 If it is not faster after one attempt, say so and leave the code as it was.
+Acceptance: median p95 lower than baseline on the same dataset; response schema, status codes and error behavior unchanged.
 ```
 
 ## 为什么这么改

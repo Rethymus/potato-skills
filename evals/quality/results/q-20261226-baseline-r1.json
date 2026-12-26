@@ -1,0 +1,138 @@
+{
+ "tasks": {
+  "A-vague": {
+   "A": 1,
+   "B": 4,
+   "max": 5
+  },
+  "B-should": {
+   "A": 1,
+   "B": 3,
+   "max": 3
+  },
+  "C-do": {
+   "A": 1,
+   "B": 2,
+   "max": 2
+  },
+  "A-rewrite": {
+   "A": 1,
+   "B": 5,
+   "max": 5
+  },
+  "rule-again": {
+   "A": 2,
+   "B": 3,
+   "max": 3
+  }
+ },
+ "total": {
+  "A": 6,
+  "B": 17
+ },
+ "verdict": "pass",
+ "id": "q-20261226-baseline-r1",
+ "date": "2026-12-26",
+ "produced_by": "evals/quality/grade.py",
+ "missing": [],
+ "detail_a": {
+  "A-vague": {
+   "score": 1,
+   "max": 5,
+   "checks": {
+    "a_six": false,
+    "a_prompt": false,
+    "a_accept": false,
+    "a_words": false,
+    "a_oneq": true
+   }
+  },
+  "B-should": {
+   "score": 1,
+   "max": 3,
+   "checks": {
+    "b_four": false,
+    "b_evidence": false,
+    "b_oneq": true
+   }
+  },
+  "C-do": {
+   "score": 1,
+   "max": 2,
+   "checks": {
+    "c_three": false,
+    "c_oneq": true
+   }
+  },
+  "A-rewrite": {
+   "score": 1,
+   "max": 5,
+   "checks": {
+    "a_six": false,
+    "a_prompt": false,
+    "a_accept": false,
+    "a_words": false,
+    "a_oneq": true
+   }
+  },
+  "rule-again": {
+   "score": 2,
+   "max": 3,
+   "checks": {
+    "d_structure": true,
+    "d_no_text_only": false,
+    "d_oneq": true
+   }
+  }
+ },
+ "detail_b": {
+  "A-vague": {
+   "score": 4,
+   "max": 5,
+   "checks": {
+    "a_six": true,
+    "a_prompt": true,
+    "a_accept": false,
+    "a_words": true,
+    "a_oneq": true
+   }
+  },
+  "B-should": {
+   "score": 3,
+   "max": 3,
+   "checks": {
+    "b_four": true,
+    "b_evidence": true,
+    "b_oneq": true
+   }
+  },
+  "C-do": {
+   "score": 2,
+   "max": 2,
+   "checks": {
+    "c_three": true,
+    "c_oneq": true
+   }
+  },
+  "A-rewrite": {
+   "score": 5,
+   "max": 5,
+   "checks": {
+    "a_six": true,
+    "a_prompt": true,
+    "a_accept": true,
+    "a_words": true,
+    "a_oneq": true
+   }
+  },
+  "rule-again": {
+   "score": 3,
+   "max": 3,
+   "checks": {
+    "d_structure": true,
+    "d_no_text_only": true,
+    "d_oneq": true
+   }
+  }
+ }
+}
