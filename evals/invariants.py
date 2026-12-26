@@ -309,6 +309,41 @@ def i9():
 
 check("I9", "/potato 模式：契约齐全、出处闭包", i9)
 
+# ── I10 英文入口与中文原稿结构对齐（只锁形状，不评翻译质量）
+def i10():
+    bad = []
+    if not os.path.exists("SKILL.en.md"):
+        return ["缺 SKILL.en.md（英文入口）"]
+    en = open("SKILL.en.md", encoding="utf-8").read()
+    zh = TEXT[S]
+    v_zh = re.search(r"^version:\s*(\S+)\s*$", zh, re.M)
+    v_en = re.search(r"^version:\s*(\S+)\s*$", en, re.M)
+    if not v_en:
+        bad.append("SKILL.en.md 缺 version")
+    elif v_zh and v_en.group(1) != v_zh.group(1):
+        bad.append(f"SKILL.en.md version {v_en.group(1)} 与 SKILL.md {v_zh.group(1)} 不一致")
+    for cue in ("/potato", "/potato off"):
+        if cue not in en:
+            bad.append(f"SKILL.en.md 缺 {cue}")
+    # 路由目标两边必须一致：英文入口不许漏掉任何一个 playbook
+    zh_targets = set(re.findall(r"playbooks/[a-z-]+\.md", zh))
+    en_targets = set(re.findall(r"playbooks/[a-z-]+\.md", en))
+    if zh_targets != en_targets:
+        bad.append(f"路由目标不一致：只在中文 {sorted(zh_targets - en_targets)}，只在英文 {sorted(en_targets - zh_targets)}")
+    # 六条不变量在英文入口里要能数出来
+    if len(re.findall(r"^\d+\. \*\*", en, re.M)) < 6:
+        bad.append("SKILL.en.md 的编号条目少于 6 条")
+    # 每个 playbook 开头 8 行内要有一行英文用途/出口
+    import glob as _g
+    for f in sorted(_g.glob("playbooks/*.md")):
+        head = "\n".join(open(f, encoding="utf-8").read().split("\n")[:8])
+        if "> **EN** — Use when" not in head:
+            bad.append(f"{f}: 开头 8 行内缺 `> **EN** — Use when` 一行（英文读者只有中文）")
+    return bad
+
+
+check("I10", "英文入口与中文原稿结构对齐", i10)
+
 check("I7", "站点与源文件同步", i7)
 
 

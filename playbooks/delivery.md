@@ -1,5 +1,7 @@
 # 交付：PR、commit、技术文档
 
+> **EN** — Use when shipping a change as a PR, a commit message, or a tech doc. Exit: a verdict line, one reproducible check, a rollback line, and what was not verified.
+
 用于：代码改完要交出去，写 PR 说明、commit message 或一份技术文档时。
 
 ## 前置

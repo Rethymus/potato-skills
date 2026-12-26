@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.17.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.17.1-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -14,7 +14,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `SKILL.md` | 入口：何时加载、六条不变量、路由表 |
+| `SKILL.md` · `SKILL.en.md` | 入口：何时加载、六条不变量、路由表；英文入口与中文同结构（playbook 正文仍中文，每个开头有英文一行） |
 | `PRINCIPLES.md` | 18 条原则，每条带触发时机、规则、一个自检问题 |
 | `playbooks/` | 14 个场景：修 bug、性能、重构、加功能、调查、原型、清债、验收、并行、长跑、自动化、写技能、抽样评审、交付（PR/commit/文档） |
 | `prompts/` | 18 组可复制的提示词（英文原句 + 中文说明），另有文本清债流程与去 AI 味清单 |
@@ -23,6 +23,7 @@
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | 追踪她的公开更新；60 个技能、22 条 playbook 各自落在哪；对账到 pstack 哪一版 |
 | `talks/` · `docs/talks.html` | 六场公开演讲、播客与访谈：逐场拆成带时间戳的节点，配解读、核心观点与可复用 prompt |
 | `evals/` | 20 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则、演讲页同步、质量回归与 `/potato` 契约自检、机读导出 |
+| `scripts/` | `doctor.py` 安装体检：各家 harness 是否装了、是不是同一份、有没有重名 |
 | `docs/` · `DESIGN.md` | 站点源码（手写 HTML / CSS / JS）与设计说明 |
 
 ## 安装
@@ -41,6 +42,7 @@ Install the agent skill pack from https://github.com/Rethymus/potato-skills so e
    - OpenClaw:    ~/.openclaw/skills/potato
    - Hermes:      ~/.hermes/skills/potato
    Codex, Cursor, dsh, OpenCode and other tools that follow the Agent Skills standard read ~/.agents/skills already. For any other harness that loads SKILL.md from its own folder, find that folder in its docs and link there too.
+   Do not also create a project-level copy in a workspace that already holds this repo: with both user-level and project-level present, some hosts list the same skill twice.
 3. Verify that SKILL.md exists in the installed folder and its YAML frontmatter has name: potato.
 4. Reply with the paths you created and how to invoke the skill in each harness.
 ```
@@ -59,12 +61,15 @@ Install the agent skill pack from https://github.com/Rethymus/potato-skills so e
 
 仓库本身就是一个技能目录：`SKILL.md` 在根上。克隆时目标目录直接起名 `potato`，别再多套一层 `potato-skills/`。
 
+**这份目录表查到哪一步**：WorkBuddy 在本机实装并验过（2026-12-26，`python scripts/doctor.py`）；Claude Code 的链接在本机存在，但没启动该工具实测过；其余五家的目录来自各家 2026-12-18 的文档，未在本机装过。装完跑一次 `python scripts/doctor.py`：它逐家报 `linked` / `copy` / `missing`，并指出当前工作区里有没有会重名的项目级副本。
+
 ### 手动装
 
 ```sh
 git clone https://github.com/Rethymus/potato-skills.git ~/.agents/skills/potato
 ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # 按你用的工具挑几行
 # Windows: mklink /J "%USERPROFILE%\.claude\skills\potato" "%USERPROFILE%\.agents\skills\potato"
+python scripts/doctor.py   # 体检：哪家装了、是不是同一份、有没有重名
 ```
 
 只给单个项目用，就把同一份文件夹放到对应工具的项目目录（`.agents/skills/potato`、`.claude/skills/potato` 等）并提交。
@@ -142,7 +147,7 @@ python evals/harness_check.py   # 20 项，全过退出码 0
 它查的是量具本身还准不准，不是内容看着像不像：
 
 - **探针还咬人吗。** 缺陷样本上必须红，参考修复上必须绿；每条判据单独验，不只看聚合。计分器、隔离扫描器、开发环、样本单测各有自检。
-- **九项结构不变量。** 站点与文稿同步；覆盖矩阵写的组号真存在、正文里真有那个技能名；`/potato` 契约齐全；引用的条目与组号能落回真实位置。
+- **十项结构不变量。** 站点与文稿同步；覆盖矩阵写的组号真存在、正文里真有那个技能名；`/potato` 契约齐全；引用的条目与组号能落回真实位置；`SKILL.en.md` 与中文入口的路由目标一致、14 个 playbook 都有英文一行。
 - **发布卫生。** 文件名全 ASCII，正文没有本机绝对路径；扫的是「将要提交的树」，未跟踪的新文件也算。
 - **配色 48 对、间距实测。** 秤先称准再去量；节奏检查在真浏览器里量相邻元素的空隙，出现 0 间隙、或非标题对不足 0.6 行就红。
 - **14 条历史压力规则。** 先让 8 个旧 bug 逐个复活，再拿随机与极端输入撞修复和门禁本身。

@@ -1,5 +1,7 @@
 # 新功能
 
+> **EN** — Use when adding a feature, module, or public interface. New behaviour, not changed behaviour. Exit: existing behaviour unchanged; the new behaviour covered by a check.
+
 用于：加新功能、加模块、加对外接口。行为要新增，不是改旧行为。
 
 你负责设计。计划、审、验；实现可以委派，判断不委派。

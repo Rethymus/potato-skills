@@ -1,5 +1,7 @@
 # 重构
 
+> **EN** — Use when the shape changes and behaviour must not. Exit: the contract pinned by tests or checks before and after; no behaviour drift.
+
 用于：结构要改，行为不许变。
 
 和相邻任务的分界：新功能是加行为（`feature.md`），修 bug 是纠行为（`bug.md`），重构只是换形状。

@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.17.0-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.17.1-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -14,7 +14,7 @@ A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.
 
 | Path | Content |
 |---|---|
-| `SKILL.md` | Entry point: when to load it, six invariants, routing table |
+| `SKILL.md` · `SKILL.en.md` | Entry point: when to load it, six invariants, routing table; the English entry mirrors the structure (playbooks stay Chinese with an English gist line each) |
 | `PRINCIPLES.md` | 18 principles, each with a trigger, a rule, and a self-check question |
 | `playbooks/` | 14 scenarios: bug, performance, refactor, feature, investigation, prototype, debt, verify, parallel, long run, automation, skill authoring, sampled review, delivery (PR/commit/docs) |
 | `prompts/` | 18 groups of copyable prompts (English originals with Chinese notes), plus a text-debt procedure and a de-slop checklist |
@@ -23,6 +23,7 @@ A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | Her public updates; where each of the 60 skills and 22 playbooks landed; which pstack version this pack was checked against |
 | `talks/` · `docs/talks.html` | Six public talks, podcasts and interviews: timestamped note nodes with a core view and a copyable prompt each |
 | `evals/` | 20 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules, talks page sync, quality regression and `/potato` contract self-tests, machine-readable exports |
+| `scripts/` | `doctor.py` install check: which harnesses have the skill, whether it is the same copy, any duplicate name |
 | `docs/` · `DESIGN.md` | Site source (hand-written HTML / CSS / JS) and design notes |
 
 ## Install
@@ -41,6 +42,7 @@ Install the agent skill pack from https://github.com/Rethymus/potato-skills so e
    - OpenClaw:    ~/.openclaw/skills/potato
    - Hermes:      ~/.hermes/skills/potato
    Codex, Cursor, dsh, OpenCode and other tools that follow the Agent Skills standard read ~/.agents/skills already. For any other harness that loads SKILL.md from its own folder, find that folder in its docs and link there too.
+   Do not also create a project-level copy in a workspace that already holds this repo: with both user-level and project-level present, some hosts list the same skill twice.
 3. Verify that SKILL.md exists in the installed folder and its YAML frontmatter has name: potato.
 4. Reply with the paths you created and how to invoke the skill in each harness.
 ```
@@ -59,12 +61,15 @@ Install the agent skill pack from https://github.com/Rethymus/potato-skills so e
 
 The repository is itself one skill folder: `SKILL.md` sits at its root. Clone it under the name `potato` instead of nesting it inside a `potato-skills/` folder.
 
+**How far this table was verified**: WorkBuddy was installed and checked on the author's machine (2026-12-26, `python scripts/doctor.py`); the Claude Code link exists on that machine but the tool was not launched to test it; the other five directories come from each tool's docs as of 2026-12-18 and were not installed. After installing, run `python scripts/doctor.py`: it reports `linked` / `copy` / `missing` per tool and flags any project-level copy that would show up twice.
+
 ### By hand
 
 ```sh
 git clone https://github.com/Rethymus/potato-skills.git ~/.agents/skills/potato
 ln -s ~/.agents/skills/potato ~/.claude/skills/potato   # add the lines for the tools you use
 # Windows: mklink /J "%USERPROFILE%\.claude\skills\potato" "%USERPROFILE%\.agents\skills\potato"
+python scripts/doctor.py   # check: who has it, same copy, any duplicate
 ```
 
 For one project, put the same folder under the tool's project directory (`.agents/skills/potato`, `.claude/skills/potato` and so on) and commit it.
@@ -142,7 +147,7 @@ Needs Python 3. If Chrome is present it also measures real layout; without Chrom
 What it checks is whether the measuring tools still measure:
 
 - **Probes still bite.** Red on the buggy sample, green on the reference fix; every criterion is checked on its own rather than through the aggregate. Scorer, isolation scanner, live loop and the sample's unit tests each have a self-test.
-- **Nine structural invariants.** Site in sync with the Markdown; group numbers in the coverage matrix point at groups that exist and mention the skill; the `/potato` contract is complete; citations resolve to real entries.
+- **Ten structural invariants.** Site in sync with the Markdown; group numbers in the coverage matrix point at groups that exist and mention the skill; the `/potato` contract is complete; citations resolve to real entries; `SKILL.en.md` routes to the same playbooks as the Chinese entry and all 14 playbooks carry an English gist line.
 - **Publish hygiene.** ASCII file names, no absolute local paths. The scan covers the tree that would be committed, untracked files included.
 - **48 colour pairs and measured rhythm.** The scale is calibrated before it weighs anything; the rhythm check measures gaps between adjacent blocks in a real browser and fails on a zero gap or a non-heading pair under 0.6 of a line.
 - **14 stress rules from past bugs.** Eight old defects are resurrected one by one, then random and extreme inputs hit the fixes and the gates themselves.

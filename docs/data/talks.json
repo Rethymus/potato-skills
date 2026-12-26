@@ -128,7 +128,7 @@
    "length": "约 65 分钟",
    "link": "https://www.youtube.com/watch?v=MN9dGgmLyso",
    "zh": "每月上千个 PR：信任阶梯、验证与米其林厨房",
-   "summary": "从「人肉代理」到黑灯合入：验证、确定性 CLI、环境即工作、抽样评审与单向门边界。",
+   "summary": "从「人肉代理」到黑灯合入：验证、确定性 CLI、环境即工作、抽样评审与单向门边界。她自报上月向生产合入 2,500 个 PR。",
    "node_count": 5,
    "nodes": [
     {

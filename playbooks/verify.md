@@ -1,5 +1,7 @@
 # 验收与数字
 
+> **EN** — Use when before declaring a change done, or before reporting any measured number. Exit: a definition of done with evidence; a number with unit, runs, range and limiter.
+
 用于两件事：宣布完成之前的自检，以及汇报任何一个测量出来的数字之前。
 
 ## 一 完成的定义

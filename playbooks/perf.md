@@ -1,5 +1,7 @@
 # 性能与爬山
 
+> **EN** — Use when slow, laggy, growing memory, rising cost. Make a number smaller, or prove it got smaller. Exit: the same command reproduces before and after numbers, with a named limiter.
+
 用于：慢、卡、内存涨、成本高。要让一个数字变小，或者证明它真的变小了。
 
 分两种：一次性的修复，和对着一个指标持续改进。先分清，别把第一种当第二种跑。

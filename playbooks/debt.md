@@ -1,5 +1,7 @@
 # 文本清债
 
+> **EN** — Use when AGENTS.md or rule files keep growing, conflict, and the model looks dumber. Exit: every remaining line names a decision it changes; the rest became checks or were deleted.
+
 用于：AGENTS.md / CLAUDE.md 越堆越胖，规则文件互相冲突，模型像是变笨了，同一个任务一次比一次贵。
 
 **核心判断**：代码有编译器和测试兜底，过时的自然语言文档没人校验。Agent 读到互相矛盾的旧说明，会开始说胡话。这不是模型问题，是仓库问题。

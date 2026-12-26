@@ -1,5 +1,7 @@
 # 并行：竞技场与蜂群
 
+> **EN** — Use when independent slices, competing designs, or a multi-model comparison. Exit: one merged pick or one report; every lane accounted for, gaps not counted as passes.
+
 两个形状，用途不同，别混。
 
 | 形状 | 什么时候 | 产出 |

@@ -1,5 +1,7 @@
 # 评审：抽样看模式，单向门留给人
 
+> **EN** — Use when after auto-merge, to keep quality without reading every PR; or to decide what may auto-merge. Exit: sampled count, recurring patterns, the checks added, and what stayed human.
+
 用于：自动合入打开之后，怎么在没人逐条读 PR 的情况下保持质量；也用于判断一件事能不能交给自动合入。
 
 ## 前置

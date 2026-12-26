@@ -1,5 +1,7 @@
 # 把重复的活交出去
 
+> **EN** — Use when Use when a task repeats on a schedule, watches something, or fires on a condition. Exit: a trigger plus a loop, with a dry run and an off switch.
+
 用于：每周都要做的事、盯一个东西、按条件触发的工作。不限于 Bot，任何定时任务、脚本、Agent 流程都适用。
 
 原帖：`../sources.md` #9（Automate Anything，339 万浏览，含 Elon Musk 转发）。

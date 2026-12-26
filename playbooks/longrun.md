@@ -1,5 +1,7 @@
 # 长跑与无人值守
 
+> **EN** — Use when work that spans hours or days and keeps going after you leave. Exit: a done condition a machine can judge, and a checkpoint the next session can pick up.
+
 用于：跨小时、跨天、人走开之后还要继续的工作。
 
 前提：**这个任务有能判真假的完成条件。** 没有条件的长跑，只是把没验证的工作做得更快（见"常见坑"）。

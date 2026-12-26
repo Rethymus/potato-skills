@@ -1,5 +1,9 @@
 # 原型
 
+> **EN** — Use when a design decision needs something concrete to look at. Exit: a throwaway artifact that settles the decision; not production code.
+
+用于：一个设计决定需要先看实物；原型是一次性仪器，不是生产代码。
+
 你负责一个决定，不负责代码。原型是一次性仪器。
 
 **这是唯一一条把"最小改动"和"验收标准"反过来用的流程**：速度优先于质感，代码质量不重要，不做计划。严谨性花在"便宜地选对设计"上。

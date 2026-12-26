@@ -1,5 +1,7 @@
 # 写技能
 
+> **EN** — Use when writing or revising a skill, or turning a repeated correction into one. Exit: every sentence names a decision it changes; tested on a real task.
+
 用于：新增一个技能、改一个技能、把重复的纠正固化成技能。
 
 底线：**技能是给 Agent 读的，不是给人看的文章。**

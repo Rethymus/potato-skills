@@ -1,5 +1,7 @@
 # 调查：怎么跑、为什么这样、动了会炸哪
 
+> **EN** — Use when how a subsystem runs, why it is built this way, or what breaks if you touch it. Read-only. Exit: an answer with file pointers and evidence levels; no code changed.
+
 用于：搞清一个子系统怎么跑、为什么写成这样、动它会炸哪。只读，不改代码。
 
 三种问题，三个查法。搞混会得到正确但没用的答案。

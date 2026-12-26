@@ -1,5 +1,7 @@
 # 修 bug
 
+> **EN** — Use when an error, wrong behaviour, or a flaky failure. Exit: a failing test goes red, then green under a fix traced to evidence.
+
 用于：报错、行为不对、偶发失败。你负责这件事：计划、审、验。
 
 **纪律**：每一行改动的代码都要能追到运行时证据。"可能有用"的保险措施是假设，不是修复，不许上线。证据推翻一个假设时，把它带来的改动撤回。只上证据支持的最小改动。
