@@ -1,6 +1,6 @@
 # potato
 
-> Lauren Tan（@poteto）公开工作法的工程化整理：14 个场景、18 组提示词、18 条原则、13 条追踪、7 场演讲 38 个节点。每段结论标一手出处；能测的跑过预注册实验，测不了的写明原因。
+> Lauren Tan（@poteto）公开工作法的工程化整理：14 个场景、18 组提示词、18 条原则、13 条追踪、12 场演讲 64 个节点。每段结论标一手出处；能测的跑过预注册实验，测不了的写明原因。
 
 ## 页面
 
@@ -15,7 +15,7 @@
 ## 机读（从源文件生成，`python evals/export.py --check` 验同步）
 
 - 提示词: https://rethymus.github.io/potato-skills/data/prompts.json （18 组 / 36 段，id 形如 P-16-01）
-- 演讲与访谈: https://rethymus.github.io/potato-skills/data/talks.json （7 场 / 38 节点，id 形如 N-01-01）
+- 演讲与访谈: https://rethymus.github.io/potato-skills/data/talks.json （12 场 / 64 节点，id 形如 N-01-01）
 - 追踪: https://rethymus.github.io/potato-skills/data/tracked.json （13 条，id 形如 T-2026-12-03-01）
 
 ## 源文件

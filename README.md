@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.17.3-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.17.4-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -21,7 +21,7 @@ A skill pack for coding agents. It turns Lauren Tan's ([@poteto](https://github.
 | `glossary/` | The 12 terms she listed, plus terms that come up often in engineering |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` mode: order of judgment, four axioms, three echoes |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | Her public updates; where each of the 60 skills and 22 playbooks landed; which pstack version this pack was checked against |
-| `talks/` · `docs/talks.html` | Seven public talks, podcasts and interviews: timestamped note nodes with a core view and a copyable prompt each |
+| `talks/` · `docs/talks.html` | Twelve public talks, podcasts and interviews: timestamped note nodes with a core view and a copyable prompt each |
 | `evals/` | 20 gates: pre-registered experiment, probes, scorer, measured colour and rhythm, stress rules, talks page sync, quality regression and `/potato` contract self-tests, machine-readable exports |
 | `scripts/` | `doctor.py` install check: which harnesses have the skill, whether it is the same copy, any duplicate name |
 | `docs/` · `DESIGN.md` | Site source (hand-written HTML / CSS / JS) and design notes |
