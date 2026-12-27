@@ -39,3 +39,4 @@
 | 2026-12-26 | 2 | 新增 playbook review.md（抽样评审/单向门）与 delivery.md（交付），SKILL 路由加两行 + 提示词按任务索引，站内 12→14 场景，README 不覆盖段更新 | gates | git revert 本提交 | pending |
 | 2026-12-26 | 2 | 英文入口 SKILL.en.md（I10 对齐门禁）+ 14 个 playbook 各加英文用途行；scripts/doctor.py 安装体检；README 实测口径；S-03 补 2,500 PR | gates | git revert 本提交 | pending |
 | 2026-12-26 | 2 | 补第 7 场访谈 S-07（7 节点）+ 术语 Productivity Theater；prompts/library.md 第 11 组追加「对抗评审 ≠ 评分判官」，跑了 Tier-2 改前/改后盲评 r1/r2（均 PASS 18→18） | quality:q-20261226-tier2-crossfamily-r1 | git revert 本提交 | pending |
+| 2026-12-27 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-27，x 源抓取失败如实记 fail，tracking 页同步 1/3 源失败；未改受保护文件 | gates | git revert 本提交 | pending |

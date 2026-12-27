@@ -1,5 +1,5 @@
 {
-  "last_scanned": "2026-12-26",
+  "last_scanned": "2026-12-27",
   "cadence": "daily",
   "entries": 13,
   "newest_entry": "2026-12-16",
@@ -9,7 +9,7 @@
     "pstack"
   ],
   "source_status": {
-    "x": "ok",
+    "x": "fail",
     "github": "ok",
     "pstack": "ok"
   },
