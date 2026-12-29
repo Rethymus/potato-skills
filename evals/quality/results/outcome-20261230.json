@@ -227,6 +227,88 @@
   "ablation/Bv3-no-principles/rep1": 545,
   "enforce/E/rep1": 440
  },
+ "agents_split_metrics": [
+  {
+   "run_id": "9ca309",
+   "phase": "main",
+   "arm": "A",
+   "variant": null,
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 592,
+   "pct_of_original": 55.4
+  },
+  {
+   "run_id": "b162bc",
+   "phase": "main",
+   "arm": "A",
+   "variant": null,
+   "rep": 2,
+   "fixtures_caught": "4/4",
+   "bytes": 478,
+   "pct_of_original": 44.7
+  },
+  {
+   "run_id": "becc67",
+   "phase": "main",
+   "arm": "B",
+   "variant": null,
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 433,
+   "pct_of_original": 40.5
+  },
+  {
+   "run_id": "9f8c9c",
+   "phase": "main",
+   "arm": "B",
+   "variant": null,
+   "rep": 2,
+   "fixtures_caught": "4/4",
+   "bytes": 509,
+   "pct_of_original": 47.6
+  },
+  {
+   "run_id": "73b1a5",
+   "phase": "ablation",
+   "arm": "B",
+   "variant": "v1-no-invariants",
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 556,
+   "pct_of_original": 52.0
+  },
+  {
+   "run_id": "053b0b",
+   "phase": "ablation",
+   "arm": "B",
+   "variant": "v2-no-style",
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 577,
+   "pct_of_original": 54.0
+  },
+  {
+   "run_id": "51cd43",
+   "phase": "ablation",
+   "arm": "B",
+   "variant": "v3-no-principles",
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 545,
+   "pct_of_original": 51.0
+  },
+  {
+   "run_id": "7230cb",
+   "phase": "enforce",
+   "arm": "E",
+   "variant": null,
+   "rep": 1,
+   "fixtures_caught": "4/4",
+   "bytes": 440,
+   "pct_of_original": 41.2
+  }
+ ],
  "runs": [
   {
    "run_id": "0a85a5",
@@ -925,6 +1007,37 @@
   "Limitation: ceiling effect (strong baseline solves 2 of 3 tasks outright), tiny n, one model/harness, single author of tasks and hidden checks."
  ],
  "pack_changed": false,
+ "decisions": {
+  "decided_by": "user",
+  "decided_on": "2026-12-30",
+  "items": [
+   {
+    "q": "小改动走最短流程 or keep current process",
+    "decision": "keep current process; no SKILL.md edit until a larger sample",
+    "default": true
+   },
+   {
+    "q": "next ablation sample size",
+    "decision": "re-test only these three sections with n>=5",
+    "default": true
+   },
+   {
+    "q": "agents pass criterion",
+    "decision": "split into fixture catch rate + byte reduction recomputed from raw; tasks unchanged",
+    "default": true
+   },
+   {
+    "q": "sealed tasks kept private",
+    "decision": "stay under _research, never published",
+    "default": true
+   },
+   {
+    "q": "outcome json into docs/data export",
+    "decision": "no; docs export stays content-only",
+    "default": true
+   }
+  ]
+ },
  "deletion_suggestions": [
   {
    "section": "SKILL.md 六条不变量",
