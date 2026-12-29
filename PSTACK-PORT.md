@@ -23,7 +23,7 @@ pstack 是 Lauren Tan 写给 Cursor 的插件：60 个技能、22 个 playbook�
 
 | 分类 | 数量 | 说明 |
 |---|---|---|
-| 直接可用（`as-is`） | 40 | 原文不含 Cursor 路径或工具名，只加头部与出处 |
+| 直接可用（`as-is`） | 40 | 原文不含 Cursor 路径或工具绑定；只加头部与出处，并把斜杠触发词改写成技能名 |
 | 需适配（`adapt`） | 14 | 原文含 `.cursor` 路径、子 agent、worktree、`gh`、会话记录或模型配置；工具绑定句已替换成通用说法，头部列出能力退路 |
 | 人工重写（`manual`） | 4 | `poteto-mode`（本包 PERSONA / POTATO-MODE 已改写）、`poteto-help`（路由由 SKILL.md 承担）、`automate-me`（绑 Cursor 会话与 create-skill）、`statechart`（自带 497 个脚本与参考文件 4.1MB） |
 | 不移植（`excluded`） | 2 | `setup-pstack`（Cursor 插件安装器与 `~/.cursor` 规则）、`make-bot-ui`（绑 Grok Bot webhook 与本地 UI） |
@@ -75,7 +75,8 @@ python scripts/pstack_port.py emit arena --out out/portable
 - 模型配置：`~/.cursor/rules/pstack-models.mdc` → 各 harness 的 per-role 模型配置说明；没有就用默认强模型，并在结果里说明。
 - subagent 类型：`Task`、`subagent_type`、`readonly` 等 Cursor 参数 → 通用「子 agent」说法；没有子 agent 就串行。
 - 其他：`AskQuestion` → 通用提问；`gh` → forge CLI；会话记录路径 → harness transcript store；`/loop`、`Grok Bot`、`plugins/cache` 等设施词换成通用说法或直接标 `manual` / `excluded`。
-- 生成后用 `BLOCKERS` 扫一遍，命中即失败：不允许把未处理的 Cursor 词悄悄发出去。
+- 斜杠命令：description 里的 `/reframe` 等触发词、正文里的 `/create-verification-skill` 等引用 → 普通技能名（把 `/name` 写成 the skill name，例如 the reframe skill）；`/visualize` → harness 自带的图表工具。指向未收录技能的相对链接（如 `../statechart/SKILL.md`）改成文字说明，不留死链。
+- 生成后用 `BLOCKERS` 扫一遍，再扫技能斜杠命令与全部相对链接；命中即失败：不允许把未处理的 Cursor 词、命令或死链悄悄发出去。
 
 ## 更新 pstack 时
 

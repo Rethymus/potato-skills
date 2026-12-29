@@ -1,6 +1,6 @@
 ---
 name: potato-en
-version: 0.18.0
+version: 0.18.1
 description: "English entry for the potato skill pack: Lauren Tan's (@poteto) engineering method as executable workflows. Use for coding, bug fixing, performance, refactoring, features, cleaning AGENTS.md, designing prompts, parallel agents and unattended long runs; for sharpening a vague ask, understanding a subsystem, and proving a change really works; /potato enters her working mode for the session and /potato off leaves it."
 ---
 

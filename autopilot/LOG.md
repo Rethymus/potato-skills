@@ -45,3 +45,4 @@
 | 2026-12-28 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-28，X 通路恢复记 x:ok，tracking 页同步 3/3 源正常；未改受保护文件、未收条目 | gates | git revert 本提交 | pending |
 | 2026-12-29 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-29，x/github/pstack 三源 ok，tracking 页同步 3/3 源正常；新帖 2137630422595231887 过门槛拒收进 queue.md，未改受保护文件 | gates | git revert 本提交 | pending |
 | 2026-12-29 | 1 | 加 pstack 通用化移植层：PSTACK-PORT.md、pstack.port.json（60 条分类）、scripts/pstack_port.py、portable/pstack/（54 个通用技能）；drift.py 接入覆盖与重生成校验；SKILL 路由与 README 同步 | gates | git revert 本提交 | pending |
+| 2026-12-29 | 1 | 修 pstack 通用层：斜杠命令（/reframe 等）改写成技能名，清掉两处死链，check 增加斜杠命令与相对链接断言；重生成 54 个 portable 技能 | gates | git revert 本提交 | pending |
