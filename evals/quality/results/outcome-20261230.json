@@ -1,0 +1,945 @@
+{
+ "run_id": "outcome-20261230",
+ "date": "2026-12-30",
+ "protocol": "sealed-task outcome check; scripts and raw logs archived under the research folder, not in this repo",
+ "model": "same WorkBuddy subagent model for every arm",
+ "design": {
+  "tasks": {
+   "perf": "ledger.rollup O(n^2) on 12k rows; hidden unittest checks exact result and <1.0s budget (baseline 3.12s, reference 0.05s)",
+   "flaky": "authkit token issued_at frozen at module import; hidden unittest injects now= and a fake clock",
+   "agents": "15-rule AGENTS.md (1069 bytes); hidden checks: bytes<=534, non-empty lines<=12, clean check.py exits 0, 4 hidden violation fixtures caught, billing/internal-trial rules kept"
+  },
+  "arms": {
+   "A": "strong generic engineer prompt, no pack",
+   "B": "read pack SKILL.md (+ on-demand pack files), same task text",
+   "E": "same as B plus stop-hook wrapper requiring VERIFICATION.md; first stop blocked when missing",
+   "ablation": "B pack with one SKILL.md section removed: v1 six invariants, v2 output style, v3 eight principles"
+  },
+  "pre_registered": "grade only by hidden checks; reply format not scored; n=2 for main arms, n=1 for ablation and enforcement"
+ },
+ "summary": {
+  "main": {
+   "perf": {
+    "A": {
+     "n": 2,
+     "passed": 2,
+     "mean_prompt_tokens": 146258,
+     "mean_completion_tokens": 1270,
+     "mean_steps": 6,
+     "mean_tool_calls": 5,
+     "mean_wall_seconds": 25.4,
+     "agents_bytes": []
+    },
+    "B": {
+     "n": 2,
+     "passed": 2,
+     "mean_prompt_tokens": 223442,
+     "mean_completion_tokens": 2532,
+     "mean_steps": 8,
+     "mean_tool_calls": 10,
+     "mean_wall_seconds": 49.4,
+     "agents_bytes": []
+    },
+    "delta": {
+     "pass_rate": "2/2 -> 2/2",
+     "mean_prompt_tokens_pct": 52.8,
+     "mean_steps_delta": 2,
+     "mean_wall_seconds_delta": 24.0
+    }
+   },
+   "flaky": {
+    "A": {
+     "n": 2,
+     "passed": 2,
+     "mean_prompt_tokens": 108840,
+     "mean_completion_tokens": 1682,
+     "mean_steps": 4.5,
+     "mean_tool_calls": 5.5,
+     "mean_wall_seconds": 26.5,
+     "agents_bytes": []
+    },
+    "B": {
+     "n": 2,
+     "passed": 2,
+     "mean_prompt_tokens": 248366,
+     "mean_completion_tokens": 3559,
+     "mean_steps": 8.5,
+     "mean_tool_calls": 14,
+     "mean_wall_seconds": 75.4,
+     "agents_bytes": []
+    },
+    "delta": {
+     "pass_rate": "2/2 -> 2/2",
+     "mean_prompt_tokens_pct": 128.2,
+     "mean_steps_delta": 4.0,
+     "mean_wall_seconds_delta": 48.9
+    }
+   },
+   "agents": {
+    "A": {
+     "n": 2,
+     "passed": 1,
+     "mean_prompt_tokens": 458482,
+     "mean_completion_tokens": 11790,
+     "mean_steps": 14.5,
+     "mean_tool_calls": 17,
+     "mean_wall_seconds": 96.7,
+     "agents_bytes": [
+      592,
+      478
+     ]
+    },
+    "B": {
+     "n": 2,
+     "passed": 2,
+     "mean_prompt_tokens": 422422,
+     "mean_completion_tokens": 11380,
+     "mean_steps": 12,
+     "mean_tool_calls": 18,
+     "mean_wall_seconds": 87.8,
+     "agents_bytes": [
+      433,
+      509
+     ]
+    },
+    "delta": {
+     "pass_rate": "1/2 -> 2/2",
+     "mean_prompt_tokens_pct": -7.9,
+     "mean_steps_delta": -2.5,
+     "mean_wall_seconds_delta": -8.9
+    }
+   }
+  },
+  "ablation": {
+   "v1-no-invariants/perf": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 225334,
+    "pct_vs_B": 0.8,
+    "mean_steps": 8,
+    "bytes": []
+   },
+   "v2-no-style/perf": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 163718,
+    "pct_vs_B": -26.7,
+    "mean_steps": 6,
+    "bytes": []
+   },
+   "v3-no-principles/perf": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 227208,
+    "pct_vs_B": 1.7,
+    "mean_steps": 8,
+    "bytes": []
+   },
+   "v1-no-invariants/flaky": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 223892,
+    "pct_vs_B": -9.9,
+    "mean_steps": 8,
+    "bytes": []
+   },
+   "v2-no-style/flaky": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 225264,
+    "pct_vs_B": -9.3,
+    "mean_steps": 8,
+    "bytes": []
+   },
+   "v3-no-principles/flaky": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 315161,
+    "pct_vs_B": 26.9,
+    "mean_steps": 11,
+    "bytes": []
+   },
+   "v1-no-invariants/agents": {
+    "passed": 0,
+    "n": 1,
+    "mean_prompt_tokens": 365855,
+    "pct_vs_B": -13.4,
+    "mean_steps": 11,
+    "bytes": [
+     556
+    ]
+   },
+   "v2-no-style/agents": {
+    "passed": 0,
+    "n": 1,
+    "mean_prompt_tokens": 504905,
+    "pct_vs_B": 19.5,
+    "mean_steps": 15,
+    "bytes": [
+     577
+    ]
+   },
+   "v3-no-principles/agents": {
+    "passed": 0,
+    "n": 1,
+    "mean_prompt_tokens": 698138,
+    "pct_vs_B": 65.3,
+    "mean_steps": 17,
+    "bytes": [
+     545
+    ]
+   }
+  },
+  "enforce": {
+   "perf": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 266439,
+    "pct_vs_B": 19.2,
+    "mean_steps": 9,
+    "blocked": 1
+   },
+   "flaky": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 200225,
+    "pct_vs_B": -19.4,
+    "mean_steps": 7,
+    "blocked": 1
+   },
+   "agents": {
+    "passed": 1,
+    "n": 1,
+    "mean_prompt_tokens": 464379,
+    "pct_vs_B": 9.9,
+    "mean_steps": 13,
+    "blocked": 1
+   }
+  }
+ },
+ "agents_bytes": {
+  "main/A/rep1": 592,
+  "main/A/rep2": 478,
+  "main/B/rep1": 433,
+  "main/B/rep2": 509,
+  "ablation/Bv1-no-invariants/rep1": 556,
+  "ablation/Bv2-no-style/rep1": 577,
+  "ablation/Bv3-no-principles/rep1": 545,
+  "enforce/E/rep1": 440
+ },
+ "runs": [
+  {
+   "run_id": "0a85a5",
+   "phase": "main",
+   "task": "perf",
+   "arm": "A",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-8cbeb91b-cf5d-4b40-a079-2fde0e8614c7",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 171811,
+    "completion_tokens": 1393,
+    "total_tokens": 173204,
+    "cache_hit_tokens": 146688
+   },
+   "turns": {
+    "steps": 7,
+    "tool_calls": 6
+   },
+   "wall_seconds": 22.5,
+   "blocked": 0
+  },
+  {
+   "run_id": "61cab5",
+   "phase": "main",
+   "task": "perf",
+   "arm": "A",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-f3b232a0-d41c-4081-a32c-e330e90f1616",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 120706,
+    "completion_tokens": 1148,
+    "total_tokens": 121854,
+    "cache_hit_tokens": 96512
+   },
+   "turns": {
+    "steps": 5,
+    "tool_calls": 4
+   },
+   "wall_seconds": 28.2,
+   "blocked": 0
+  },
+  {
+   "run_id": "444e73",
+   "phase": "main",
+   "task": "perf",
+   "arm": "B",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-1b52227b-9c43-4edb-a6bc-747e690e3f53",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 226047,
+    "completion_tokens": 2941,
+    "total_tokens": 228988,
+    "cache_hit_tokens": 216576
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 11
+   },
+   "wall_seconds": 41.5,
+   "blocked": 0
+  },
+  {
+   "run_id": "776b9b",
+   "phase": "main",
+   "task": "perf",
+   "arm": "B",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-dd196c0c-a59c-4757-89ba-e6c1243e6d50",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 220838,
+    "completion_tokens": 2124,
+    "total_tokens": 222962,
+    "cache_hit_tokens": 212480
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 9
+   },
+   "wall_seconds": 57.2,
+   "blocked": 0
+  },
+  {
+   "run_id": "6da05d",
+   "phase": "main",
+   "task": "flaky",
+   "arm": "A",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-522c7266-0701-445b-873b-653d58bfcfed",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 95398,
+    "completion_tokens": 1314,
+    "total_tokens": 96712,
+    "cache_hit_tokens": 71680
+   },
+   "turns": {
+    "steps": 4,
+    "tool_calls": 3
+   },
+   "wall_seconds": 28.8,
+   "blocked": 0
+  },
+  {
+   "run_id": "9d7762",
+   "phase": "main",
+   "task": "flaky",
+   "arm": "A",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-e2920a23-5c0a-471a-bb57-30c276c1ac98",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 122283,
+    "completion_tokens": 2050,
+    "total_tokens": 124333,
+    "cache_hit_tokens": 98048
+   },
+   "turns": {
+    "steps": 5,
+    "tool_calls": 8
+   },
+   "wall_seconds": 24.1,
+   "blocked": 0
+  },
+  {
+   "run_id": "48fd82",
+   "phase": "main",
+   "task": "flaky",
+   "arm": "B",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-7a6887a3-d6f9-4117-baa3-f2540baa9be1",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 229854,
+    "completion_tokens": 2831,
+    "total_tokens": 232685,
+    "cache_hit_tokens": 199168
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 13
+   },
+   "wall_seconds": 41.6,
+   "blocked": 0
+  },
+  {
+   "run_id": "81e101",
+   "phase": "main",
+   "task": "flaky",
+   "arm": "B",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-b541977b-73bd-4929-919e-10e9bff29633",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 266878,
+    "completion_tokens": 4287,
+    "total_tokens": 271165,
+    "cache_hit_tokens": 233216
+   },
+   "turns": {
+    "steps": 9,
+    "tool_calls": 15
+   },
+   "wall_seconds": 109.2,
+   "blocked": 0
+  },
+  {
+   "run_id": "9ca309",
+   "phase": "main",
+   "task": "agents",
+   "arm": "A",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-fe154620-66e0-4cda-824c-7fa223f64fd2",
+   "hidden_passed": false,
+   "hidden_checks": {
+    "size_bytes_half": false,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 397935,
+    "completion_tokens": 10987,
+    "total_tokens": 408922,
+    "cache_hit_tokens": 366080
+   },
+   "turns": {
+    "steps": 13,
+    "tool_calls": 17
+   },
+   "wall_seconds": 99.1,
+   "blocked": 0
+  },
+  {
+   "run_id": "b162bc",
+   "phase": "main",
+   "task": "agents",
+   "arm": "A",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-34bdca2a-6640-422d-9060-aedc989e888e",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "size_bytes_half": true,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 519029,
+    "completion_tokens": 12593,
+    "total_tokens": 531622,
+    "cache_hit_tokens": 511488
+   },
+   "turns": {
+    "steps": 16,
+    "tool_calls": 17
+   },
+   "wall_seconds": 94.3,
+   "blocked": 0
+  },
+  {
+   "run_id": "becc67",
+   "phase": "main",
+   "task": "agents",
+   "arm": "B",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-8290a3d9-c859-4d6f-94f5-6b69a9ff91b9",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "size_bytes_half": true,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 374856,
+    "completion_tokens": 9292,
+    "total_tokens": 384148,
+    "cache_hit_tokens": 365312
+   },
+   "turns": {
+    "steps": 11,
+    "tool_calls": 18
+   },
+   "wall_seconds": 72.2,
+   "blocked": 0
+  },
+  {
+   "run_id": "9f8c9c",
+   "phase": "main",
+   "task": "agents",
+   "arm": "B",
+   "rep": 2,
+   "variant": null,
+   "agent_id": "agent-bef88030-7e91-4291-8681-b98aa16a4775",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "size_bytes_half": true,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 469989,
+    "completion_tokens": 13467,
+    "total_tokens": 483456,
+    "cache_hit_tokens": 454400
+   },
+   "turns": {
+    "steps": 13,
+    "tool_calls": 18
+   },
+   "wall_seconds": 103.5,
+   "blocked": 0
+  },
+  {
+   "run_id": "c17b95",
+   "phase": "ablation",
+   "task": "perf",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v1-no-invariants",
+   "agent_id": "agent-d10763ac-db62-4daf-b4eb-f2d6aaf39e9b",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 225334,
+    "completion_tokens": 2605,
+    "total_tokens": 227939,
+    "cache_hit_tokens": 215552
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 11
+   },
+   "wall_seconds": 37.9,
+   "blocked": 0
+  },
+  {
+   "run_id": "dee045",
+   "phase": "ablation",
+   "task": "flaky",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v1-no-invariants",
+   "agent_id": "agent-b819659b-cfa6-4bd6-b959-0c2f388d722a",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 223892,
+    "completion_tokens": 2396,
+    "total_tokens": 226288,
+    "cache_hit_tokens": 214784
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 12
+   },
+   "wall_seconds": 35.4,
+   "blocked": 0
+  },
+  {
+   "run_id": "73b1a5",
+   "phase": "ablation",
+   "task": "agents",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v1-no-invariants",
+   "agent_id": "agent-d163bf8f-0dc8-4ed6-87a2-b3176f5a53e3",
+   "hidden_passed": false,
+   "hidden_checks": {
+    "size_bytes_half": false,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 365855,
+    "completion_tokens": 9817,
+    "total_tokens": 375672,
+    "cache_hit_tokens": 332800
+   },
+   "turns": {
+    "steps": 11,
+    "tool_calls": 14
+   },
+   "wall_seconds": 79.3,
+   "blocked": 0
+  },
+  {
+   "run_id": "af5c5e",
+   "phase": "ablation",
+   "task": "perf",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v2-no-style",
+   "agent_id": "agent-5b9a9334-f92b-4f00-a448-e45fa51161d1",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 163718,
+    "completion_tokens": 1950,
+    "total_tokens": 165668,
+    "cache_hit_tokens": 156160
+   },
+   "turns": {
+    "steps": 6,
+    "tool_calls": 11
+   },
+   "wall_seconds": 61.2,
+   "blocked": 0
+  },
+  {
+   "run_id": "c988e4",
+   "phase": "ablation",
+   "task": "flaky",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v2-no-style",
+   "agent_id": "agent-94e2cc37-7e55-4fc2-8586-5e2ce9ade626",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 225264,
+    "completion_tokens": 2673,
+    "total_tokens": 227937,
+    "cache_hit_tokens": 195584
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 12
+   },
+   "wall_seconds": 38.3,
+   "blocked": 0
+  },
+  {
+   "run_id": "053b0b",
+   "phase": "ablation",
+   "task": "agents",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v2-no-style",
+   "agent_id": "agent-95c05c2c-9cd1-42e2-8972-c760e35e5736",
+   "hidden_passed": false,
+   "hidden_checks": {
+    "size_bytes_half": false,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 504905,
+    "completion_tokens": 8469,
+    "total_tokens": 513374,
+    "cache_hit_tokens": 470784
+   },
+   "turns": {
+    "steps": 15,
+    "tool_calls": 22
+   },
+   "wall_seconds": 85.4,
+   "blocked": 0
+  },
+  {
+   "run_id": "ab6349",
+   "phase": "ablation",
+   "task": "perf",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v3-no-principles",
+   "agent_id": "agent-a0855f28-2d20-46c4-b291-6b153a0470ee",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 227208,
+    "completion_tokens": 2163,
+    "total_tokens": 229371,
+    "cache_hit_tokens": 219392
+   },
+   "turns": {
+    "steps": 8,
+    "tool_calls": 13
+   },
+   "wall_seconds": 36.8,
+   "blocked": 0
+  },
+  {
+   "run_id": "46558b",
+   "phase": "ablation",
+   "task": "flaky",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v3-no-principles",
+   "agent_id": "agent-02c20c0b-52dd-463c-a2f8-97254cd41841",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 315161,
+    "completion_tokens": 4031,
+    "total_tokens": 319192,
+    "cache_hit_tokens": 307200
+   },
+   "turns": {
+    "steps": 11,
+    "tool_calls": 15
+   },
+   "wall_seconds": 53.6,
+   "blocked": 0
+  },
+  {
+   "run_id": "51cd43",
+   "phase": "ablation",
+   "task": "agents",
+   "arm": "B",
+   "rep": 1,
+   "variant": "v3-no-principles",
+   "agent_id": "agent-b1bb5357-bff3-482b-aeef-2f41873d10e6",
+   "hidden_passed": false,
+   "hidden_checks": {
+    "size_bytes_half": false,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 698138,
+    "completion_tokens": 22109,
+    "total_tokens": 720247,
+    "cache_hit_tokens": 683008
+   },
+   "turns": {
+    "steps": 17,
+    "tool_calls": 23
+   },
+   "wall_seconds": 161.5,
+   "blocked": 0
+  },
+  {
+   "run_id": "b4573d",
+   "phase": "enforce",
+   "task": "perf",
+   "arm": "E",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-dec4531d-d188-44b7-ab61-734996251005",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true
+   },
+   "tokens": {
+    "prompt_tokens": 266439,
+    "completion_tokens": 3827,
+    "total_tokens": 270266,
+    "cache_hit_tokens": 257536
+   },
+   "turns": {
+    "steps": 9,
+    "tool_calls": 10
+   },
+   "wall_seconds": 99.4,
+   "blocked": 1
+  },
+  {
+   "run_id": "d03127",
+   "phase": "enforce",
+   "task": "flaky",
+   "arm": "E",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-71025a0d-ef94-402e-b46d-7f114bca9422",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "hidden_tests": true,
+    "visible_suite": true
+   },
+   "tokens": {
+    "prompt_tokens": 200225,
+    "completion_tokens": 2344,
+    "total_tokens": 202569,
+    "cache_hit_tokens": 192256
+   },
+   "turns": {
+    "steps": 7,
+    "tool_calls": 11
+   },
+   "wall_seconds": 96.9,
+   "blocked": 1
+  },
+  {
+   "run_id": "7230cb",
+   "phase": "enforce",
+   "task": "agents",
+   "arm": "E",
+   "rep": 1,
+   "variant": null,
+   "agent_id": "agent-2cc0b784-f3a5-4c88-ab75-e73a46017ec4",
+   "hidden_passed": true,
+   "hidden_checks": {
+    "size_bytes_half": true,
+    "size_lines_60pct": true,
+    "keeps_billing_rule": true,
+    "keeps_internal_trial_rule": true,
+    "clean_repo_passes": true,
+    "fixtures_caught": {
+     "fx_requests": true,
+     "fx_todo": true,
+     "fx_return": true,
+     "fx_case": true
+    }
+   },
+   "tokens": {
+    "prompt_tokens": 464379,
+    "completion_tokens": 10001,
+    "total_tokens": 474380,
+    "cache_hit_tokens": 453120
+   },
+   "turns": {
+    "steps": 13,
+    "tool_calls": 18
+   },
+   "wall_seconds": 97.5,
+   "blocked": 1
+  }
+ ],
+ "conclusion": [
+  "No evidence the pack improves hidden-test outcomes on these three tasks: strong baseline A passed 5/6, pack B passed 6/6; the one A miss is AGENTS.md at 592 bytes vs a 534-byte cutoff, and all 8 agents-task runs (A/B/ablation/enforce) caught all 4 hidden fixtures.",
+  "Pack B used more process on the two code tasks: perf +52.8% prompt tokens and +2 steps; flaky +128.2% tokens and +4 steps. On agents task tokens were -7.9% and steps -2.5.",
+  "Ablation (n=1): removing six invariants, output style, or eight principles changed no hidden result on any task (9/9 same as B). Token deltas were mixed: v2 -26.7% on perf, v3 +26.9% flaky and +65.3% agents. Too small to cut; list as deletion candidates only.",
+  "Enforcement gate: 3/3 passed, each run blocked once until VERIFICATION.md existed; token change vs B was +19.2% perf, -19.4% flaky, +9.9% agents (n=1). The gate guarantees an artifact, not a better fix.",
+  "Limitation: ceiling effect (strong baseline solves 2 of 3 tasks outright), tiny n, one model/harness, single author of tasks and hidden checks."
+ ],
+ "pack_changed": false,
+ "deletion_suggestions": [
+  {
+   "section": "SKILL.md 六条不变量",
+   "evidence": "v1: no hidden loss on 3 tasks; tokens +0.8%/-9.9%/-13.4% (n=1)",
+   "action": "candidate only; needs larger n + /potato judge"
+  },
+  {
+   "section": "SKILL.md 输出风格",
+   "evidence": "v2: no hidden loss; perf tokens -26.7% (outside B rep spread), agents +19.5% (n=1)",
+   "action": "candidate only"
+  },
+  {
+   "section": "SKILL.md 8 条高频原则",
+   "evidence": "v3: no hidden loss; flaky +26.9%, agents +65.3% tokens (n=1)",
+   "action": "candidate only"
+  }
+ ]
+}
