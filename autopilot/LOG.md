@@ -43,3 +43,4 @@
 
 | 2026-12-27 | 1 | 补 5 场公开访谈 S-08..S-12（Perfology、Matt Palmer Q&A、Peter Yang、MTS、X 原生演讲），26 个节点：talks 7 场 38 → 12 场 64；页面、README、导出于版本同步 | gates | git revert 本提交 | pending |
 | 2026-12-28 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-28，X 通路恢复记 x:ok，tracking 页同步 3/3 源正常；未改受保护文件、未收条目 | gates | git revert 本提交 | pending |
+| 2026-12-29 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-29，x/github/pstack 三源 ok，tracking 页同步 3/3 源正常；新帖 2137630422595231887 过门槛拒收进 queue.md，未改受保护文件 | gates | git revert 本提交 | pending |
