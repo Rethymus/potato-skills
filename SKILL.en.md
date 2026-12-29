@@ -1,6 +1,6 @@
 ---
 name: potato-en
-version: 0.17.4
+version: 0.18.0
 description: "English entry for the potato skill pack: Lauren Tan's (@poteto) engineering method as executable workflows. Use for coding, bug fixing, performance, refactoring, features, cleaning AGENTS.md, designing prompts, parallel agents and unattended long runs; for sharpening a vague ask, understanding a subsystem, and proving a change really works; /potato enters her working mode for the session and /potato off leaves it."
 ---
 
@@ -68,6 +68,7 @@ Pick by task shape, not by the tool the user mentions.
 | Hand repetitive work to a bot or script | `playbooks/automate.md` |
 | Write or revise a skill | `playbooks/skill-authoring.md` |
 | Only editing prompts or terms | `prompts/` and `glossary/terms.md` |
+| Port a pstack skill to another harness / get the portable form of all 60 skills | `PSTACK-PORT.md` and `portable/pstack/` (`scripts/pstack_port.py`) |
 
 When a task spans more than one row or fits none: run the three framing steps in `playbooks/longrun.md` first, then come back to the table.
 

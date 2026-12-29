@@ -1,0 +1,502 @@
+{
+ "_meta": {
+  "repo": "https://github.com/cursor/plugins",
+  "path": "pstack",
+  "version": "0.15.51",
+  "repo_commit": "0a7e681e52d4",
+  "pstack_tree": "defc4895e1ba72b7192d051a9560ee9d0c6ad363",
+  "license": "MIT",
+  "source": "pstack 通用化移植清单；依据 _research/cursor-plugins/pstack 逐个扫描正文得出",
+  "generated_by": "scripts/pstack_port.py"
+ },
+ "entries": [
+  {
+   "name": "architect",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "arena",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "model-config",
+    "subagents",
+    "worktree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "automate-me",
+   "kind": "skill",
+   "port": "manual",
+   "touches": [
+    "ask-tool",
+    "cursor-paths",
+    "skill-authoring",
+    "subagents",
+    "transcripts",
+    "worktree"
+   ],
+   "note": "绑定 Cursor 的 create-skill、会话记录路径与提问工具，需要按 harness 人工重写"
+  },
+  {
+   "name": "benchmark-checklist",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "blast-radius",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "bro",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "correct",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "create-formal-verification-skill",
+   "kind": "facility",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "create-verification-skill",
+   "kind": "facility",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths"
+   ],
+   "note": ""
+  },
+  {
+   "name": "figure-it-out",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "subagents",
+    "worktree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "how",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "subagents"
+   ],
+   "note": ""
+  },
+  {
+   "name": "in-your-own-words",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "interrogate",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "worktree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ketchup",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "subagents"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ketchup-video",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "maintain-formal-verification-skill",
+   "kind": "facility",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "maintain-verification-skill",
+   "kind": "facility",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "subagents"
+   ],
+   "note": ""
+  },
+  {
+   "name": "make-bot-ui",
+   "kind": "facility",
+   "port": "excluded",
+   "touches": [
+    "bot-platform",
+    "cursor-paths"
+   ],
+   "note": "绑定 Grok Bot webhook 与本地 UI，属设施"
+  },
+  {
+   "name": "no-comments",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "subagents"
+   ],
+   "note": ""
+  },
+  {
+   "name": "no-prose",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths"
+   ],
+   "note": ""
+  },
+  {
+   "name": "poteto-help",
+   "kind": "skill",
+   "port": "manual",
+   "touches": [
+    "bot-platform",
+    "cursor-paths",
+    "model-config",
+    "skill-authoring",
+    "subagents",
+    "worktree"
+   ],
+   "note": "Cursor 插件路由表；本包路由由 SKILL.md 承担"
+  },
+  {
+   "name": "poteto-mode",
+   "kind": "skill",
+   "port": "manual",
+   "touches": [
+    "bot-platform",
+    "cursor-paths",
+    "model-config",
+    "subagents",
+    "worktree"
+   ],
+   "note": "Cursor 总路由；本包已改写成 PERSONA.md + POTATO-MODE.md"
+  },
+  {
+   "name": "principle-attack-the-premise",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-boundary-discipline",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-build-the-lever",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-encode-lessons-in-structure",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-exhaust-the-design-space",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-experience-first",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-explain-the-number",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-fix-root-causes",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-foundational-thinking",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-guard-the-context-window",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-laziness-protocol",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-make-operations-idempotent",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-migrate-callers-then-delete-legacy-apis",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-minimize-reader-load",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-model-the-domain",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-never-block-on-the-human",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-outcome-oriented-execution",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-prove-it-works",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-redesign-from-first-principles",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-separate-before-serializing-shared-state",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-sequence-verifiable-units",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-subtract-before-you-add",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-test-behavior-not-implementation",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "principle-type-system-discipline",
+   "kind": "principle",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "recall",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "forge-cli",
+    "subagents",
+    "transcripts"
+   ],
+   "note": ""
+  },
+  {
+   "name": "reflect",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "plugin-cache"
+   ],
+   "note": ""
+  },
+  {
+   "name": "reframe",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "setup-pstack",
+   "kind": "facility",
+   "port": "excluded",
+   "touches": [
+    "ask-tool",
+    "cursor-paths",
+    "model-config",
+    "subagents"
+   ],
+   "note": "Cursor 插件安装器与 ~/.cursor 模型规则，不能跨 harness"
+  },
+  {
+   "name": "sharpen",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "show-me-your-work",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "subagents",
+    "transcripts",
+    "worktree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "statechart",
+   "kind": "skill",
+   "port": "manual",
+   "touches": [],
+   "note": "自带 497 个脚本与参考文件（4.1MB）并生成交互图，先保留在原 pstack，需按目标 harness 单独适配"
+  },
+  {
+   "name": "swarm",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [
+    "cursor-paths",
+    "model-config",
+    "subagents"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tdd",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "teach",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "technical-writing",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "typescript-best-practices",
+   "kind": "skill",
+   "port": "adapt",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "unslop",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  },
+  {
+   "name": "why",
+   "kind": "skill",
+   "port": "as-is",
+   "touches": [],
+   "note": ""
+  }
+ ]
+}

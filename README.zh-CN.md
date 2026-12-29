@@ -1,7 +1,7 @@
 # potato
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.17.4-lightgrey.svg)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-0.18.0-lightgrey.svg)](SKILL.md)
 [![check](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml/badge.svg)](https://github.com/Rethymus/potato-skills/actions/workflows/check.yml)
 
 [English](README.md) | **简体中文**
@@ -21,9 +21,10 @@
 | `glossary/` | 她列过的 12 个词，外加工程里的高频词 |
 | `PERSONA.md` · `POTATO-MODE.md` | `/potato` 模式：判断顺序、四条公理、三种回声 |
 | `tracked/` · `CONTENT.md` · `PLAYBOOKS.md` · `pstack.lock.json` | 追踪她的公开更新；60 个技能、22 条 playbook 各自落在哪；对账到 pstack 哪一版 |
+| `PSTACK-PORT.md` · `pstack.port.json` · `portable/pstack/` | pstack 的通用化移植：54 个可移植技能从锁定上游生成，4 个人工重写、2 个不移植；带能力契约与缺席退路，用 `scripts/pstack_port.py` 重建 |
 | `talks/` · `docs/talks.html` | 十二场公开演讲、播客与访谈：逐场拆成带时间戳的节点，配解读、核心观点与可复用 prompt |
 | `evals/` | 20 项门禁：预注册实验、探针、记分器、配色与排版实测、压力规则、演讲页同步、质量回归与 `/potato` 契约自检、机读导出 |
-| `scripts/` | `doctor.py` 安装体检：各家 harness 是否装了、是不是同一份、有没有重名 |
+| `scripts/` | `doctor.py` 安装体检：各家 harness 是否装了、是不是同一份、有没有重名 |；`pstack_port.py` 编译并校验 pstack 通用层 |
 | `docs/` · `DESIGN.md` | 站点源码（手写 HTML / CSS / JS）与设计说明 |
 
 ## 安装

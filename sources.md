@@ -112,6 +112,7 @@ pstack 是 MIT，版权 Lauren Tan（2026）。本技能包是对它的改写与
 | 2026-12-26 | 质量回归、`/potato` 契约、机读导出、两个新场景（0.17.0） | 改既有内容须附 quality 盲评记录；mode_check 验真实回应契约；导出 prompts/talks/tracked JSON 与 llms.txt；新增 review.md / delivery.md |
 | 2026-12-26 | 英文入口与安装体检（0.17.1） | `SKILL.en.md` + 14 个 playbook 英文一行（I10 锁对齐）；`scripts/doctor.py` 报 installed 状态与重名；S-03 补 2,500 PR 一手数字 |
 | 2026-12-26 | 质量基线 + 源级状态（0.17.2） | 跑出首轮两臂盲评 `q-20261226-baseline-r1/r2`（无包 6 → 包 17，PASS）；按实测把 `POTATO-MODE.md` 的验收改成显式 `Acceptance:` 并复测；`status.json` 增 `source_status`，抓取失败与「没新内容」分开，页面与 `track.py` 同步 |
+| 2026-12-29 | pstack 通用化移植层（0.18.0） | `PSTACK-PORT.md` + `pstack.port.json`（60 条全量分类：40 as-is / 14 adapt / 4 manual / 2 excluded）+ `scripts/pstack_port.py` 生成 `portable/pstack/` 54 个通用技能；`drift.py` 接入覆盖度与重生成校验 |
 | 2026-12-27 | 补 5 场公开对谈（0.17.4） | 对照公开访谈档案逐场核 YouTube 元数据后补 S-08 Perfology 演讲、S-09 Matt Palmer 11-20 问答、S-10 Peter Yang 14 个 bot、S-11 MTS 对谈、S-12 X 原生 2,500 PR 演讲；talks 7 场 38 节点 → 12 场 64 节点，页面、README 与导出同步 |
 | 2026-12-26 | 第 7 场访谈 + 第 2 档首次回归（0.17.3） | 补 Latent Space「Deep Dive on Grok Bot 1.0」（7 节点：PR 构成、In Your Own Words、约 100 技能上限、跨家族判官、原则 vs bug 清单、pstack 会消失、生产力剧场）；`prompts/library.md` 第 11 组补「对抗评审 ≠ 评分判官」；术语表补 Productivity Theater；Tier-2 改前/改后盲评 r1/r2 均 PASS（18→18） |
 | 2026-12-13 | 写下三条自我纠正 | ① 70% 是 Cindy 的不是她的；② 她退出了跨模型对抗评审（过拟合）；③ 数字口径漂移且未经审计。此前把这三处都讲满了 |

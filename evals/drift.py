@@ -8,6 +8,8 @@
     3. 每个设施技能都要在 CONTENT.md 里点名（不许只用 `create-*` 通配糊过去）
     4. 每个 playbook 都必须在 PLAYBOOKS.md 里出现过
     5. 原则数 = PRINCIPLES.md 的 18 条 + 机读映射块里的 6 条；多一条就必须先说明它去哪
+    5b. 通用化移植：pstack.port.json 覆盖全部技能、portable/pstack 与清单和源码一致、
+        生成物没有残留 Cursor 绑定（scripts/pstack_port.py check）
   B 与本机 clone 对齐（有 _research/cursor-plugins 才跑，CI SKIP）
     6. clone 的 plugin.json 版本必须等于基线版本
     7. clone 的 skills / playbooks 清单必须等于基线；多一个或少一个都红，并点名
@@ -92,6 +94,14 @@ def check_a(lock):
     body = len(re.findall(r"^### \d+\.", p, re.M))
     if body + mapped != len(principles):
         bad.append(f"原则数对不上：正文 {body} + 并入场景 {mapped} ≠ pstack {len(principles)} 条")
+
+    # 9. 通用化移植清单与生成目录（pstack.port.json + portable/pstack）
+    script = os.path.join(ROOT, "scripts", "pstack_port.py")
+    r = subprocess.run([sys.executable, script, "check"], capture_output=True, text=True)
+    if r.returncode != 0:
+        detail = [ln.strip() for ln in r.stdout.splitlines() if ln.strip().startswith("-")]
+        bad.append("pstack 通用化移植不对（看 python scripts/pstack_port.py check）："
+                   + ("；".join(detail[:6]) if detail else r.stdout.strip()[-200:]))
     return bad
 
 

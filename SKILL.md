@@ -1,6 +1,6 @@
 ---
 name: potato
-version: 0.17.4
+version: 0.18.0
 description: "poteto（Lauren Tan）工作法。用于写代码、修 bug、调性能、重构、加功能、清理 AGENTS.md 或规则文件、设计提示词、并行多个 Agent、无人值守长跑；也用于把模糊需求说清楚、摸清一个子系统怎么跑、验收一个改动是否真的有效；输入 /potato 进入她的工作模式：整段会话按她的判断顺序与语气工作，按场景给三种回声，/potato off 退出。核心是先用确定性约束替代自然语言规则，任何完成声明必须附真实运行证据。"
 ---
 
@@ -70,6 +70,7 @@ pstack 有 60 个技能、24 条原则、22 个 playbook，跑在 Cursor 里，�
 | 把重复的活儿交给 Bot/脚本 | `playbooks/automate.md` |
 | 写或改一个技能 | `playbooks/skill-authoring.md` |
 | 单纯要改提示词、要术语 | `prompts/` 与 `glossary/terms.md` |
+| 想把 pstack 里某个技能用到任意 harness / 查 60 个技能的可移植版 | `PSTACK-PORT.md` 与 `portable/pstack/`（`scripts/pstack_port.py`） |
 
 任务跨两类以上，或者没有一类装得下：先按 `playbooks/longrun.md` 的"定框架"三步走，再回到表里。
 
