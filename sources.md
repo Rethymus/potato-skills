@@ -112,6 +112,7 @@ pstack 是 MIT，版权 Lauren Tan（2026）。本技能包是对它的改写与
 | 2026-12-26 | 质量回归、`/potato` 契约、机读导出、两个新场景（0.17.0） | 改既有内容须附 quality 盲评记录；mode_check 验真实回应契约；导出 prompts/talks/tracked JSON 与 llms.txt；新增 review.md / delivery.md |
 | 2026-12-26 | 英文入口与安装体检（0.17.1） | `SKILL.en.md` + 14 个 playbook 英文一行（I10 锁对齐）；`scripts/doctor.py` 报 installed 状态与重名；S-03 补 2,500 PR 一手数字 |
 | 2026-12-26 | 质量基线 + 源级状态（0.17.2） | 跑出首轮两臂盲评 `q-20261226-baseline-r1/r2`（无包 6 → 包 17，PASS）；按实测把 `POTATO-MODE.md` 的验收改成显式 `Acceptance:` 并复测；`status.json` 增 `source_status`，抓取失败与「没新内容」分开，页面与 `track.py` 同步 |
+| 2026-12-30 | 证据页补 E5（0.18.5） | `docs/evidence.html` 补执行层/决策层两轮结果，并把「第二轮还没跑」改成已跑；版本 0.18.5 |
 | 2026-12-30 | 决策层实验（0.18.4） | 3 个封闭决策题（选型/需求取舍/拆分裂取）三臂 A/B/T 各 2 次 + 3 节消融各 9 次，共 45 次；全过隐藏判据；B +7% token、三元素模板 +30% 且按预注册规则不进包；`results/outcome-20261230-decision.json` 与 protocol 决策层段 |
 | 2026-12-30 | 记录结果验证的五项拍板（0.18.3） | 按默认：正文不改、下轮消融 n≥5、agents 拆成夹具率+字节降幅（8/8 次 4/4，字节 40.5%–55.4%）、任务留本地、不进 docs 导出 |
 | 2026-12-30 | 结果验证首跑（0.18.2） | 3 个封闭仓库任务（隐藏检查）+ 强基线 vs 包各 2 次 + 3 节消融 + Stop hook 等价包装；`results/outcome-20261230.json` 与 `protocol.md` 结果段；包正文未改 |

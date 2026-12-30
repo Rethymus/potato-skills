@@ -50,3 +50,4 @@
 | 2026-12-30 | 1 | 记录 outcome 实验五项拍板（按默认）：正文不改、下轮消融 n≥5、agents 判据拆分并重算、任务留本地、不进 docs 导出；JSON 补 decisions 与 agents_split_metrics | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-30，x/github/pstack 三源 ok，tracking 页同步 3/3 源正常；新帖 2137749795133354178 过门槛拒收进 queue.md，未改受保护文件 | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 决策层实验 outcome-20261230-decision：3 封闭决策题 × A/B/T 各 2 次（全 6/6；token A 202k、B 216k、T 264k）+ 3 节消融各 9 次（27/27 过）；三元素模板按预注册规则不进包；只加结果与协议记录 | gates | git revert 本提交 | pending |
+| 2026-12-30 | 1 | 证据页补 E5 两轮结果并移除「第二轮还没跑」过期文案 | gates | git revert 本提交 | pending |
