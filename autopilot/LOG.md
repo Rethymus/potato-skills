@@ -49,3 +49,4 @@
 | 2026-12-30 | 1 | 结果验证首跑 outcome-20261230：3 封闭任务 × A/B × 2 轮（A 5/6，B 6/6；B 多花 53%/128% token on perf/flaky）、3 节消融（9/9 隐藏结果不变，不动正文）、Stop hook 等价包装 3/3 且各拦 1 次；只加结果与协议记录 | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 记录 outcome 实验五项拍板（按默认）：正文不改、下轮消融 n≥5、agents 判据拆分并重算、任务留本地、不进 docs 导出；JSON 补 decisions 与 agents_split_metrics | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-30，x/github/pstack 三源 ok，tracking 页同步 3/3 源正常；新帖 2137749795133354178 过门槛拒收进 queue.md，未改受保护文件 | gates | git revert 本提交 | pending |
+| 2026-12-30 | 1 | 决策层实验 outcome-20261230-decision：3 封闭决策题 × A/B/T 各 2 次（全 6/6；token A 202k、B 216k、T 264k）+ 3 节消融各 9 次（27/27 过）；三元素模板按预注册规则不进包；只加结果与协议记录 | gates | git revert 本提交 | pending |
