@@ -48,3 +48,4 @@
 | 2026-12-29 | 1 | 修 pstack 通用层：斜杠命令（/reframe 等）改写成技能名，清掉两处死链，check 增加斜杠命令与相对链接断言；重生成 54 个 portable 技能 | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 结果验证首跑 outcome-20261230：3 封闭任务 × A/B × 2 轮（A 5/6，B 6/6；B 多花 53%/128% token on perf/flaky）、3 节消融（9/9 隐藏结果不变，不动正文）、Stop hook 等价包装 3/3 且各拦 1 次；只加结果与协议记录 | gates | git revert 本提交 | pending |
 | 2026-12-30 | 1 | 记录 outcome 实验五项拍板（按默认）：正文不改、下轮消融 n≥5、agents 判据拆分并重算、任务留本地、不进 docs 导出；JSON 补 decisions 与 agents_split_metrics | gates | git revert 本提交 | pending |
+| 2026-12-30 | 1 | 例行扫描新鲜度同步：status.json last_scanned=2026-12-30，x/github/pstack 三源 ok，tracking 页同步 3/3 源正常；新帖 2137749795133354178 过门槛拒收进 queue.md，未改受保护文件 | gates | git revert 本提交 | pending |
